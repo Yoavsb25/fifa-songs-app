@@ -7,16 +7,23 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		1137BECC94E30AD0FE76C16F /* WaveformView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9F0590A88C90F2EE4458F386 /* WaveformView.swift */; };
 		13A1F857311ED2B26B838A06 /* SessionStoreTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = C9F4419E802500150795A432 /* SessionStoreTests.swift */; };
+		16DFC4EF002D8FB031FB0010 /* AnswerTileView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7CE7A5155FD4B40B7B873D69 /* AnswerTileView.swift */; };
 		204F490BFDAFFFA5BA5A7BD0 /* AudioServiceProtocol.swift in Sources */ = {isa = PBXBuildFile; fileRef = FF7909FFFB561EC656C61B4E /* AudioServiceProtocol.swift */; };
 		2EE134DA515479207EF0E787 /* AppColors.swift in Sources */ = {isa = PBXBuildFile; fileRef = F06AF223634DC437D539260F /* AppColors.swift */; };
 		2F218E9085C2C4B2C0E57659 /* QuizEngineTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 00D49F06D0DEE7A954DA93EE /* QuizEngineTests.swift */; };
 		37F49DDA999DE2B3B04F5EC5 /* FIFASongsQuizApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = F7D1272474EBEC7BD66DA1A3 /* FIFASongsQuizApp.swift */; };
+		62C196776E4FED00591939D6 /* QuizViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4409C9BC20FA57B466C8CC39 /* QuizViewModel.swift */; };
+		664AECC77D8AF665AA554FDC /* QuizView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6039F157F372CCC252BA4831 /* QuizView.swift */; };
+		68D5683BE921032284F83B2E /* EndOfRoundView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6BB696794C1980A9BCA76D18 /* EndOfRoundView.swift */; };
 		7B5E20E04F20686EE3BA4DA1 /* AppEnvironment.swift in Sources */ = {isa = PBXBuildFile; fileRef = 06AAF3B2D9B6A9D13B9F82C2 /* AppEnvironment.swift */; };
 		8087ADDF9B4CFED96DE176C3 /* AudioServiceTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 217C1F77E6CFFA5B0212710D /* AudioServiceTests.swift */; };
 		8A9A1F325AC0C3614408722F /* AnswerResult.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4D48F7A18E9F8B28BB6B5DD4 /* AnswerResult.swift */; };
+		8C10FCEFDAA3006C316668BB /* AudioPlayerControlView.swift in Sources */ = {isa = PBXBuildFile; fileRef = D20A37661BE28047DB34F8A3 /* AudioPlayerControlView.swift */; };
 		935D5B7E6571B5ABE410EC30 /* QuizSession.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3CF3C598AEC738336BB90768 /* QuizSession.swift */; };
 		99D6BBA83A91B14959FE2588 /* AudioService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 99014A8F0743610C6E208096 /* AudioService.swift */; };
+		9F95EAF8FAC4CC62C4E2563E /* ResultView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2DCD1A0F0660C76BD98160CC /* ResultView.swift */; };
 		B78755EA8B0E8F1465A1E4EC /* QuizQuestion.swift in Sources */ = {isa = PBXBuildFile; fileRef = C4C926B5B962E084E4C5E2C7 /* QuizQuestion.swift */; };
 		BDC3A9C791E44B1230B592F4 /* SongRepository.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8536B2F44AEE888C2BF122FA /* SongRepository.swift */; };
 		C1B9AE9C58453E353AB532F1 /* SongRepositoryTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 70C722674291AF749F14F6AB /* SongRepositoryTests.swift */; };
@@ -42,16 +49,23 @@
 		05A3B44501A794FB13E8610D /* HomeView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HomeView.swift; sourceTree = "<group>"; };
 		06AAF3B2D9B6A9D13B9F82C2 /* AppEnvironment.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppEnvironment.swift; sourceTree = "<group>"; };
 		217C1F77E6CFFA5B0212710D /* AudioServiceTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AudioServiceTests.swift; sourceTree = "<group>"; };
+		2DCD1A0F0660C76BD98160CC /* ResultView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ResultView.swift; sourceTree = "<group>"; };
 		3CF3C598AEC738336BB90768 /* QuizSession.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = QuizSession.swift; sourceTree = "<group>"; };
+		4409C9BC20FA57B466C8CC39 /* QuizViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = QuizViewModel.swift; sourceTree = "<group>"; };
 		4D48F7A18E9F8B28BB6B5DD4 /* AnswerResult.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AnswerResult.swift; sourceTree = "<group>"; };
 		51324A99A8117FCAF38BC8F3 /* FIFASongsQuizTests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = FIFASongsQuizTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		6039F157F372CCC252BA4831 /* QuizView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = QuizView.swift; sourceTree = "<group>"; };
+		6BB696794C1980A9BCA76D18 /* EndOfRoundView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EndOfRoundView.swift; sourceTree = "<group>"; };
 		708DFE7D2038142E52A070BB /* QuizEngine.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = QuizEngine.swift; sourceTree = "<group>"; };
 		70C722674291AF749F14F6AB /* SongRepositoryTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SongRepositoryTests.swift; sourceTree = "<group>"; };
+		7CE7A5155FD4B40B7B873D69 /* AnswerTileView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AnswerTileView.swift; sourceTree = "<group>"; };
 		8536B2F44AEE888C2BF122FA /* SongRepository.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SongRepository.swift; sourceTree = "<group>"; };
 		8C84D316A33BC62CD2D9B7B1 /* Song.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Song.swift; sourceTree = "<group>"; };
 		99014A8F0743610C6E208096 /* AudioService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AudioService.swift; sourceTree = "<group>"; };
+		9F0590A88C90F2EE4458F386 /* WaveformView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WaveformView.swift; sourceTree = "<group>"; };
 		C4C926B5B962E084E4C5E2C7 /* QuizQuestion.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = QuizQuestion.swift; sourceTree = "<group>"; };
 		C9F4419E802500150795A432 /* SessionStoreTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SessionStoreTests.swift; sourceTree = "<group>"; };
+		D20A37661BE28047DB34F8A3 /* AudioPlayerControlView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AudioPlayerControlView.swift; sourceTree = "<group>"; };
 		DAC8711A28D0AA786C188E51 /* songs.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = songs.json; sourceTree = "<group>"; };
 		F06AF223634DC437D539260F /* AppColors.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppColors.swift; sourceTree = "<group>"; };
 		F41BAD81846E2A3F28EC9424 /* SessionStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SessionStore.swift; sourceTree = "<group>"; };
@@ -79,10 +93,21 @@
 			path = Audio;
 			sourceTree = "<group>";
 		};
+		3CDE9D6D2CAA03718ED26B2D /* Result */ = {
+			isa = PBXGroup;
+			children = (
+				2DCD1A0F0660C76BD98160CC /* ResultView.swift */,
+			);
+			path = Result;
+			sourceTree = "<group>";
+		};
 		48EB61282996DE8456C52DA9 /* Features */ = {
 			isa = PBXGroup;
 			children = (
+				FFD0DA3501F54CA759BB84F4 /* EndOfRound */,
 				4F0D8D810275550D08E41E3B /* Home */,
+				625970D45ADC0D02084A75E3 /* Quiz */,
+				3CDE9D6D2CAA03718ED26B2D /* Result */,
 			);
 			path = Features;
 			sourceTree = "<group>";
@@ -105,6 +130,16 @@
 			path = Services;
 			sourceTree = "<group>";
 		};
+		625970D45ADC0D02084A75E3 /* Quiz */ = {
+			isa = PBXGroup;
+			children = (
+				71E4B9E0B5EC999BA3C9F1E8 /* Components */,
+				6039F157F372CCC252BA4831 /* QuizView.swift */,
+				4409C9BC20FA57B466C8CC39 /* QuizViewModel.swift */,
+			);
+			path = Quiz;
+			sourceTree = "<group>";
+		};
 		644256A607E6727673C927C5 /* Products */ = {
 			isa = PBXGroup;
 			children = (
@@ -112,6 +147,16 @@
 				51324A99A8117FCAF38BC8F3 /* FIFASongsQuizTests.xctest */,
 			);
 			name = Products;
+			sourceTree = "<group>";
+		};
+		71E4B9E0B5EC999BA3C9F1E8 /* Components */ = {
+			isa = PBXGroup;
+			children = (
+				7CE7A5155FD4B40B7B873D69 /* AnswerTileView.swift */,
+				D20A37661BE28047DB34F8A3 /* AudioPlayerControlView.swift */,
+				9F0590A88C90F2EE4458F386 /* WaveformView.swift */,
+			);
+			path = Components;
 			sourceTree = "<group>";
 		};
 		8D18949B961B4F07DFF623C6 /* Quiz */ = {
@@ -189,6 +234,14 @@
 				70C722674291AF749F14F6AB /* SongRepositoryTests.swift */,
 			);
 			path = FIFASongsQuizTests;
+			sourceTree = "<group>";
+		};
+		FFD0DA3501F54CA759BB84F4 /* EndOfRound */ = {
+			isa = PBXGroup;
+			children = (
+				6BB696794C1980A9BCA76D18 /* EndOfRoundView.swift */,
+			);
+			path = EndOfRound;
 			sourceTree = "<group>";
 		};
 /* End PBXGroup section */
@@ -289,18 +342,25 @@
 			buildActionMask = 2147483647;
 			files = (
 				8A9A1F325AC0C3614408722F /* AnswerResult.swift in Sources */,
+				16DFC4EF002D8FB031FB0010 /* AnswerTileView.swift in Sources */,
 				2EE134DA515479207EF0E787 /* AppColors.swift in Sources */,
 				7B5E20E04F20686EE3BA4DA1 /* AppEnvironment.swift in Sources */,
+				8C10FCEFDAA3006C316668BB /* AudioPlayerControlView.swift in Sources */,
 				99D6BBA83A91B14959FE2588 /* AudioService.swift in Sources */,
 				204F490BFDAFFFA5BA5A7BD0 /* AudioServiceProtocol.swift in Sources */,
+				68D5683BE921032284F83B2E /* EndOfRoundView.swift in Sources */,
 				37F49DDA999DE2B3B04F5EC5 /* FIFASongsQuizApp.swift in Sources */,
 				CE02CEC124330B91C8E701F4 /* HomeView.swift in Sources */,
 				C48BD28A554E4FD289AE51A1 /* QuizEngine.swift in Sources */,
 				B78755EA8B0E8F1465A1E4EC /* QuizQuestion.swift in Sources */,
 				935D5B7E6571B5ABE410EC30 /* QuizSession.swift in Sources */,
+				664AECC77D8AF665AA554FDC /* QuizView.swift in Sources */,
+				62C196776E4FED00591939D6 /* QuizViewModel.swift in Sources */,
+				9F95EAF8FAC4CC62C4E2563E /* ResultView.swift in Sources */,
 				EA5D587011F9D529024DA5AD /* SessionStore.swift in Sources */,
 				D66377AD3C730DE45CC0F045 /* Song.swift in Sources */,
 				BDC3A9C791E44B1230B592F4 /* SongRepository.swift in Sources */,
+				1137BECC94E30AD0FE76C16F /* WaveformView.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

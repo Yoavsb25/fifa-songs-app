@@ -1,4 +1,5 @@
 import Foundation
+import UIKit
 
 @Observable @MainActor final class QuizViewModel {
     let sessionStore = SessionStore()

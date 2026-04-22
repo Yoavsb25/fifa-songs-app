@@ -1,4 +1,5 @@
 import SwiftUI
+import UIKit
 
 enum TileDisplayState: Equatable {
     case idle, locked, correct, wrong
