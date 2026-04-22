@@ -122,7 +122,7 @@ Free tier (Phase 3+) will restrict play to `golden` only. No enforcement in Phas
 
 `previewURL` ships as `null` and is populated by `enrich_songs.py`. Songs that remain `null` after enrichment are excluded from the quiz pool at `SongRepository` query time.
 
-Slug format for `id`: `{artist-slug}-{title-slug}-{year}`, lowercase, spaces replaced with hyphens, special characters stripped.
+Slug format for `id`: `{artist-slug}-{title-slug}-{year}`, lowercase, spaces replaced with hyphens, special characters stripped. On collision (same artist + year), append `-2`, `-3`, etc.
 
 ---
 
