@@ -1,4 +1,5 @@
 import AVFoundation
+import CoreMedia
 import Foundation
 
 @Observable final class AudioService: AudioServiceProtocol {
@@ -9,6 +10,8 @@ import Foundation
     private var endObserver: NSObjectProtocol?
     private var interruptionObserver: NSObjectProtocol?
     private var stallTimeout: Task<Void, Never>?
+    private(set) var currentTime: Double = 0
+    private var timeObserver: Any?
 
     init() {
         configureAudioSession()
@@ -51,6 +54,11 @@ import Foundation
 
         player.play()
 
+        let interval = CMTime(seconds: 0.1, preferredTimescale: 600)
+        timeObserver = player.addPeriodicTimeObserver(forInterval: interval, queue: .main) { [weak self] time in
+            self?.currentTime = time.seconds
+        }
+
         stallTimeout = Task { [weak self] in
             try? await Task.sleep(for: .seconds(5))
             guard !Task.isCancelled else { return }
@@ -82,6 +90,11 @@ import Foundation
             NotificationCenter.default.removeObserver(obs)
             endObserver = nil
         }
+        if let obs = timeObserver {
+            player.removeTimeObserver(obs)
+            timeObserver = nil
+        }
+        currentTime = 0
         player.pause()
     }
 
@@ -111,5 +124,6 @@ import Foundation
         timeControlObserver?.invalidate()
         if let obs = endObserver { NotificationCenter.default.removeObserver(obs) }
         if let obs = interruptionObserver { NotificationCenter.default.removeObserver(obs) }
+        if let obs = timeObserver { player.removeTimeObserver(obs) }
     }
 }

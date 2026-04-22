@@ -15,6 +15,10 @@ import Foundation
         allSongs.filter { $0.previewURL != nil }.randomElement()
     }
 
+    func allPlayableSongs() -> [Song] {
+        allSongs.filter { $0.previewURL != nil }
+    }
+
     private static func load() -> [Song] {
         guard let url = Bundle.main.url(forResource: "songs", withExtension: "json"),
               let data = try? Data(contentsOf: url) else {
