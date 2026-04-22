@@ -1,0 +1,115 @@
+import AVFoundation
+import Foundation
+
+@Observable final class AudioService: AudioServiceProtocol {
+    private(set) var playbackState: AudioPlaybackState = .idle
+
+    private let player = AVPlayer()
+    private var timeControlObserver: NSKeyValueObservation?
+    private var endObserver: NSObjectProtocol?
+    private var interruptionObserver: NSObjectProtocol?
+    private var stallTimeout: Task<Void, Never>?
+
+    init() {
+        configureAudioSession()
+        observeInterruptions()
+    }
+
+    func play(url: URL) async {
+        cleanup()
+        playbackState = .loading
+
+        let item = AVPlayerItem(url: url)
+        player.replaceCurrentItem(with: item)
+
+        endObserver = NotificationCenter.default.addObserver(
+            forName: .AVPlayerItemDidPlayToEndTime,
+            object: item,
+            queue: .main
+        ) { [weak self] _ in
+            self?.stallTimeout?.cancel()
+            self?.playbackState = .completed
+        }
+
+        timeControlObserver = player.observe(\.timeControlStatus, options: [.new]) { [weak self] player, _ in
+            DispatchQueue.main.async { [weak self] in
+                guard let self else { return }
+                switch player.timeControlStatus {
+                case .playing:
+                    self.stallTimeout?.cancel()
+                    self.playbackState = .playing
+                case .paused:
+                    if case .loading = self.playbackState { return }
+                    self.playbackState = .paused
+                case .waitingToPlayAtSpecifiedRate:
+                    break
+                @unknown default:
+                    break
+                }
+            }
+        }
+
+        player.play()
+
+        stallTimeout = Task { [weak self] in
+            try? await Task.sleep(for: .seconds(5))
+            guard !Task.isCancelled else { return }
+            await MainActor.run { [weak self] in
+                guard let self, case .loading = self.playbackState else { return }
+                self.playbackState = .error(.stallTimeout)
+            }
+        }
+    }
+
+    func pause() {
+        guard case .playing = playbackState else { return }
+        player.pause()
+        playbackState = .paused
+    }
+
+    func stop() {
+        cleanup()
+        player.replaceCurrentItem(with: nil)
+        playbackState = .idle
+    }
+
+    private func cleanup() {
+        stallTimeout?.cancel()
+        stallTimeout = nil
+        timeControlObserver?.invalidate()
+        timeControlObserver = nil
+        if let obs = endObserver {
+            NotificationCenter.default.removeObserver(obs)
+            endObserver = nil
+        }
+        player.pause()
+    }
+
+    private func configureAudioSession() {
+        try? AVAudioSession.sharedInstance().setCategory(.playback, mode: .default)
+        try? AVAudioSession.sharedInstance().setActive(true)
+    }
+
+    private func observeInterruptions() {
+        interruptionObserver = NotificationCenter.default.addObserver(
+            forName: AVAudioSession.interruptionNotification,
+            object: nil,
+            queue: .main
+        ) { [weak self] notification in
+            guard
+                let typeValue = notification.userInfo?[AVAudioSessionInterruptionTypeKey] as? UInt,
+                let type = AVAudioSession.InterruptionType(rawValue: typeValue),
+                type == .began,
+                case .playing = self?.playbackState
+            else { return }
+            self?.playbackState = .paused
+        }
+    }
+
+    deinit {
+        stallTimeout?.cancel()
+        timeControlObserver?.invalidate()
+        if let obs = endObserver { NotificationCenter.default.removeObserver(obs) }
+        if let obs = interruptionObserver { NotificationCenter.default.removeObserver(obs) }
+    }
+}
