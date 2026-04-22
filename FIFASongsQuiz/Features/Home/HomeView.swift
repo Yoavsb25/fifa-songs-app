@@ -2,10 +2,11 @@ import SwiftUI
 
 struct HomeView: View {
     @Environment(AppEnvironment.self) private var env
-    @State private var showQuiz = false
-    @State private var showEmptyPoolAlert = false
+    @State private var viewModel = HomeViewModel()
 
     var body: some View {
+        @Bindable var vm = viewModel
+
         ZStack {
             AppColors.background.ignoresSafeArea()
 
@@ -24,11 +25,7 @@ struct HomeView: View {
                 Spacer()
 
                 Button {
-                    if env.songRepository.allPlayableSongs().isEmpty {
-                        showEmptyPoolAlert = true
-                    } else {
-                        showQuiz = true
-                    }
+                    viewModel.playTapped(songRepository: env.songRepository)
                 } label: {
                     Text("Play")
                         .font(.system(size: 17, weight: .semibold))
@@ -42,11 +39,11 @@ struct HomeView: View {
                 .padding(.bottom, 48)
             }
         }
-        .fullScreenCover(isPresented: $showQuiz) {
+        .fullScreenCover(isPresented: $vm.showQuiz) {
             QuizView()
                 .environment(env)
         }
-        .alert("No songs available", isPresented: $showEmptyPoolAlert) {
+        .alert("No songs available", isPresented: $vm.showEmptyPoolAlert) {
             Button("OK", role: .cancel) {}
         } message: {
             Text("Run scripts/enrich_songs.py to populate preview URLs.")

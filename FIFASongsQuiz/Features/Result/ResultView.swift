@@ -18,10 +18,7 @@ struct ResultView: View {
                 // Enlarged art placeholder
                 ZStack {
                     LinearGradient(
-                        colors: [
-                            Color(red: 0, green: 0.784, blue: 0.325),
-                            Color(red: 0, green: 0.478, blue: 0.196)
-                        ],
+                        colors: [AppColors.primary, AppColors.primaryDark],
                         startPoint: .topLeading,
                         endPoint: .bottomTrailing
                     )

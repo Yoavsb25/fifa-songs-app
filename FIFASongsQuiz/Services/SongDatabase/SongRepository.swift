@@ -7,8 +7,9 @@ import Foundation
         allSongs = Self.load()
     }
 
-    func availableSongs(for era: Song.Era) -> [Song] {
-        allSongs.filter { $0.era == era && $0.previewURL != nil }
+    func availableSongs(for entitlement: EntitlementState) -> [Song] {
+        let base = entitlement == .premium ? allSongs : allSongs.filter { $0.era == .golden }
+        return base.filter { $0.previewURL != nil }
     }
 
     func randomSong() -> Song? {

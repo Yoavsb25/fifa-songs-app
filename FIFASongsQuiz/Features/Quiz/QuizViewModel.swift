@@ -61,12 +61,13 @@ import UIKit
     }
 
     func restartSession(songs: [Song]) {
+        guard let audio = audioService else { return }
         cancelTimers()
         hasStarted = false
         showingResult = false
         showingEndOfRound = false
         resetAnswerState()
-        start(songs: songs, audioService: audioService!)
+        start(songs: songs, audioService: audio)
     }
 
     func togglePlayPause() {
@@ -74,7 +75,8 @@ import UIKit
         if case .playing = audio.playbackState {
             audio.pause()
         } else if case .paused = audio.playbackState {
-            Task { await audio.play(url: currentURL()!) }
+            guard let url = currentURL() else { return }
+            Task { await audio.play(url: url) }
         }
     }
 

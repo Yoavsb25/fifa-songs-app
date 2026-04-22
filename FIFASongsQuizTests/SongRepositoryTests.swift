@@ -37,15 +37,16 @@ final class SongRepositoryTests: XCTestCase {
         XCTAssertEqual(modern, 63)
     }
 
-    func testAvailableSongsFiltersToCorrectEra() {
-        let goldenSongs = repo.availableSongs(for: .golden)
-        XCTAssertTrue(goldenSongs.allSatisfy { $0.era == .golden })
+    func testPremiumEntitlementReturnsAllPlayableSongs() {
+        let premiumSongs = repo.availableSongs(for: .premium)
+        XCTAssertTrue(premiumSongs.allSatisfy { $0.previewURL != nil })
+        let allPlayable = repo.allPlayableSongs()
+        XCTAssertEqual(premiumSongs.count, allPlayable.count)
     }
 
-    func testAvailableSongsExcludesNullPreviewURL() {
-        // All songs start with preview_url: null, so result is empty before enrichment
-        let goldenSongs = repo.availableSongs(for: .golden)
-        XCTAssertTrue(goldenSongs.allSatisfy { $0.previewURL != nil })
+    func testFreeEntitlementReturnsOnlyGoldenEra() {
+        let freeSongs = repo.availableSongs(for: .free)
+        XCTAssertTrue(freeSongs.allSatisfy { $0.era == .golden && $0.previewURL != nil })
     }
 
     func testRandomSongOnlyReturnsPlayable() {
