@@ -108,7 +108,7 @@
 		F41BAD81846E2A3F28EC9424 /* SessionStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SessionStore.swift; sourceTree = "<group>"; };
 		F7D1272474EBEC7BD66DA1A3 /* FIFASongsQuizApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FIFASongsQuizApp.swift; sourceTree = "<group>"; };
 		F85EE810A1922560C7B1DCAF /* ShareCardView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ShareCardView.swift; sourceTree = "<group>"; };
-		FF227C3E3BAEFA562FF1B893 /* FIFASongsQuiz.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = FIFASongsQuiz.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		FF227C3E3BAEFA562FF1B893 /* FIFASongsQuiz.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = FIFASongsQuiz.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		FF7909FFFB561EC656C61B4E /* AudioServiceProtocol.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AudioServiceProtocol.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
@@ -402,8 +402,6 @@
 			attributes = {
 				BuildIndependentTargetsInParallel = YES;
 				LastUpgradeCheck = 1500;
-				TargetAttributes = {
-				};
 			};
 			buildConfigurationList = 3FB0E6EF97D938CA5020C669 /* Build configuration list for PBXProject "FIFASongsQuiz" */;
 			developmentRegion = en;
@@ -513,6 +511,7 @@
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CODE_SIGN_IDENTITY = "iPhone Developer";
 				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = 6N7RVYUA2U;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_KEY_CFBundleDisplayName = "Pitch Tunes";
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
@@ -555,6 +554,7 @@
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CODE_SIGN_IDENTITY = "iPhone Developer";
 				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = 6N7RVYUA2U;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_KEY_CFBundleDisplayName = "Pitch Tunes";
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
