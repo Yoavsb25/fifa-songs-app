@@ -1,0 +1,25 @@
+import Foundation
+
+@Observable final class SongRepository {
+    private(set) var allSongs: [Song] = []
+
+    init() {
+        allSongs = Self.load()
+    }
+
+    func availableSongs(for era: Song.Era) -> [Song] {
+        allSongs.filter { $0.era == era && $0.previewURL != nil }
+    }
+
+    func randomSong() -> Song? {
+        allSongs.filter { $0.previewURL != nil }.randomElement()
+    }
+
+    private static func load() -> [Song] {
+        guard let url = Bundle.main.url(forResource: "songs", withExtension: "json"),
+              let data = try? Data(contentsOf: url) else {
+            return []
+        }
+        return (try? JSONDecoder().decode([Song].self, from: data)) ?? []
+    }
+}
