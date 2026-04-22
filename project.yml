@@ -19,11 +19,6 @@ targets:
     deploymentTarget: "17.0"
     sources:
       - path: FIFASongsQuiz
-        excludes:
-          - "GoogleService-Info.plist"
-    resources:
-      - path: FIFASongsQuiz/GoogleService-Info.plist
-        optional: true
     dependencies:
       - package: FirebaseSDK
         product: FirebaseFirestore

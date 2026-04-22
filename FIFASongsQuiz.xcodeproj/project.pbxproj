@@ -22,6 +22,7 @@
 		62C196776E4FED00591939D6 /* QuizViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4409C9BC20FA57B466C8CC39 /* QuizViewModel.swift */; };
 		664AECC77D8AF665AA554FDC /* QuizView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6039F157F372CCC252BA4831 /* QuizView.swift */; };
 		68D5683BE921032284F83B2E /* EndOfRoundView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6BB696794C1980A9BCA76D18 /* EndOfRoundView.swift */; };
+		69151CB14AF67253965ED973 /* GoogleService-Info.plist in Resources */ = {isa = PBXBuildFile; fileRef = 10EA218C4F8BA94DF646641E /* GoogleService-Info.plist */; };
 		7B5E20E04F20686EE3BA4DA1 /* AppEnvironment.swift in Sources */ = {isa = PBXBuildFile; fileRef = 06AAF3B2D9B6A9D13B9F82C2 /* AppEnvironment.swift */; };
 		7E11B37D725FD7C168FE2FD0 /* OnboardingView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B03E3A005FCBE400DB558EEB /* OnboardingView.swift */; };
 		7FC7B0EB992AEEC8B6F1DB8B /* EntitlementServiceProtocol.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4E617E31076A8F2496FAD5BD /* EntitlementServiceProtocol.swift */; };
@@ -69,6 +70,7 @@
 		05A3B44501A794FB13E8610D /* HomeView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HomeView.swift; sourceTree = "<group>"; };
 		06AAF3B2D9B6A9D13B9F82C2 /* AppEnvironment.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppEnvironment.swift; sourceTree = "<group>"; };
 		0D4333C88C639BEFA0F2B620 /* FirebaseBackendService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FirebaseBackendService.swift; sourceTree = "<group>"; };
+		10EA218C4F8BA94DF646641E /* GoogleService-Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = "GoogleService-Info.plist"; sourceTree = "<group>"; };
 		12EDE342DA4037D22DA30616 /* StatsStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StatsStore.swift; sourceTree = "<group>"; };
 		1D46D8F9478C683CD5AD579E /* PreviewURLCache.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PreviewURLCache.swift; sourceTree = "<group>"; };
 		217C1F77E6CFFA5B0212710D /* AudioServiceTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AudioServiceTests.swift; sourceTree = "<group>"; };
@@ -274,6 +276,7 @@
 				BC58773BA276715676BB0139 /* Resources */,
 				52FD54A9CBD67682F5868472 /* Services */,
 				A6D5CA700BA6412336EEB222 /* Utilities */,
+				10EA218C4F8BA94DF646641E /* GoogleService-Info.plist */,
 			);
 			path = FIFASongsQuiz;
 			sourceTree = "<group>";
@@ -430,6 +433,7 @@
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				69151CB14AF67253965ED973 /* GoogleService-Info.plist in Resources */,
 				E98A5773DA7E76B7D2F21410 /* songs.json in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
