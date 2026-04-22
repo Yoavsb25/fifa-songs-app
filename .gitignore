@@ -1,5 +1,33 @@
-docs/
-docs/superpowers/
+# Secrets
+GoogleService-Info.plist
+
+# Xcode user-specific state
+*.xcuserstate
+xcuserdata/
+*.xccheckout
+*.moved-aside
+
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+
+# Build artifacts
+DerivedData/
+build/
+*.ipa
+*.dSYM.zip
+*.dSYM
+
+# Swift Package Manager
+.build/
+.swiftpm/
+
+# CocoaPods (not used, but just in case)
+Pods/
+Podfile.lock
+
+# Cursor / Superpowers internal
 CLAUDE.md
 .worktrees/
-GoogleService-Info.plist
+docs/superpowers/
