@@ -1,18 +1,11 @@
 import SwiftUI
-import FirebaseCore
 
 @main
 struct FIFASongsQuizApp: App {
-    @State private var env: AppEnvironment
+    @UIApplicationDelegateAdaptor(AppDelegate.self) private var appDelegate
+    @State private var env = AppEnvironment()
     @AppStorage("hasSeenOnboarding") private var hasSeenOnboarding = false
     @Environment(\.scenePhase) private var scenePhase
-
-    init() {
-        if Bundle.main.path(forResource: "GoogleService-Info", ofType: "plist") != nil {
-            FirebaseApp.configure()
-        }
-        _env = State(initialValue: AppEnvironment())
-    }
 
     var body: some Scene {
         WindowGroup {
