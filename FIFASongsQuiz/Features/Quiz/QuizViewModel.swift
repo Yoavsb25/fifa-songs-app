@@ -1,5 +1,5 @@
 import Foundation
-import UIKit
+import SwiftUI
 
 @Observable @MainActor final class QuizViewModel {
     let sessionStore = SessionStore()
@@ -7,17 +7,39 @@ import UIKit
     private(set) var isAnswerRevealed = false
     private(set) var showingResult = false
     private(set) var showingEndOfRound = false
+    private(set) var shareCard: UIImage? = nil
+
+    let mode: QuizMode
 
     private var audioService: AudioService?
+    private var statsStore: StatsStore?
     private var revealTask: Task<Void, Never>?
     private var autoAdvanceTask: Task<Void, Never>?
     private var hasStarted = false
 
-    func start(songs: [Song], audioService: AudioService) {
+    init(mode: QuizMode = .random) {
+        self.mode = mode
+    }
+
+    func start(songRepository: SongRepository, audioService: AudioService, statsStore: StatsStore) {
         guard !hasStarted else { return }
         hasStarted = true
         self.audioService = audioService
-        let session = QuizEngine().generateSession(from: songs)
+        self.statsStore = statsStore
+
+        let session: QuizSession
+        let engine = QuizEngine()
+        let allSongs = songRepository.allPlayableSongs()
+
+        switch mode {
+        case .random:
+            session = engine.generateSession(from: allSongs)
+        case .daily(let challenge):
+            let dailySongs = songRepository.songs(withIDs: challenge.songIDs)
+                .filter { $0.previewURL != nil }
+            session = engine.generateSession(for: dailySongs, from: allSongs)
+        }
+
         sessionStore.reset()
         sessionStore.load(session)
         playCurrentSong()
@@ -54,20 +76,22 @@ import UIKit
         sessionStore.advance()
 
         if sessionStore.isComplete {
+            recordRound()
             showingEndOfRound = true
         } else {
             playCurrentSong()
         }
     }
 
-    func restartSession(songs: [Song]) {
-        guard let audio = audioService else { return }
+    func restartSession(songRepository: SongRepository) {
+        guard let audio = audioService, let stats = statsStore else { return }
         cancelTimers()
         hasStarted = false
         showingResult = false
         showingEndOfRound = false
+        shareCard = nil
         resetAnswerState()
-        start(songs: songs, audioService: audio)
+        start(songRepository: songRepository, audioService: audio, statsStore: stats)
     }
 
     func togglePlayPause() {
@@ -80,7 +104,36 @@ import UIKit
         }
     }
 
+    @MainActor
+    func makeShareCard() -> UIImage? {
+        let model = ShareCardModel(
+            score: sessionStore.score,
+            correctCount: sessionStore.answers.filter(\.isCorrect).count,
+            wrongCount: sessionStore.answers.filter { !$0.isCorrect }.count,
+            streakPeak: sessionStore.peakStreak,
+            isDaily: mode == .random ? false : true,
+            date: {
+                if case .daily(let c) = mode { return c.date }
+                return nil
+            }()
+        )
+        let cardView = ShareCardView(model: model)
+        let renderer = ImageRenderer(content: cardView)
+        renderer.scale = UIScreen.main.scale
+        return renderer.uiImage
+    }
+
     // MARK: - Private
+
+    private func recordRound() {
+        let isDaily = mode != .random
+        statsStore?.recordRound(
+            score: sessionStore.score,
+            correctCount: sessionStore.answers.filter(\.isCorrect).count,
+            streakPeak: sessionStore.peakStreak,
+            isDaily: isDaily
+        )
+    }
 
     private func playCurrentSong() {
         guard let song = sessionStore.currentQuestion?.song,

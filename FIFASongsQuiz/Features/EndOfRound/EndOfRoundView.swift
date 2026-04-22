@@ -2,6 +2,8 @@ import SwiftUI
 
 struct EndOfRoundView: View {
     let sessionStore: SessionStore
+    let mode: QuizMode
+    let onShare: () -> Void
     let onPlayAgain: () -> Void
     let onHome: () -> Void
 
@@ -9,6 +11,11 @@ struct EndOfRoundView: View {
 
     private var correctCount: Int {
         sessionStore.answers.filter { $0.isCorrect }.count
+    }
+
+    private var isDaily: Bool {
+        if case .daily = mode { return true }
+        return false
     }
 
     var body: some View {
@@ -33,7 +40,7 @@ struct EndOfRoundView: View {
 
                 Spacer()
 
-                // Stubbed upgrade card (Phase 3 will gate on entitlement)
+                // Stubbed upgrade card
                 VStack(spacing: 8) {
                     Text("Unlock unlimited rounds")
                         .font(.system(size: 15, weight: .semibold))
@@ -54,16 +61,34 @@ struct EndOfRoundView: View {
 
                 // Actions
                 VStack(spacing: 12) {
-                    Button(action: onPlayAgain) {
-                        Text("Play Again")
-                            .font(.system(size: 17, weight: .semibold))
-                            .foregroundStyle(.white)
-                            .frame(maxWidth: .infinity)
-                            .frame(height: 52)
-                            .background(AppColors.primary)
-                            .clipShape(RoundedRectangle(cornerRadius: 14))
+                    // Share Result (secondary)
+                    Button(action: onShare) {
+                        HStack(spacing: 8) {
+                            Image(systemName: "square.and.arrow.up")
+                            Text("Share Result")
+                        }
+                        .font(.system(size: 17, weight: .semibold))
+                        .foregroundStyle(AppColors.primary)
+                        .frame(maxWidth: .infinity)
+                        .frame(height: 52)
+                        .background(AppColors.primary.opacity(0.12))
+                        .clipShape(RoundedRectangle(cornerRadius: 14))
                     }
 
+                    // Play Again — hidden for daily mode
+                    if !isDaily {
+                        Button(action: onPlayAgain) {
+                            Text("Play Again")
+                                .font(.system(size: 17, weight: .semibold))
+                                .foregroundStyle(.white)
+                                .frame(maxWidth: .infinity)
+                                .frame(height: 52)
+                                .background(AppColors.primary)
+                                .clipShape(RoundedRectangle(cornerRadius: 14))
+                        }
+                    }
+
+                    // Home
                     Button(action: onHome) {
                         Text("Home")
                             .font(.system(size: 17, weight: .semibold))

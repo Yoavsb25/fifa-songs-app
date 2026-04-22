@@ -2,8 +2,14 @@ import SwiftUI
 
 struct QuizView: View {
     @Environment(AppEnvironment.self) private var env
-    @State private var viewModel = QuizViewModel()
+    @State private var viewModel: QuizViewModel
     @Environment(\.dismiss) private var dismiss
+    @State private var shareImage: UIImage? = nil
+    @State private var showShareSheet = false
+
+    init(mode: QuizMode = .random) {
+        _viewModel = State(initialValue: QuizViewModel(mode: mode))
+    }
 
     var body: some View {
         ZStack {
@@ -12,8 +18,10 @@ struct QuizView: View {
             if viewModel.showingEndOfRound {
                 EndOfRoundView(
                     sessionStore: viewModel.sessionStore,
+                    mode: viewModel.mode,
+                    onShare: handleShare,
                     onPlayAgain: {
-                        viewModel.restartSession(songs: env.songRepository.allPlayableSongs())
+                        viewModel.restartSession(songRepository: env.songRepository)
                     },
                     onHome: { dismiss() }
                 )
@@ -25,8 +33,9 @@ struct QuizView: View {
         .animation(.easeInOut(duration: 0.3), value: viewModel.showingEndOfRound)
         .onAppear {
             viewModel.start(
-                songs: env.songRepository.allPlayableSongs(),
-                audioService: env.audioService
+                songRepository: env.songRepository,
+                audioService: env.audioService,
+                statsStore: env.statsStore
             )
         }
         .overlay(alignment: .bottom) {
@@ -39,6 +48,18 @@ struct QuizView: View {
             }
         }
         .animation(.spring(duration: 0.35), value: viewModel.showingResult)
+        .sheet(isPresented: $showShareSheet) {
+            if let image = shareImage {
+                ShareSheet(items: [image])
+            }
+        }
+    }
+
+    private func handleShare() {
+        shareImage = viewModel.makeShareCard()
+        if shareImage != nil {
+            showShareSheet = true
+        }
     }
 
     private var quizContent: some View {

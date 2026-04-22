@@ -89,4 +89,42 @@ final class QuizEngineTests: XCTestCase {
             XCTAssertEqual(question.correctYear, question.song.fifaYears[0])
         }
     }
+
+    // MARK: - generateSession(for:from:)
+
+    func testDailySessionPreservesInputOrder() {
+        let ordered = Array(songs.prefix(5))
+        let session = engine.generateSession(for: ordered, from: songs)
+        let sessionIDs = session.questions.map { $0.song.id }
+        let expectedIDs = ordered.map { $0.id }
+        XCTAssertEqual(sessionIDs, expectedIDs)
+    }
+
+    func testDailySessionDistractorsAreCorrect() {
+        let orderedSongs = Array(songs.prefix(5))
+        let session = engine.generateSession(for: orderedSongs, from: songs)
+        for question in session.questions {
+            XCTAssertTrue(question.yearOptions.contains(question.correctYear))
+            XCTAssertEqual(question.yearOptions.count, 4)
+        }
+    }
+
+    func testDailySessionSkipsSongsWithoutPreviewURL() {
+        var noPreview = songs[0]
+        noPreview = Song(
+            id: noPreview.id,
+            title: noPreview.title,
+            artist: noPreview.artist,
+            fifaYears: noPreview.fifaYears,
+            previewURL: nil,
+            appleMusicID: nil,
+            spotifyID: nil,
+            era: noPreview.era
+        )
+        let ordered = [noPreview] + Array(songs.prefix(4))
+        let session = engine.generateSession(for: ordered, from: songs)
+        for question in session.questions {
+            XCTAssertNotNil(question.song.previewURL)
+        }
+    }
 }

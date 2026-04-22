@@ -10,43 +10,166 @@ struct HomeView: View {
         ZStack {
             AppColors.background.ignoresSafeArea()
 
-            VStack(spacing: 40) {
-                Spacer()
-
-                Text("Pitch Tunes")
-                    .font(.system(size: 28, weight: .bold))
-                    .foregroundStyle(.white)
-
-                Text("Hear the song. Guess the FIFA year.")
-                    .font(.system(size: 15))
-                    .foregroundStyle(AppColors.textSecondary)
-                    .multilineTextAlignment(.center)
-
-                Spacer()
-
-                Button {
-                    viewModel.playTapped(songRepository: env.songRepository)
-                } label: {
-                    Text("Play")
-                        .font(.system(size: 17, weight: .semibold))
+            VStack(spacing: 0) {
+                // Header
+                VStack(spacing: 6) {
+                    Text("Pitch Tunes")
+                        .font(.system(size: 28, weight: .bold))
                         .foregroundStyle(.white)
-                        .frame(maxWidth: .infinity)
-                        .frame(height: 52)
-                        .background(AppColors.primary)
-                        .clipShape(RoundedRectangle(cornerRadius: 14))
+
+                    Text("Hear the song. Guess the FIFA year.")
+                        .font(.system(size: 15))
+                        .foregroundStyle(AppColors.textSecondary)
+                }
+                .padding(.top, 56)
+                .padding(.bottom, 40)
+
+                // Cards
+                VStack(spacing: 12) {
+                    dailyChallengeCard
+                    randomCard
                 }
                 .padding(.horizontal, 16)
-                .padding(.bottom, 48)
+
+                Spacer()
             }
         }
-        .fullScreenCover(isPresented: $vm.showQuiz) {
-            QuizView()
+        .fullScreenCover(item: $vm.pendingMode) { mode in
+            QuizView(mode: mode)
                 .environment(env)
         }
-        .alert("No songs available", isPresented: $vm.showEmptyPoolAlert) {
+        .alert("Come back tomorrow", isPresented: $vm.showComeBackAlert) {
             Button("OK", role: .cancel) {}
         } message: {
-            Text("Run scripts/enrich_songs.py to populate preview URLs.")
+            Text("Come back tomorrow for a new challenge.")
         }
+        .onAppear {
+            viewModel.fetchDailyChallenge(service: env.dailyChallengeService)
+        }
+    }
+
+    // MARK: - Daily Challenge Card
+
+    @ViewBuilder
+    private var dailyChallengeCard: some View {
+        let state = env.dailyChallengeService.state
+        let isCompleted = env.statsStore.hasPlayedTodaysChallenge
+        let dailyResult = env.statsStore.lastDailyResult
+
+        Button {
+            viewModel.dailyChallengeTapped(
+                service: env.dailyChallengeService,
+                statsStore: env.statsStore
+            )
+        } label: {
+            HStack(spacing: 16) {
+                Image(systemName: isCompleted ? "checkmark.circle.fill" : "calendar")
+                    .font(.system(size: 22, weight: .semibold))
+                    .foregroundStyle(isCompleted ? AppColors.correct : AppColors.primary)
+                    .frame(width: 28)
+
+                VStack(alignment: .leading, spacing: 4) {
+                    Text("Today's Challenge")
+                        .font(.system(size: 15, weight: .semibold))
+                        .foregroundStyle(.white)
+
+                    Group {
+                        if case .loading = state {
+                            Text("Loading…")
+                        } else if isCompleted, let result = dailyResult {
+                            Text("Completed · \(result.correctCount)/10 ✓")
+                                .foregroundStyle(AppColors.correct)
+                        } else {
+                            Text(formattedToday())
+                        }
+                    }
+                    .font(.system(size: 13))
+                    .foregroundStyle(AppColors.textSecondary)
+                }
+                .redacted(reason: state == .loading ? .placeholder : [])
+
+                Spacer()
+
+                if case .unavailable = state {
+                    Image(systemName: "wifi.slash")
+                        .font(.system(size: 15))
+                        .foregroundStyle(AppColors.textSecondary)
+                } else {
+                    Image(systemName: "chevron.right")
+                        .font(.system(size: 13, weight: .semibold))
+                        .foregroundStyle(AppColors.textSecondary)
+                }
+            }
+            .padding(20)
+            .frame(maxWidth: .infinity, minHeight: 88)
+            .background(
+                isCompleted
+                    ? AppColors.correct.opacity(0.15)
+                    : AppColors.surface
+            )
+            .clipShape(RoundedRectangle(cornerRadius: 12))
+            .overlay(
+                RoundedRectangle(cornerRadius: 12)
+                    .stroke(
+                        isCompleted ? AppColors.correct.opacity(0.4) : AppColors.border,
+                        lineWidth: 1.5
+                    )
+            )
+        }
+        .disabled({
+            if case .unavailable = state { return true }
+            if case .loading = state { return true }
+            return false
+        }())
+        .opacity({
+            if case .unavailable = state { return 0.5 }
+            return 1.0
+        }())
+    }
+
+    // MARK: - Random Card
+
+    private var randomCard: some View {
+        Button {
+            viewModel.randomTapped(songRepository: env.songRepository)
+        } label: {
+            HStack(spacing: 16) {
+                Image(systemName: "shuffle")
+                    .font(.system(size: 22, weight: .semibold))
+                    .foregroundStyle(AppColors.primary)
+                    .frame(width: 28)
+
+                VStack(alignment: .leading, spacing: 4) {
+                    Text("Play Random")
+                        .font(.system(size: 15, weight: .semibold))
+                        .foregroundStyle(.white)
+
+                    Text("10 questions")
+                        .font(.system(size: 13))
+                        .foregroundStyle(AppColors.textSecondary)
+                }
+
+                Spacer()
+
+                Image(systemName: "chevron.right")
+                    .font(.system(size: 13, weight: .semibold))
+                    .foregroundStyle(AppColors.textSecondary)
+            }
+            .padding(20)
+            .frame(maxWidth: .infinity, minHeight: 88)
+            .background(AppColors.surface)
+            .clipShape(RoundedRectangle(cornerRadius: 12))
+            .overlay(
+                RoundedRectangle(cornerRadius: 12)
+                    .stroke(AppColors.border, lineWidth: 1.5)
+            )
+        }
+    }
+
+    private func formattedToday() -> String {
+        let formatter = DateFormatter()
+        formatter.dateStyle = .long
+        formatter.timeStyle = .none
+        return formatter.string(from: Date())
     }
 }

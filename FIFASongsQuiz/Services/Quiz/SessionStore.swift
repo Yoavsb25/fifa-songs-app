@@ -6,6 +6,7 @@ import Foundation
     private(set) var answers: [AnswerResult] = []
     private(set) var score: Int = 0
     private(set) var streak: Int = 0
+    private(set) var peakStreak: Int = 0
 
     var currentQuestion: QuizQuestion? { questions[safe: currentIndex] }
     var isComplete: Bool { currentIndex >= questions.count && !questions.isEmpty }
@@ -21,6 +22,7 @@ import Foundation
         answers.append(AnswerResult(question: question, selectedYear: year))
         if isCorrect {
             streak += 1
+            peakStreak = max(peakStreak, streak)
             score += 100 * min(streak, 5)
         } else {
             streak = 0
@@ -38,5 +40,6 @@ import Foundation
         answers = []
         score = 0
         streak = 0
+        peakStreak = 0
     }
 }

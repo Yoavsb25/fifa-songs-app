@@ -20,6 +20,11 @@ import Foundation
         allSongs.filter { $0.previewURL != nil }
     }
 
+    func songs(withIDs ids: [String]) -> [Song] {
+        let lookup = Dictionary(uniqueKeysWithValues: allSongs.map { ($0.id, $0) })
+        return ids.compactMap { lookup[$0] }
+    }
+
     private static func load() -> [Song] {
         guard let url = Bundle.main.url(forResource: "songs", withExtension: "json"),
               let data = try? Data(contentsOf: url) else {
