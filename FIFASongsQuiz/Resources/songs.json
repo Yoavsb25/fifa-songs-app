@@ -1,202 +1,2402 @@
 [
-  { "id": "blur-song-2-1998", "title": "Song 2", "artist": "Blur", "fifa_years": [1998], "preview_url": null, "apple_music_id": null, "spotify_id": null, "era": "early" },
-  { "id": "the-crystal-method-keep-hope-alive-1998", "title": "Keep Hope Alive", "artist": "The Crystal Method", "fifa_years": [1998], "preview_url": null, "apple_music_id": null, "spotify_id": null, "era": "early" },
-  { "id": "chumbawamba-tubthumping-1998", "title": "Tubthumping", "artist": "Chumbawamba", "fifa_years": [1998], "preview_url": null, "apple_music_id": null, "spotify_id": null, "era": "early" },
-  { "id": "junkie-xl-more-1998", "title": "More", "artist": "Junkie XL", "fifa_years": [1998], "preview_url": null, "apple_music_id": null, "spotify_id": null, "era": "early" },
-  { "id": "the-crystal-method-busy-child-1998", "title": "Busy Child", "artist": "The Crystal Method", "fifa_years": [1998], "preview_url": null, "apple_music_id": null, "spotify_id": null, "era": "early" },
-  { "id": "electric-skychurch-hugga-bear-1998", "title": "Hugga Bear", "artist": "Electric Skychurch", "fifa_years": [1998], "preview_url": null, "apple_music_id": null, "spotify_id": null, "era": "early" },
-  { "id": "the-crystal-method-now-is-the-time-1998", "title": "Now Is The Time", "artist": "The Crystal Method", "fifa_years": [1998], "preview_url": null, "apple_music_id": null, "spotify_id": null, "era": "early" },
-  { "id": "fatboy-slim-the-rockafeller-skank-1999", "title": "The Rockafeller Skank", "artist": "Fatboy Slim", "fifa_years": [1999], "preview_url": null, "apple_music_id": null, "spotify_id": null, "era": "early" },
-  { "id": "lionrock-rude-boy-rock-1999", "title": "Rude Boy Rock", "artist": "Lionrock", "fifa_years": [1999], "preview_url": null, "apple_music_id": null, "spotify_id": null, "era": "early" },
-  { "id": "danmass-gotta-learn-1999", "title": "Gotta Learn", "artist": "Danmass", "fifa_years": [1999], "preview_url": null, "apple_music_id": null, "spotify_id": null, "era": "early" },
-  { "id": "dylan-rhymes-naked-and-ashamed-1999", "title": "Naked and Ashamed", "artist": "Dylan Rhymes", "fifa_years": [1999], "preview_url": null, "apple_music_id": null, "spotify_id": null, "era": "early" },
-  { "id": "god-within-raincry-1999", "title": "Raincry", "artist": "God Within", "fifa_years": [1999], "preview_url": null, "apple_music_id": null, "spotify_id": null, "era": "early" },
-  { "id": "gattis-passion-1999", "title": "Passion", "artist": "Gattis", "fifa_years": [1999], "preview_url": null, "apple_music_id": null, "spotify_id": null, "era": "early" },
-  { "id": "new-order-blue-monday-1999", "title": "Blue Monday", "artist": "New Order", "fifa_years": [1999], "preview_url": null, "apple_music_id": null, "spotify_id": null, "era": "early" },
-  { "id": "robbie-williams-its-only-us-2000", "title": "It's Only Us", "artist": "Robbie Williams", "fifa_years": [2000], "preview_url": null, "apple_music_id": null, "spotify_id": null, "era": "early" },
-  { "id": "apollo-440-stop-the-rock-2000", "title": "Stop the Rock", "artist": "Apollo 440", "fifa_years": [2000], "preview_url": null, "apple_music_id": null, "spotify_id": null, "era": "early" },
-  { "id": "reel-big-fish-sell-out-2000", "title": "Sell Out", "artist": "Reel Big Fish", "fifa_years": [2000], "preview_url": null, "apple_music_id": null, "spotify_id": null, "era": "early" },
-  { "id": "luna-lc001-2000", "title": "LC001", "artist": "Luna", "fifa_years": [2000], "preview_url": null, "apple_music_id": null, "spotify_id": null, "era": "early" },
-  { "id": "gay-dad-joy-2000", "title": "Joy!", "artist": "Gay Dad", "fifa_years": [2000], "preview_url": null, "apple_music_id": null, "spotify_id": null, "era": "early" },
-  { "id": "sniper-zinardi-2000", "title": "Zinardi", "artist": "Sniper", "fifa_years": [2000], "preview_url": null, "apple_music_id": null, "spotify_id": null, "era": "early" },
-  { "id": "sniper-cross-fader-dominator-2000", "title": "Cross Fader Dominator", "artist": "Sniper", "fifa_years": [2000], "preview_url": null, "apple_music_id": null, "spotify_id": null, "era": "early" },
-  { "id": "moby-bodyrock-2001", "title": "Bodyrock", "artist": "Moby", "fifa_years": [2001], "preview_url": null, "apple_music_id": null, "spotify_id": null, "era": "early" },
-  { "id": "utah-saints-power-to-the-beats-2001", "title": "Power to the Beats", "artist": "Utah Saints", "fifa_years": [2001], "preview_url": null, "apple_music_id": null, "spotify_id": null, "era": "early" },
-  { "id": "grand-theft-audio-we-luv-you-2001", "title": "We Luv You", "artist": "Grand Theft Audio", "fifa_years": [2001], "preview_url": null, "apple_music_id": null, "spotify_id": null, "era": "early" },
-  { "id": "curve-tension-2001", "title": "Tension", "artist": "Curve", "fifa_years": [2001], "preview_url": null, "apple_music_id": null, "spotify_id": null, "era": "early" },
-  { "id": "funckarma-fly-away-2001", "title": "Fly Away", "artist": "Funckarma", "fifa_years": [2001], "preview_url": null, "apple_music_id": null, "spotify_id": null, "era": "early" },
-  { "id": "alan-braxe-and-fred-falke-routine-2001", "title": "Routine", "artist": "Alan Braxe & Fred Falke", "fifa_years": [2001], "preview_url": null, "apple_music_id": null, "spotify_id": null, "era": "early" },
-  { "id": "lunatic-calm-chinese-burn-2001", "title": "Chinese Burn", "artist": "Lunatic Calm", "fifa_years": [2001], "preview_url": null, "apple_music_id": null, "spotify_id": null, "era": "early" },
-  { "id": "gorillaz-19-2000-soulchild-remix-2002", "title": "19-2000 (Soulchild Remix)", "artist": "Gorillaz", "fifa_years": [2002], "preview_url": null, "apple_music_id": null, "spotify_id": null, "era": "early" },
-  { "id": "cirrus-stop-and-panic-2002", "title": "Stop and Panic", "artist": "Cirrus", "fifa_years": [2002], "preview_url": null, "apple_music_id": null, "spotify_id": null, "era": "early" },
-  { "id": "bt-never-gonna-come-back-down-2002", "title": "Never Gonna Come Back Down", "artist": "BT", "fifa_years": [2002], "preview_url": null, "apple_music_id": null, "spotify_id": null, "era": "early" },
-  { "id": "gouryella-tenshi-2002", "title": "Tenshi", "artist": "Gouryella", "fifa_years": [2002], "preview_url": null, "apple_music_id": null, "spotify_id": null, "era": "early" },
-  { "id": "sandy-vs-tricia-overdrive-2002", "title": "Overdrive", "artist": "Sandy vs. Tricia", "fifa_years": [2002], "preview_url": null, "apple_music_id": null, "spotify_id": null, "era": "early" },
-  { "id": "schiller-das-spiel-2002", "title": "Das Spiel", "artist": "Schiller", "fifa_years": [2002], "preview_url": null, "apple_music_id": null, "spotify_id": null, "era": "early" },
-  { "id": "salt-tank-first-contact-2002", "title": "First Contact", "artist": "Salt Tank", "fifa_years": [2002], "preview_url": null, "apple_music_id": null, "spotify_id": null, "era": "early" },
-  { "id": "avril-lavigne-complicated-pablo-la-rosa-remix-2003", "title": "Complicated (Pablo La Rosa Remix)", "artist": "Avril Lavigne", "fifa_years": [2003], "preview_url": null, "apple_music_id": null, "spotify_id": null, "era": "early" },
-  { "id": "safri-duo-played-a-live-the-bongo-song-2003", "title": "Played-A-Live (The Bongo Song)", "artist": "Safri Duo", "fifa_years": [2003], "preview_url": null, "apple_music_id": null, "spotify_id": null, "era": "early" },
-  { "id": "kosheen-hide-u-2003", "title": "Hide U", "artist": "Kosheen", "fifa_years": [2003], "preview_url": null, "apple_music_id": null, "spotify_id": null, "era": "early" },
-  { "id": "antiloop-in-my-mind-2003", "title": "In My Mind", "artist": "Antiloop", "fifa_years": [2003], "preview_url": null, "apple_music_id": null, "spotify_id": null, "era": "early" },
-  { "id": "timo-maas-to-get-down-2003", "title": "To Get Down", "artist": "Timo Maas", "fifa_years": [2003], "preview_url": null, "apple_music_id": null, "spotify_id": null, "era": "early" },
-  { "id": "united-pride-2003", "title": "Pride", "artist": "(u)nited", "fifa_years": [2003], "preview_url": null, "apple_music_id": null, "spotify_id": null, "era": "early" },
-  { "id": "ms-dynamite-dy-na-mi-tee-2003", "title": "Dy-Na-Mi-Tee", "artist": "Ms. Dynamite", "fifa_years": [2003], "preview_url": null, "apple_music_id": null, "spotify_id": null, "era": "early" },
-  { "id": "kings-of-leon-red-morning-light-2004", "title": "Red Morning Light", "artist": "Kings of Leon", "fifa_years": [2004], "preview_url": null, "apple_music_id": null, "spotify_id": null, "era": "early" },
-  { "id": "kasabian-lsf-2004", "title": "L.S.F.", "artist": "Kasabian", "fifa_years": [2004], "preview_url": null, "apple_music_id": null, "spotify_id": null, "era": "early" },
-  { "id": "the-dandy-warhols-we-used-to-be-friends-2004", "title": "We Used to Be Friends", "artist": "The Dandy Warhols", "fifa_years": [2004], "preview_url": null, "apple_music_id": null, "spotify_id": null, "era": "early" },
-  { "id": "caesars-jerk-it-out-2004", "title": "Jerk It Out", "artist": "Caesars", "fifa_years": [2004], "preview_url": null, "apple_music_id": null, "spotify_id": null, "era": "early" },
-  { "id": "the-jam-town-called-malice-2004", "title": "Town Called Malice", "artist": "The Jam", "fifa_years": [2004], "preview_url": null, "apple_music_id": null, "spotify_id": null, "era": "early" },
-  { "id": "lostprophets-burn-burn-2004", "title": "Burn Burn", "artist": "Lostprophets", "fifa_years": [2004], "preview_url": null, "apple_music_id": null, "spotify_id": null, "era": "early" },
-  { "id": "radiohead-the-gloaming-2004", "title": "The Gloaming", "artist": "Radiohead", "fifa_years": [2004], "preview_url": null, "apple_music_id": null, "spotify_id": null, "era": "early" },
-  { "id": "franz-ferdinand-take-me-out-2005", "title": "Take Me Out", "artist": "Franz Ferdinand", "fifa_years": [2005], "preview_url": null, "apple_music_id": null, "spotify_id": null, "era": "early" },
-  { "id": "the-streets-fit-but-you-know-it-2005", "title": "Fit But You Know It", "artist": "The Streets", "fifa_years": [2005], "preview_url": null, "apple_music_id": null, "spotify_id": null, "era": "early" },
-  { "id": "scissor-sisters-take-your-mama-2005", "title": "Take Your Mama", "artist": "Scissor Sisters", "fifa_years": [2005], "preview_url": null, "apple_music_id": null, "spotify_id": null, "era": "early" },
-  { "id": "modest-mouse-float-on-2005", "title": "Float On", "artist": "Modest Mouse", "fifa_years": [2005], "preview_url": null, "apple_music_id": null, "spotify_id": null, "era": "early" },
-  { "id": "gwen-stefani-what-you-waiting-for-jacques-lu-cont-remix-2005", "title": "What You Waiting For? (Jacques Lu Cont Remix)", "artist": "Gwen Stefani", "fifa_years": [2005], "preview_url": null, "apple_music_id": null, "spotify_id": null, "era": "early" },
-  { "id": "morrissey-irish-blood-english-heart-2005", "title": "Irish Blood, English Heart", "artist": "Morrissey", "fifa_years": [2005], "preview_url": null, "apple_music_id": null, "spotify_id": null, "era": "early" },
-  { "id": "the-subways-rock-n-roll-queen-2005", "title": "Rock n Roll Queen", "artist": "The Subways", "fifa_years": [2005], "preview_url": null, "apple_music_id": null, "spotify_id": null, "era": "early" },
-  { "id": "bloc-party-helicopter-2006", "title": "Helicopter", "artist": "Bloc Party", "fifa_years": [2006], "preview_url": null, "apple_music_id": null, "spotify_id": null, "era": "golden" },
-  { "id": "damian-marley-welcome-to-jamrock-2006", "title": "Welcome to Jamrock", "artist": "Damian Marley", "fifa_years": [2006], "preview_url": null, "apple_music_id": null, "spotify_id": null, "era": "golden" },
-  { "id": "oasis-lyla-2006", "title": "Lyla", "artist": "Oasis", "fifa_years": [2006], "preview_url": null, "apple_music_id": null, "spotify_id": null, "era": "golden" },
-  { "id": "teddybears-sthlm-cobrastyle-2006", "title": "Cobrastyle", "artist": "Teddybears Sthlm", "fifa_years": [2006], "preview_url": null, "apple_music_id": null, "spotify_id": null, "era": "golden" },
-  { "id": "doves-black-and-white-town-2006", "title": "Black and White Town", "artist": "Doves", "fifa_years": [2006], "preview_url": null, "apple_music_id": null, "spotify_id": null, "era": "golden" },
-  { "id": "franz-ferdinand-do-you-want-to-2006", "title": "Do You Want To", "artist": "Franz Ferdinand", "fifa_years": [2006], "preview_url": null, "apple_music_id": null, "spotify_id": null, "era": "golden" },
-  { "id": "soulwax-no-mans-land-2006", "title": "No Mans Land", "artist": "Soulwax", "fifa_years": [2006], "preview_url": null, "apple_music_id": null, "spotify_id": null, "era": "golden" },
-  { "id": "muse-supermassive-black-hole-2007", "title": "Supermassive Black Hole", "artist": "Muse", "fifa_years": [2007], "preview_url": null, "apple_music_id": null, "spotify_id": null, "era": "golden" },
-  { "id": "keane-nothing-in-my-way-2007", "title": "Nothing in My Way", "artist": "Keane", "fifa_years": [2007], "preview_url": null, "apple_music_id": null, "spotify_id": null, "era": "golden" },
-  { "id": "the-feeling-sewn-2007", "title": "Sewn", "artist": "The Feeling", "fifa_years": [2007], "preview_url": null, "apple_music_id": null, "spotify_id": null, "era": "golden" },
-  { "id": "the-automatic-monster-2007", "title": "Monster", "artist": "The Automatic", "fifa_years": [2007], "preview_url": null, "apple_music_id": null, "spotify_id": null, "era": "golden" },
-  { "id": "peter-bjorn-and-john-young-folks-2007", "title": "Young Folks", "artist": "Peter Bjorn and John", "fifa_years": [2007], "preview_url": null, "apple_music_id": null, "spotify_id": null, "era": "golden" },
-  { "id": "the-infadels-cant-get-enough-2007", "title": "Can't Get Enough", "artist": "The Infadels", "fifa_years": [2007], "preview_url": null, "apple_music_id": null, "spotify_id": null, "era": "golden" },
-  { "id": "the-prototypes-kaleidoscope-2007", "title": "Kaleidoscope", "artist": "The Prototypes", "fifa_years": [2007], "preview_url": null, "apple_music_id": null, "spotify_id": null, "era": "golden" },
-  { "id": "the-hoosiers-goodbye-mr-a-2008", "title": "Goodbye Mr A", "artist": "The Hoosiers", "fifa_years": [2008], "preview_url": null, "apple_music_id": null, "spotify_id": null, "era": "golden" },
-  { "id": "junkie-xl-clash-2008", "title": "Clash", "artist": "Junkie XL", "fifa_years": [2008], "preview_url": null, "apple_music_id": null, "spotify_id": null, "era": "golden" },
-  { "id": "duffy-mercy-2008", "title": "Mercy", "artist": "Duffy", "fifa_years": [2008], "preview_url": null, "apple_music_id": null, "spotify_id": null, "era": "golden" },
-  { "id": "the-veronicas-untouched-2008", "title": "Untouched", "artist": "The Veronicas", "fifa_years": [2008], "preview_url": null, "apple_music_id": null, "spotify_id": null, "era": "golden" },
-  { "id": "a-silent-film-you-will-leave-a-mark-2008", "title": "You Will Leave a Mark", "artist": "A Silent Film", "fifa_years": [2008], "preview_url": null, "apple_music_id": null, "spotify_id": null, "era": "golden" },
-  { "id": "datarock-fa-fa-fa-2008", "title": "Fa-Fa-Fa", "artist": "Datarock", "fifa_years": [2008], "preview_url": null, "apple_music_id": null, "spotify_id": null, "era": "golden" },
-  { "id": "the-wombats-moving-to-new-york-2008", "title": "Moving to New York", "artist": "The Wombats", "fifa_years": [2008], "preview_url": null, "apple_music_id": null, "spotify_id": null, "era": "golden" },
-  { "id": "mgmt-kids-2009", "title": "Kids", "artist": "MGMT", "fifa_years": [2009], "preview_url": null, "apple_music_id": null, "spotify_id": null, "era": "golden" },
-  { "id": "lykke-li-im-good-im-gone-2009", "title": "I'm Good, I'm Gone", "artist": "Lykke Li", "fifa_years": [2009], "preview_url": null, "apple_music_id": null, "spotify_id": null, "era": "golden" },
-  { "id": "the-kooks-moving-on-2009", "title": "Moving On", "artist": "The Kooks", "fifa_years": [2009], "preview_url": null, "apple_music_id": null, "spotify_id": null, "era": "golden" },
-  { "id": "cut-copy-lights-and-music-2009", "title": "Lights & Music", "artist": "Cut Copy", "fifa_years": [2009], "preview_url": null, "apple_music_id": null, "spotify_id": null, "era": "golden" },
-  { "id": "mia-paper-planes-2009", "title": "Paper Planes", "artist": "M.I.A.", "fifa_years": [2009], "preview_url": null, "apple_music_id": null, "spotify_id": null, "era": "golden" },
-  { "id": "the-script-many-too-many-2009", "title": "Many Too Many", "artist": "The Script", "fifa_years": [2009], "preview_url": null, "apple_music_id": null, "spotify_id": null, "era": "golden" },
-  { "id": "michael-franti-and-spearhead-say-hey-i-love-you-2009", "title": "Say Hey (I Love You)", "artist": "Michael Franti & Spearhead", "fifa_years": [2009], "preview_url": null, "apple_music_id": null, "spotify_id": null, "era": "golden" },
-  { "id": "peter-doherty-last-of-the-english-roses-2010", "title": "Last of the English Roses", "artist": "Peter Doherty", "fifa_years": [2010], "preview_url": null, "apple_music_id": null, "spotify_id": null, "era": "golden" },
-  { "id": "two-door-cinema-club-i-can-talk-2010", "title": "I Can Talk", "artist": "Two Door Cinema Club", "fifa_years": [2010], "preview_url": null, "apple_music_id": null, "spotify_id": null, "era": "golden" },
-  { "id": "major-lazer-hold-the-line-2010", "title": "Hold the Line", "artist": "Major Lazer", "fifa_years": [2010], "preview_url": null, "apple_music_id": null, "spotify_id": null, "era": "golden" },
-  { "id": "the-temper-trap-science-of-fear-2010", "title": "Science of Fear", "artist": "The Temper Trap", "fifa_years": [2010], "preview_url": null, "apple_music_id": null, "spotify_id": null, "era": "golden" },
-  { "id": "metric-gold-guns-girls-2010", "title": "Gold Guns Girls", "artist": "Metric", "fifa_years": [2010], "preview_url": null, "apple_music_id": null, "spotify_id": null, "era": "golden" },
-  { "id": "tommy-sparks-shes-got-me-dancing-2010", "title": "She's Got Me Dancing", "artist": "Tommy Sparks", "fifa_years": [2010], "preview_url": null, "apple_music_id": null, "spotify_id": null, "era": "golden" },
-  { "id": "the-whitest-boy-alive-1517-2010", "title": "1517", "artist": "The Whitest Boy Alive", "fifa_years": [2010], "preview_url": null, "apple_music_id": null, "spotify_id": null, "era": "golden" },
-  { "id": "mark-ronson-and-the-business-intl-bang-bang-bang-2011", "title": "Bang Bang Bang", "artist": "Mark Ronson & The Business Intl.", "fifa_years": [2011], "preview_url": null, "apple_music_id": null, "spotify_id": null, "era": "golden" },
-  { "id": "two-door-cinema-club-undercover-martyn-2011", "title": "Undercover Martyn", "artist": "Two Door Cinema Club", "fifa_years": [2011], "preview_url": null, "apple_music_id": null, "spotify_id": null, "era": "golden" },
-  { "id": "gorillaz-rhinestone-eyes-2011", "title": "Rhinestone Eyes", "artist": "Gorillaz", "fifa_years": [2011], "preview_url": null, "apple_music_id": null, "spotify_id": null, "era": "golden" },
-  { "id": "the-black-keys-tighten-up-2011", "title": "Tighten Up", "artist": "The Black Keys", "fifa_years": [2011], "preview_url": null, "apple_music_id": null, "spotify_id": null, "era": "golden" },
-  { "id": "knaan-wavin-flag-2011", "title": "Wavin' Flag", "artist": "K'naan", "fifa_years": [2011], "preview_url": null, "apple_music_id": null, "spotify_id": null, "era": "golden" },
-  { "id": "wyvern-lingo-odyssey-2011", "title": "Odyssey", "artist": "Wyvern Lingo", "fifa_years": [2011], "preview_url": null, "apple_music_id": null, "spotify_id": null, "era": "golden" },
-  { "id": "black-eyed-peas-dont-stop-the-party-2011", "title": "Don't Stop the Party", "artist": "Black Eyed Peas", "fifa_years": [2011], "preview_url": null, "apple_music_id": null, "spotify_id": null, "era": "golden" },
-  { "id": "foster-the-people-call-it-what-you-want-2012", "title": "Call It What You Want", "artist": "Foster the People", "fifa_years": [2012], "preview_url": null, "apple_music_id": null, "spotify_id": null, "era": "golden" },
-  { "id": "the-naked-and-famous-punching-in-a-dream-2012", "title": "Punching in a Dream", "artist": "The Naked and Famous", "fifa_years": [2012], "preview_url": null, "apple_music_id": null, "spotify_id": null, "era": "golden" },
-  { "id": "the-medics-city-2012", "title": "City", "artist": "The Medics", "fifa_years": [2012], "preview_url": null, "apple_music_id": null, "spotify_id": null, "era": "golden" },
-  { "id": "the-strokes-machu-picchu-2012", "title": "Machu Picchu", "artist": "The Strokes", "fifa_years": [2012], "preview_url": null, "apple_music_id": null, "spotify_id": null, "era": "golden" },
-  { "id": "little-dragon-nightlight-2012", "title": "Nightlight", "artist": "Little Dragon", "fifa_years": [2012], "preview_url": null, "apple_music_id": null, "spotify_id": null, "era": "golden" },
-  { "id": "digitalism-circles-2012", "title": "Circles", "artist": "Digitalism", "fifa_years": [2012], "preview_url": null, "apple_music_id": null, "spotify_id": null, "era": "golden" },
-  { "id": "givers-up-up-up-2012", "title": "Up Up Up", "artist": "Givers", "fifa_years": [2012], "preview_url": null, "apple_music_id": null, "spotify_id": null, "era": "golden" },
-  { "id": "marteria-verstrahlt-2012", "title": "Verstrahlt", "artist": "Marteria", "fifa_years": [2012], "preview_url": null, "apple_music_id": null, "spotify_id": null, "era": "golden" },
-  { "id": "imagine-dragons-on-top-of-the-world-2013", "title": "On Top of the World", "artist": "Imagine Dragons", "fifa_years": [2013], "preview_url": null, "apple_music_id": null, "spotify_id": null, "era": "golden" },
-  { "id": "kasabian-club-foot-2013", "title": "Club Foot", "artist": "Kasabian", "fifa_years": [2013], "preview_url": null, "apple_music_id": null, "spotify_id": null, "era": "golden" },
-  { "id": "bloc-party-we-are-not-good-people-2013", "title": "We Are Not Good People", "artist": "Bloc Party", "fifa_years": [2013], "preview_url": null, "apple_music_id": null, "spotify_id": null, "era": "golden" },
-  { "id": "madeon-finale-2013", "title": "Finale", "artist": "Madeon", "fifa_years": [2013], "preview_url": null, "apple_music_id": null, "spotify_id": null, "era": "golden" },
-  { "id": "two-door-cinema-club-sleep-alone-2013", "title": "Sleep Alone", "artist": "Two Door Cinema Club", "fifa_years": [2013], "preview_url": null, "apple_music_id": null, "spotify_id": null, "era": "golden" },
-  { "id": "deadmau5-professional-griefers-2013", "title": "Professional Griefers", "artist": "deadmau5 ft. Gerard Way", "fifa_years": [2013], "preview_url": null, "apple_music_id": null, "spotify_id": null, "era": "golden" },
-  { "id": "the-presets-ghosts-2013", "title": "Ghosts", "artist": "The Presets", "fifa_years": [2013], "preview_url": null, "apple_music_id": null, "spotify_id": null, "era": "golden" },
-  { "id": "fitz-and-the-tantrums-spark-2013", "title": "Spark", "artist": "Fitz and the Tantrums", "fifa_years": [2013], "preview_url": null, "apple_music_id": null, "spotify_id": null, "era": "golden" },
-  { "id": "bastille-pompeii-2014", "title": "Pompeii", "artist": "Bastille", "fifa_years": [2014], "preview_url": null, "apple_music_id": null, "spotify_id": null, "era": "golden" },
-  { "id": "john-newman-love-me-again-2014", "title": "Love Me Again", "artist": "John Newman", "fifa_years": [2014], "preview_url": null, "apple_music_id": null, "spotify_id": null, "era": "golden" },
-  { "id": "disclosure-f-for-you-2014", "title": "F For You", "artist": "Disclosure", "fifa_years": [2014], "preview_url": null, "apple_music_id": null, "spotify_id": null, "era": "golden" },
-  { "id": "smallpools-dreaming-2014", "title": "Dreaming", "artist": "Smallpools", "fifa_years": [2014], "preview_url": null, "apple_music_id": null, "spotify_id": null, "era": "golden" },
-  { "id": "foals-my-number-2014", "title": "My Number", "artist": "Foals", "fifa_years": [2014], "preview_url": null, "apple_music_id": null, "spotify_id": null, "era": "golden" },
-  { "id": "olympic-ayres-magic-2014", "title": "Magic", "artist": "Olympic Ayres", "fifa_years": [2014], "preview_url": null, "apple_music_id": null, "spotify_id": null, "era": "golden" },
-  { "id": "empire-of-the-sun-alive-2014", "title": "Alive", "artist": "Empire of the Sun", "fifa_years": [2014], "preview_url": null, "apple_music_id": null, "spotify_id": null, "era": "golden" },
-  { "id": "american-authors-hit-it-2014", "title": "Hit It", "artist": "American Authors", "fifa_years": [2014], "preview_url": null, "apple_music_id": null, "spotify_id": null, "era": "golden" },
-  { "id": "avicii-the-nights-2015", "title": "The Nights", "artist": "Avicii", "fifa_years": [2015], "preview_url": null, "apple_music_id": null, "spotify_id": null, "era": "golden" },
-  { "id": "vance-joy-mess-is-mine-2015", "title": "Mess Is Mine", "artist": "Vance Joy", "fifa_years": [2015], "preview_url": null, "apple_music_id": null, "spotify_id": null, "era": "golden" },
-  { "id": "jungle-busy-earnin-2015", "title": "Busy Earnin'", "artist": "Jungle", "fifa_years": [2015], "preview_url": null, "apple_music_id": null, "spotify_id": null, "era": "golden" },
-  { "id": "milky-chance-down-by-the-river-2015", "title": "Down by the River", "artist": "Milky Chance", "fifa_years": [2015], "preview_url": null, "apple_music_id": null, "spotify_id": null, "era": "golden" },
-  { "id": "kwabs-walk-2015", "title": "Walk", "artist": "Kwabs", "fifa_years": [2015], "preview_url": null, "apple_music_id": null, "spotify_id": null, "era": "golden" },
-  { "id": "foster-the-people-are-you-what-you-want-to-be-2015", "title": "Are You What You Want to Be?", "artist": "Foster the People", "fifa_years": [2015], "preview_url": null, "apple_music_id": null, "spotify_id": null, "era": "golden" },
-  { "id": "fmlybnd-come-alive-2015", "title": "Come Alive", "artist": "FMLYBND", "fifa_years": [2015], "preview_url": null, "apple_music_id": null, "spotify_id": null, "era": "golden" },
-  { "id": "saint-motel-my-type-2015", "title": "My Type", "artist": "Saint Motel", "fifa_years": [2015], "preview_url": null, "apple_music_id": null, "spotify_id": null, "era": "golden" },
-  { "id": "beck-dreams-2016", "title": "Dreams", "artist": "Beck", "fifa_years": [2016], "preview_url": null, "apple_music_id": null, "spotify_id": null, "era": "golden" },
-  { "id": "kygo-id-2016", "title": "ID", "artist": "Kygo", "fifa_years": [2016], "preview_url": null, "apple_music_id": null, "spotify_id": null, "era": "golden" },
-  { "id": "bastille-hangin-2016", "title": "Hangin'", "artist": "Bastille", "fifa_years": [2016], "preview_url": null, "apple_music_id": null, "spotify_id": null, "era": "golden" },
-  { "id": "foals-mountain-at-my-gates-2016", "title": "Mountain at My Gates", "artist": "Foals", "fifa_years": [2016], "preview_url": null, "apple_music_id": null, "spotify_id": null, "era": "golden" },
-  { "id": "best-coast-feeling-ok-2016", "title": "Feeling OK", "artist": "Best Coast", "fifa_years": [2016], "preview_url": null, "apple_music_id": null, "spotify_id": null, "era": "golden" },
-  { "id": "seahaven-pretend-2016", "title": "Pretend", "artist": "Seahaven", "fifa_years": [2016], "preview_url": null, "apple_music_id": null, "spotify_id": null, "era": "golden" },
-  { "id": "bomba-estero-soy-yo-2016", "title": "Soy Yo", "artist": "Bomba Estéreo", "fifa_years": [2016], "preview_url": null, "apple_music_id": null, "spotify_id": null, "era": "golden" },
-  { "id": "glass-animals-youth-2017", "title": "Youth", "artist": "Glass Animals", "fifa_years": [2017], "preview_url": null, "apple_music_id": null, "spotify_id": null, "era": "modern" },
-  { "id": "bastille-send-them-off-2017", "title": "Send Them Off!", "artist": "Bastille", "fifa_years": [2017], "preview_url": null, "apple_music_id": null, "spotify_id": null, "era": "modern" },
-  { "id": "catfish-and-the-bottlemen-postpone-2017", "title": "Postpone", "artist": "Catfish and the Bottlemen", "fifa_years": [2017], "preview_url": null, "apple_music_id": null, "spotify_id": null, "era": "modern" },
-  { "id": "empire-of-the-sun-high-and-low-2017", "title": "High and Low", "artist": "Empire of the Sun", "fifa_years": [2017], "preview_url": null, "apple_music_id": null, "spotify_id": null, "era": "modern" },
-  { "id": "paper-route-chariots-2017", "title": "Chariots", "artist": "Paper Route", "fifa_years": [2017], "preview_url": null, "apple_music_id": null, "spotify_id": null, "era": "modern" },
-  { "id": "phantogram-same-old-blues-2017", "title": "Same Old Blues", "artist": "Phantogram", "fifa_years": [2017], "preview_url": null, "apple_music_id": null, "spotify_id": null, "era": "modern" },
-  { "id": "porter-robinson-and-madeon-shelter-2017", "title": "Shelter", "artist": "Porter Robinson & Madeon", "fifa_years": [2017], "preview_url": null, "apple_music_id": null, "spotify_id": null, "era": "modern" },
-  { "id": "portugal-the-man-live-in-the-moment-2018", "title": "Live in the Moment", "artist": "Portugal. The Man", "fifa_years": [2018], "preview_url": null, "apple_music_id": null, "spotify_id": null, "era": "modern" },
-  { "id": "the-war-on-drugs-holding-on-2018", "title": "Holding On", "artist": "The War on Drugs", "fifa_years": [2018], "preview_url": null, "apple_music_id": null, "spotify_id": null, "era": "modern" },
-  { "id": "tash-sultana-jungle-2018", "title": "Jungle", "artist": "Tash Sultana", "fifa_years": [2018], "preview_url": null, "apple_music_id": null, "spotify_id": null, "era": "modern" },
-  { "id": "kygo-and-justin-jesso-star-gazing-2018", "title": "Star gazing", "artist": "Kygo & Justin Jesso", "fifa_years": [2018], "preview_url": null, "apple_music_id": null, "spotify_id": null, "era": "modern" },
-  { "id": "the-xx-dangerous-2018", "title": "Dangerous", "artist": "The xx", "fifa_years": [2018], "preview_url": null, "apple_music_id": null, "spotify_id": null, "era": "modern" },
-  { "id": "tom-grennan-found-what-ive-been-looking-for-2018", "title": "Found What I've Been Looking For", "artist": "Tom Grennan", "fifa_years": [2018], "preview_url": null, "apple_music_id": null, "spotify_id": null, "era": "modern" },
-  { "id": "the-killers-run-for-cover-2018", "title": "Run For Cover", "artist": "The Killers", "fifa_years": [2018], "preview_url": null, "apple_music_id": null, "spotify_id": null, "era": "modern" },
-  { "id": "childish-gambino-feels-like-summer-2019", "title": "Feels Like Summer", "artist": "Childish Gambino", "fifa_years": [2019], "preview_url": null, "apple_music_id": null, "spotify_id": null, "era": "modern" },
-  { "id": "billie-eilish-you-should-see-me-in-a-crown-2019", "title": "you should see me in a crown", "artist": "Billie Eilish", "fifa_years": [2019], "preview_url": null, "apple_music_id": null, "spotify_id": null, "era": "modern" },
-  { "id": "gorillaz-humility-2019", "title": "Humility", "artist": "Gorillaz", "fifa_years": [2019], "preview_url": null, "apple_music_id": null, "spotify_id": null, "era": "modern" },
-  { "id": "tiesto-and-dzeko-jackie-chan-2019", "title": "Jackie Chan", "artist": "Tiësto & Dzeko ft. Preme & Post Malone", "fifa_years": [2019], "preview_url": null, "apple_music_id": null, "spotify_id": null, "era": "modern" },
-  { "id": "ghali-habibi-2019", "title": "Habibi", "artist": "Ghali", "fifa_years": [2019], "preview_url": null, "apple_music_id": null, "spotify_id": null, "era": "modern" },
-  { "id": "firebeatz-and-schella-lightning-2019", "title": "Lightning", "artist": "Firebeatz & Schella", "fifa_years": [2019], "preview_url": null, "apple_music_id": null, "spotify_id": null, "era": "modern" },
-  { "id": "bugzy-malone-ordinary-people-2019", "title": "Ordinary People", "artist": "Bugzy Malone", "fifa_years": [2019], "preview_url": null, "apple_music_id": null, "spotify_id": null, "era": "modern" },
-  { "id": "j-balvin-and-bad-bunny-que-pena-2020", "title": "Que Pena", "artist": "J Balvin & Bad Bunny", "fifa_years": [2020], "preview_url": null, "apple_music_id": null, "spotify_id": null, "era": "modern" },
-  { "id": "dominic-fike-phone-numbers-2020", "title": "Phone Numbers", "artist": "Dominic Fike", "fifa_years": [2020], "preview_url": null, "apple_music_id": null, "spotify_id": null, "era": "modern" },
-  { "id": "major-lazer-que-calor-2020", "title": "Que Calor", "artist": "Major Lazer ft. J Balvin & El Alfa", "fifa_years": [2020], "preview_url": null, "apple_music_id": null, "spotify_id": null, "era": "modern" },
-  { "id": "goldlink-zulu-screams-2020", "title": "Zulu Screams", "artist": "GoldLink", "fifa_years": [2020], "preview_url": null, "apple_music_id": null, "spotify_id": null, "era": "modern" },
-  { "id": "aj-tracey-stretch-it-2020", "title": "Stretch It", "artist": "AJ Tracey", "fifa_years": [2020], "preview_url": null, "apple_music_id": null, "spotify_id": null, "era": "modern" },
-  { "id": "judah-and-the-lion-why-did-you-run-2020", "title": "Why Did You Run?", "artist": "Judah & the Lion", "fifa_years": [2020], "preview_url": null, "apple_music_id": null, "spotify_id": null, "era": "modern" },
-  { "id": "kaytranada-go-dj-2020", "title": "Go DJ", "artist": "Kaytranada", "fifa_years": [2020], "preview_url": null, "apple_music_id": null, "spotify_id": null, "era": "modern" },
-  { "id": "glass-animals-heat-waves-2021", "title": "Heat Waves", "artist": "Glass Animals", "fifa_years": [2021], "preview_url": null, "apple_music_id": null, "spotify_id": null, "era": "modern" },
-  { "id": "celeste-stop-this-flame-2021", "title": "Stop This Flame", "artist": "Celeste", "fifa_years": [2021], "preview_url": null, "apple_music_id": null, "spotify_id": null, "era": "modern" },
-  { "id": "disclosure-energy-2021", "title": "Energy", "artist": "Disclosure", "fifa_years": [2021], "preview_url": null, "apple_music_id": null, "spotify_id": null, "era": "modern" },
-  { "id": "mac-miller-blue-world-2021", "title": "Blue World", "artist": "Mac Miller", "fifa_years": [2021], "preview_url": null, "apple_music_id": null, "spotify_id": null, "era": "modern" },
-  { "id": "kawala-ticket-to-ride-2021", "title": "Ticket To Ride", "artist": "Kawala", "fifa_years": [2021], "preview_url": null, "apple_music_id": null, "spotify_id": null, "era": "modern" },
-  { "id": "dua-lipa-love-is-religion-the-blessed-madonna-remix-2021", "title": "Love Is Religion (The Blessed Madonna Remix)", "artist": "Dua Lipa", "fifa_years": [2021], "preview_url": null, "apple_music_id": null, "spotify_id": null, "era": "modern" },
-  { "id": "biig-piig-erra-2021", "title": "Erra", "artist": "Biig Piig", "fifa_years": [2021], "preview_url": null, "apple_music_id": null, "spotify_id": null, "era": "modern" },
-  { "id": "glass-animals-i-dont-wanna-talk-i-just-wanna-dance-2022", "title": "I Don't Wanna Talk (I Just Wanna Dance)", "artist": "Glass Animals", "fifa_years": [2022], "preview_url": null, "apple_music_id": null, "spotify_id": null, "era": "modern" },
-  { "id": "chvrches-good-girls-2022", "title": "Good Girls", "artist": "CHVRCHES", "fifa_years": [2022], "preview_url": null, "apple_music_id": null, "spotify_id": null, "era": "modern" },
-  { "id": "joy-crookes-feet-dont-fail-me-now-2022", "title": "Feet Don't Fail Me Now", "artist": "Joy Crookes", "fifa_years": [2022], "preview_url": null, "apple_music_id": null, "spotify_id": null, "era": "modern" },
-  { "id": "elderbrook-and-bob-moses-inner-light-2022", "title": "Inner Light", "artist": "Elderbrook & Bob Moses", "fifa_years": [2022], "preview_url": null, "apple_music_id": null, "spotify_id": null, "era": "modern" },
-  { "id": "girl-in-red-apartment-402-2022", "title": "Apartment 402", "artist": "Girl in Red", "fifa_years": [2022], "preview_url": null, "apple_music_id": null, "spotify_id": null, "era": "modern" },
-  { "id": "lorde-you-shape-me-2022", "title": "You Shape Me", "artist": "Lorde", "fifa_years": [2022], "preview_url": null, "apple_music_id": null, "spotify_id": null, "era": "modern" },
-  { "id": "casper-caan-last-chance-2022", "title": "Last Chance", "artist": "Casper Caan", "fifa_years": [2022], "preview_url": null, "apple_music_id": null, "spotify_id": null, "era": "modern" },
-  { "id": "gorillaz-new-gold-2023", "title": "New Gold", "artist": "Gorillaz ft. Tame Impala & Bootie Brown", "fifa_years": [2023], "preview_url": null, "apple_music_id": null, "spotify_id": null, "era": "modern" },
-  { "id": "yeah-yeah-yeahs-spitting-off-the-edge-of-the-world-2023", "title": "Spitting Off the Edge of the World", "artist": "Yeah Yeah Yeahs", "fifa_years": [2023], "preview_url": null, "apple_music_id": null, "spotify_id": null, "era": "modern" },
-  { "id": "bad-bunny-and-bomba-estero-ojitos-lindos-2023", "title": "Ojitos Lindos", "artist": "Bad Bunny & Bomba Estéreo", "fifa_years": [2023], "preview_url": null, "apple_music_id": null, "spotify_id": null, "era": "modern" },
-  { "id": "disclosure-and-raye-waterfall-2023", "title": "Waterfall", "artist": "Disclosure & RAYE", "fifa_years": [2023], "preview_url": null, "apple_music_id": null, "spotify_id": null, "era": "modern" },
-  { "id": "phoenix-tonight-2023", "title": "Tonight", "artist": "Phoenix ft. Ezra Koenig", "fifa_years": [2023], "preview_url": null, "apple_music_id": null, "spotify_id": null, "era": "modern" },
-  { "id": "kojey-radical-payback-2023", "title": "Payback", "artist": "Kojey Radical ft. Knucks", "fifa_years": [2023], "preview_url": null, "apple_music_id": null, "spotify_id": null, "era": "modern" },
-  { "id": "nia-archives-forbidden-feelingz-2023", "title": "Forbidden Feelingz", "artist": "Nia Archives", "fifa_years": [2023], "preview_url": null, "apple_music_id": null, "spotify_id": null, "era": "modern" },
-  { "id": "the-rolling-stones-angry-2024", "title": "Angry", "artist": "The Rolling Stones", "fifa_years": [2024], "preview_url": null, "apple_music_id": null, "spotify_id": null, "era": "modern" },
-  { "id": "skrillex-fred-again-and-flowdan-rumble-2024", "title": "Rumble", "artist": "Skrillex, Fred again.. & Flowdan", "fifa_years": [2024], "preview_url": null, "apple_music_id": null, "spotify_id": null, "era": "modern" },
-  { "id": "stormzy-longevity-flow-2024", "title": "Longevity Flow", "artist": "Stormzy", "fifa_years": [2024], "preview_url": null, "apple_music_id": null, "spotify_id": null, "era": "modern" },
-  { "id": "the-last-dinner-party-nothing-matters-2024", "title": "Nothing Matters", "artist": "The Last Dinner Party", "fifa_years": [2024], "preview_url": null, "apple_music_id": null, "spotify_id": null, "era": "modern" },
-  { "id": "bas-and-j-cole-passport-bros-2024", "title": "Passport Bros", "artist": "Bas & J. Cole", "fifa_years": [2024], "preview_url": null, "apple_music_id": null, "spotify_id": null, "era": "modern" },
-  { "id": "fred-again-and-obongjayar-adore-u-2024", "title": "adore u", "artist": "Fred again.. & Obongjayar", "fifa_years": [2024], "preview_url": null, "apple_music_id": null, "spotify_id": null, "era": "modern" },
-  { "id": "english-teacher-the-worlds-biggest-paving-slab-2024", "title": "The World's Biggest Paving Slab", "artist": "English Teacher", "fifa_years": [2024], "preview_url": null, "apple_music_id": null, "spotify_id": null, "era": "modern" },
-  { "id": "billie-eilish-chihiro-2025", "title": "CHIHIRO", "artist": "Billie Eilish", "fifa_years": [2025], "preview_url": null, "apple_music_id": null, "spotify_id": null, "era": "modern" },
-  { "id": "catfish-and-the-bottlemen-suntitled-2025", "title": "Suntitled", "artist": "Catfish and the Bottlemen", "fifa_years": [2025], "preview_url": null, "apple_music_id": null, "spotify_id": null, "era": "modern" },
-  { "id": "fontaines-dc-starburster-2025", "title": "Starburster", "artist": "Fontaines D.C.", "fifa_years": [2025], "preview_url": null, "apple_music_id": null, "spotify_id": null, "era": "modern" },
-  { "id": "charli-xcx-sympathy-is-a-knife-2025", "title": "Sympathy is a knife", "artist": "Charli xcx", "fifa_years": [2025], "preview_url": null, "apple_music_id": null, "spotify_id": null, "era": "modern" },
-  { "id": "fred-again-places-to-be-2025", "title": "places to be", "artist": "Fred again.., Anderson .Paak & CHIKA", "fifa_years": [2025], "preview_url": null, "apple_music_id": null, "spotify_id": null, "era": "modern" },
-  { "id": "jamie-xx-all-you-children-2025", "title": "All You Children", "artist": "Jamie xx ft. The Avalanches", "fifa_years": [2025], "preview_url": null, "apple_music_id": null, "spotify_id": null, "era": "modern" },
-  { "id": "disclosure-shes-gone-dance-on-2025", "title": "She's Gone, Dance On", "artist": "Disclosure", "fifa_years": [2025], "preview_url": null, "apple_music_id": null, "spotify_id": null, "era": "modern" }
+  {
+    "id": "blur-song-2-1998",
+    "title": "Song 2",
+    "artist": "Blur",
+    "fifa_years": [
+      1998
+    ],
+    "preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/e2/a9/25/e2a925e5-035c-4e1f-41e5-e7029d200642/mzaf_9036647603216322704.plus.aac.p.m4a",
+    "apple_music_id": "1764544820",
+    "spotify_id": null,
+    "era": "early"
+  },
+  {
+    "id": "the-crystal-method-keep-hope-alive-1998",
+    "title": "Keep Hope Alive",
+    "artist": "The Crystal Method",
+    "fifa_years": [
+      1998
+    ],
+    "preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview115/v4/68/34/fb/6834fb32-48eb-4e79-df18-a743cbfabacb/mzaf_17001486152889881485.plus.aac.p.m4a",
+    "apple_music_id": "1491502956",
+    "spotify_id": null,
+    "era": "early"
+  },
+  {
+    "id": "chumbawamba-tubthumping-1998",
+    "title": "Tubthumping",
+    "artist": "Chumbawamba",
+    "fifa_years": [
+      1998
+    ],
+    "preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/b6/85/a8/b685a898-b48e-14a3-50d3-43009162fa0d/mzaf_5688414155772340127.plus.aac.p.m4a",
+    "apple_music_id": "1444009361",
+    "spotify_id": null,
+    "era": "early"
+  },
+  {
+    "id": "junkie-xl-more-1998",
+    "title": "More",
+    "artist": "Junkie XL",
+    "fifa_years": [
+      1998
+    ],
+    "preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview114/v4/48/61/f7/4861f7d8-3bcb-5d88-6f00-580b8abaf8f5/mzaf_8629480460003717778.plus.aac.p.m4a",
+    "apple_music_id": "1500823964",
+    "spotify_id": null,
+    "era": "early"
+  },
+  {
+    "id": "the-crystal-method-busy-child-1998",
+    "title": "Busy Child",
+    "artist": "The Crystal Method",
+    "fifa_years": [
+      1998
+    ],
+    "preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview125/v4/d8/ef/e7/d8efe7dd-b35a-dc09-81b3-45f50a2e5754/mzaf_15488305504796192291.plus.aac.p.m4a",
+    "apple_music_id": "1440899757",
+    "spotify_id": null,
+    "era": "early"
+  },
+  {
+    "id": "electric-skychurch-hugga-bear-1998",
+    "title": "Hugga Bear",
+    "artist": "Electric Skychurch",
+    "fifa_years": [
+      1998
+    ],
+    "preview_url": null,
+    "apple_music_id": null,
+    "spotify_id": null,
+    "era": "early"
+  },
+  {
+    "id": "the-crystal-method-now-is-the-time-1998",
+    "title": "Now Is The Time",
+    "artist": "The Crystal Method",
+    "fifa_years": [
+      1998
+    ],
+    "preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview125/v4/0c/82/c5/0c82c550-f9f2-b91d-4d9b-3604491857de/mzaf_2359643310909578022.plus.aac.p.m4a",
+    "apple_music_id": "1491502968",
+    "spotify_id": null,
+    "era": "early"
+  },
+  {
+    "id": "fatboy-slim-the-rockafeller-skank-1999",
+    "title": "The Rockafeller Skank",
+    "artist": "Fatboy Slim",
+    "fifa_years": [
+      1999
+    ],
+    "preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/d0/d4/84/d0d484fe-a26e-024d-d2e3-89af7a8ddc5b/mzaf_2374636317364850310.plus.aac.p.m4a",
+    "apple_music_id": "714928145",
+    "spotify_id": null,
+    "era": "early"
+  },
+  {
+    "id": "lionrock-rude-boy-rock-1999",
+    "title": "Rude Boy Rock",
+    "artist": "Lionrock",
+    "fifa_years": [
+      1999
+    ],
+    "preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview126/v4/e6/06/02/e60602b3-d9b4-d671-863d-0a646d8f2816/mzaf_9349195788635057480.plus.aac.p.m4a",
+    "apple_music_id": "1692561986",
+    "spotify_id": null,
+    "era": "early"
+  },
+  {
+    "id": "danmass-gotta-learn-1999",
+    "title": "Gotta Learn",
+    "artist": "Danmass",
+    "fifa_years": [
+      1999
+    ],
+    "preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview125/v4/fd/e8/6c/fde86c3c-b692-0c76-9163-73cbfcda5243/mzaf_1409146833427978667.plus.aac.p.m4a",
+    "apple_music_id": "1551126192",
+    "spotify_id": null,
+    "era": "early"
+  },
+  {
+    "id": "dylan-rhymes-naked-and-ashamed-1999",
+    "title": "Naked and Ashamed",
+    "artist": "Dylan Rhymes",
+    "fifa_years": [
+      1999
+    ],
+    "preview_url": null,
+    "apple_music_id": null,
+    "spotify_id": null,
+    "era": "early"
+  },
+  {
+    "id": "god-within-raincry-1999",
+    "title": "Raincry",
+    "artist": "God Within",
+    "fifa_years": [
+      1999
+    ],
+    "preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview115/v4/c4/a2/4b/c4a24b3e-97bf-091a-6813-768d719c0dc8/mzaf_7174145242023998910.plus.aac.p.m4a",
+    "apple_music_id": "940023028",
+    "spotify_id": null,
+    "era": "early"
+  },
+  {
+    "id": "gattis-passion-1999",
+    "title": "Passion",
+    "artist": "Gattis",
+    "fifa_years": [
+      1999
+    ],
+    "preview_url": null,
+    "apple_music_id": null,
+    "spotify_id": null,
+    "era": "early"
+  },
+  {
+    "id": "new-order-blue-monday-1999",
+    "title": "Blue Monday",
+    "artist": "New Order",
+    "fifa_years": [
+      1999
+    ],
+    "preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/0f/43/1c/0f431c1a-119c-6614-2736-3fbc4c8a597c/mzaf_3646998447648845325.plus.aac.p.m4a",
+    "apple_music_id": "264135997",
+    "spotify_id": null,
+    "era": "early"
+  },
+  {
+    "id": "robbie-williams-its-only-us-2000",
+    "title": "It's Only Us",
+    "artist": "Robbie Williams",
+    "fifa_years": [
+      2000
+    ],
+    "preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/ff/0a/6b/ff0a6b6b-6c44-2e0b-c7e0-a490378a2cad/mzaf_11356446595510938742.plus.aac.p.m4a",
+    "apple_music_id": "723802278",
+    "spotify_id": null,
+    "era": "early"
+  },
+  {
+    "id": "apollo-440-stop-the-rock-2000",
+    "title": "Stop the Rock",
+    "artist": "Apollo 440",
+    "fifa_years": [
+      2000
+    ],
+    "preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview125/v4/97/2e/27/972e27ba-23a1-4d97-362c-6e349ae9e0cf/mzaf_16126144167269981624.plus.aac.p.m4a",
+    "apple_music_id": "336922365",
+    "spotify_id": null,
+    "era": "early"
+  },
+  {
+    "id": "reel-big-fish-sell-out-2000",
+    "title": "Sell Out",
+    "artist": "Reel Big Fish",
+    "fifa_years": [
+      2000
+    ],
+    "preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview125/v4/e8/c4/c9/e8c4c996-1baf-3c2c-df7d-8c387e28763c/mzaf_684215427742052085.plus.aac.p.m4a",
+    "apple_music_id": "254840275",
+    "spotify_id": null,
+    "era": "early"
+  },
+  {
+    "id": "luna-lc001-2000",
+    "title": "LC001",
+    "artist": "Luna",
+    "fifa_years": [
+      2000
+    ],
+    "preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/dc/0f/3f/dc0f3f65-6e0c-6deb-aebe-8c56d9af4156/mzaf_1929319226724412477.plus.aac.p.m4a",
+    "apple_music_id": "1874078057",
+    "spotify_id": null,
+    "era": "early"
+  },
+  {
+    "id": "gay-dad-joy-2000",
+    "title": "Joy!",
+    "artist": "Gay Dad",
+    "fifa_years": [
+      2000
+    ],
+    "preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview122/v4/36/b3/f2/36b3f26a-4b7c-d7c8-0d9e-1926db4596ea/mzaf_13765078689436340182.plus.aac.p.m4a",
+    "apple_music_id": "1614858179",
+    "spotify_id": null,
+    "era": "early"
+  },
+  {
+    "id": "sniper-zinardi-2000",
+    "title": "Zinardi",
+    "artist": "Sniper",
+    "fifa_years": [
+      2000
+    ],
+    "preview_url": null,
+    "apple_music_id": null,
+    "spotify_id": null,
+    "era": "early"
+  },
+  {
+    "id": "sniper-cross-fader-dominator-2000",
+    "title": "Cross Fader Dominator",
+    "artist": "Sniper",
+    "fifa_years": [
+      2000
+    ],
+    "preview_url": null,
+    "apple_music_id": null,
+    "spotify_id": null,
+    "era": "early"
+  },
+  {
+    "id": "moby-bodyrock-2001",
+    "title": "Bodyrock",
+    "artist": "Moby",
+    "fifa_years": [
+      2001
+    ],
+    "preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview115/v4/6d/95/38/6d9538e2-f169-a931-9033-68a9f291dabe/mzaf_4261499765071027985.plus.aac.p.m4a",
+    "apple_music_id": "281242470",
+    "spotify_id": null,
+    "era": "early"
+  },
+  {
+    "id": "utah-saints-power-to-the-beats-2001",
+    "title": "Power to the Beats",
+    "artist": "Utah Saints",
+    "fifa_years": [
+      2001
+    ],
+    "preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview116/v4/49/b3/12/49b3126e-36e2-7bf2-0f1b-ba64895318b5/mzaf_125077144829129268.plus.aac.p.m4a",
+    "apple_music_id": "1710772567",
+    "spotify_id": null,
+    "era": "early"
+  },
+  {
+    "id": "grand-theft-audio-we-luv-you-2001",
+    "title": "We Luv You",
+    "artist": "Grand Theft Audio",
+    "fifa_years": [
+      2001
+    ],
+    "preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview125/v4/1c/1e/87/1c1e8741-43cc-c9e6-e5cf-e906d0d59914/mzaf_2822216789464622055.plus.aac.p.m4a",
+    "apple_music_id": "299797547",
+    "spotify_id": null,
+    "era": "early"
+  },
+  {
+    "id": "curve-tension-2001",
+    "title": "Tension",
+    "artist": "Curve",
+    "fifa_years": [
+      2001
+    ],
+    "preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview116/v4/bb/34/bf/bb34bfe6-8cd3-50a5-f4f7-0671ef2c2b7c/mzaf_7747976767366842199.plus.aac.p.m4a",
+    "apple_music_id": "1693231461",
+    "spotify_id": null,
+    "era": "early"
+  },
+  {
+    "id": "funckarma-fly-away-2001",
+    "title": "Fly Away",
+    "artist": "Funckarma",
+    "fifa_years": [
+      2001
+    ],
+    "preview_url": null,
+    "apple_music_id": null,
+    "spotify_id": null,
+    "era": "early"
+  },
+  {
+    "id": "alan-braxe-and-fred-falke-routine-2001",
+    "title": "Routine",
+    "artist": "Alan Braxe & Fred Falke",
+    "fifa_years": [
+      2001
+    ],
+    "preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview112/v4/8f/c5/d8/8fc5d8d9-7b03-e009-e41b-f5e033f67b29/mzaf_605763913479302167.plus.aac.p.m4a",
+    "apple_music_id": "1616792067",
+    "spotify_id": null,
+    "era": "early"
+  },
+  {
+    "id": "lunatic-calm-chinese-burn-2001",
+    "title": "Chinese Burn",
+    "artist": "Lunatic Calm",
+    "fifa_years": [
+      2001
+    ],
+    "preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview125/v4/d0/3a/92/d03a9266-9f59-45c8-b67e-148715d5241e/mzaf_14079244882501330870.plus.aac.p.m4a",
+    "apple_music_id": "1481683824",
+    "spotify_id": null,
+    "era": "early"
+  },
+  {
+    "id": "gorillaz-19-2000-soulchild-remix-2002",
+    "title": "19-2000 (Soulchild Remix)",
+    "artist": "Gorillaz",
+    "fifa_years": [
+      2002
+    ],
+    "preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview126/v4/f9/59/fd/f959fd28-fb4d-39e1-ca2e-f615ca78df50/mzaf_11846903391446514012.plus.aac.p.m4a",
+    "apple_music_id": "850576766",
+    "spotify_id": null,
+    "era": "early"
+  },
+  {
+    "id": "cirrus-stop-and-panic-2002",
+    "title": "Stop and Panic",
+    "artist": "Cirrus",
+    "fifa_years": [
+      2002
+    ],
+    "preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview112/v4/b7/0a/b0/b70ab024-91ba-2a85-b6d3-2cb4619a6fb9/mzaf_14474062882672014466.plus.aac.p.m4a",
+    "apple_music_id": "1657075939",
+    "spotify_id": null,
+    "era": "early"
+  },
+  {
+    "id": "bt-never-gonna-come-back-down-2002",
+    "title": "Never Gonna Come Back Down",
+    "artist": "BT",
+    "fifa_years": [
+      2002
+    ],
+    "preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/9d/7f/b2/9d7fb2b7-ead8-bb10-1b1c-847c017e004f/mzaf_2354089960674625154.plus.aac.p.m4a",
+    "apple_music_id": "351615367",
+    "spotify_id": null,
+    "era": "early"
+  },
+  {
+    "id": "gouryella-tenshi-2002",
+    "title": "Tenshi",
+    "artist": "Gouryella",
+    "fifa_years": [
+      2002
+    ],
+    "preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview115/v4/26/3e/a2/263ea22d-242d-2977-3858-61055afe74a0/mzaf_7784438599074979845.plus.aac.p.m4a",
+    "apple_music_id": "1525200547",
+    "spotify_id": null,
+    "era": "early"
+  },
+  {
+    "id": "sandy-vs-tricia-overdrive-2002",
+    "title": "Overdrive",
+    "artist": "Sandy vs. Tricia",
+    "fifa_years": [
+      2002
+    ],
+    "preview_url": null,
+    "apple_music_id": null,
+    "spotify_id": null,
+    "era": "early"
+  },
+  {
+    "id": "schiller-das-spiel-2002",
+    "title": "Das Spiel",
+    "artist": "Schiller",
+    "fifa_years": [
+      2002
+    ],
+    "preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview115/v4/73/14/e5/7314e54a-1050-a902-f7aa-b885d0e1167a/mzaf_5387407327745256473.plus.aac.p.m4a",
+    "apple_music_id": "1385622496",
+    "spotify_id": null,
+    "era": "early"
+  },
+  {
+    "id": "salt-tank-first-contact-2002",
+    "title": "First Contact",
+    "artist": "Salt Tank",
+    "fifa_years": [
+      2002
+    ],
+    "preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview112/v4/84/cd/39/84cd3979-5a9e-9a93-1d3d-a6e67f4bbf10/mzaf_7489369218574998505.plus.aac.p.m4a",
+    "apple_music_id": "1320035002",
+    "spotify_id": null,
+    "era": "early"
+  },
+  {
+    "id": "avril-lavigne-complicated-pablo-la-rosa-remix-2003",
+    "title": "Complicated (Pablo La Rosa Remix)",
+    "artist": "Avril Lavigne",
+    "fifa_years": [
+      2003
+    ],
+    "preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/d5/82/55/d58255cd-4bd1-c339-1584-591e9d1305ee/mzaf_14546367220838781682.plus.aac.p.m4a",
+    "apple_music_id": "315025823",
+    "spotify_id": null,
+    "era": "early"
+  },
+  {
+    "id": "safri-duo-played-a-live-the-bongo-song-2003",
+    "title": "Played-A-Live (The Bongo Song)",
+    "artist": "Safri Duo",
+    "fifa_years": [
+      2003
+    ],
+    "preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview115/v4/df/04/5b/df045bb4-9319-4477-f185-a4f70778987e/mzaf_7467229030376383167.plus.aac.p.m4a",
+    "apple_music_id": "1571504978",
+    "spotify_id": null,
+    "era": "early"
+  },
+  {
+    "id": "kosheen-hide-u-2003",
+    "title": "Hide U",
+    "artist": "Kosheen",
+    "fifa_years": [
+      2003
+    ],
+    "preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview125/v4/5c/53/a6/5c53a65d-2bc0-5ac2-ad5c-ee5280af8ace/mzaf_8809067217135003476.plus.aac.p.m4a",
+    "apple_music_id": "1573897646",
+    "spotify_id": null,
+    "era": "early"
+  },
+  {
+    "id": "antiloop-in-my-mind-2003",
+    "title": "In My Mind",
+    "artist": "Antiloop",
+    "fifa_years": [
+      2003
+    ],
+    "preview_url": null,
+    "apple_music_id": null,
+    "spotify_id": null,
+    "era": "early"
+  },
+  {
+    "id": "timo-maas-to-get-down-2003",
+    "title": "To Get Down",
+    "artist": "Timo Maas",
+    "fifa_years": [
+      2003
+    ],
+    "preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/60/4b/15/604b1510-3e9a-32e4-13e9-ad8d5328b579/mzaf_17529303642489406272.plus.aac.p.m4a",
+    "apple_music_id": "1752142787",
+    "spotify_id": null,
+    "era": "early"
+  },
+  {
+    "id": "united-pride-2003",
+    "title": "Pride",
+    "artist": "(u)nited",
+    "fifa_years": [
+      2003
+    ],
+    "preview_url": null,
+    "apple_music_id": null,
+    "spotify_id": null,
+    "era": "early"
+  },
+  {
+    "id": "ms-dynamite-dy-na-mi-tee-2003",
+    "title": "Dy-Na-Mi-Tee",
+    "artist": "Ms. Dynamite",
+    "fifa_years": [
+      2003
+    ],
+    "preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview125/v4/2e/99/db/2e99db08-c0e3-5cf8-fae5-4f91a67563ec/mzaf_472090825128282127.plus.aac.p.m4a",
+    "apple_music_id": "1471569399",
+    "spotify_id": null,
+    "era": "early"
+  },
+  {
+    "id": "kings-of-leon-red-morning-light-2004",
+    "title": "Red Morning Light",
+    "artist": "Kings of Leon",
+    "fifa_years": [
+      2004
+    ],
+    "preview_url": null,
+    "apple_music_id": null,
+    "spotify_id": null,
+    "era": "early"
+  },
+  {
+    "id": "kasabian-lsf-2004",
+    "title": "L.S.F.",
+    "artist": "Kasabian",
+    "fifa_years": [
+      2004
+    ],
+    "preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview115/v4/c9/2e/96/c92e9656-13ac-6d39-1d36-cd267fc1f3ea/mzaf_14059716646987349228.plus.aac.p.m4a",
+    "apple_music_id": "254329584",
+    "spotify_id": null,
+    "era": "early"
+  },
+  {
+    "id": "the-dandy-warhols-we-used-to-be-friends-2004",
+    "title": "We Used to Be Friends",
+    "artist": "The Dandy Warhols",
+    "fifa_years": [
+      2004
+    ],
+    "preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview126/v4/91/3c/95/913c950c-12f3-33d6-d5e3-eb48220c72ac/mzaf_9515097467276393397.plus.aac.p.m4a",
+    "apple_music_id": "1668262884",
+    "spotify_id": null,
+    "era": "early"
+  },
+  {
+    "id": "caesars-jerk-it-out-2004",
+    "title": "Jerk It Out",
+    "artist": "Caesars",
+    "fifa_years": [
+      2004
+    ],
+    "preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview115/v4/83/72/ba/8372badb-8648-797e-541e-b5ca1cb25ef7/mzaf_12609265059274271165.plus.aac.p.m4a",
+    "apple_music_id": "699701391",
+    "spotify_id": null,
+    "era": "early"
+  },
+  {
+    "id": "the-jam-town-called-malice-2004",
+    "title": "Town Called Malice",
+    "artist": "The Jam",
+    "fifa_years": [
+      2004
+    ],
+    "preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/dd/31/83/dd31831a-4ad4-04f5-2302-5e33636cb201/mzaf_684001728446145717.plus.aac.p.m4a",
+    "apple_music_id": "1442468871",
+    "spotify_id": null,
+    "era": "early"
+  },
+  {
+    "id": "lostprophets-burn-burn-2004",
+    "title": "Burn Burn",
+    "artist": "Lostprophets",
+    "fifa_years": [
+      2004
+    ],
+    "preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/cf/2d/2b/cf2d2b36-4af8-8542-6a61-d9d4426f8146/mzaf_17026048631348963101.plus.aac.p.m4a",
+    "apple_music_id": "1750148753",
+    "spotify_id": null,
+    "era": "early"
+  },
+  {
+    "id": "radiohead-the-gloaming-2004",
+    "title": "The Gloaming",
+    "artist": "Radiohead",
+    "fifa_years": [
+      2004
+    ],
+    "preview_url": null,
+    "apple_music_id": null,
+    "spotify_id": null,
+    "era": "early"
+  },
+  {
+    "id": "franz-ferdinand-take-me-out-2005",
+    "title": "Take Me Out",
+    "artist": "Franz Ferdinand",
+    "fifa_years": [
+      2005
+    ],
+    "preview_url": null,
+    "apple_music_id": null,
+    "spotify_id": null,
+    "era": "early"
+  },
+  {
+    "id": "the-streets-fit-but-you-know-it-2005",
+    "title": "Fit But You Know It",
+    "artist": "The Streets",
+    "fifa_years": [
+      2005
+    ],
+    "preview_url": null,
+    "apple_music_id": null,
+    "spotify_id": null,
+    "era": "early"
+  },
+  {
+    "id": "scissor-sisters-take-your-mama-2005",
+    "title": "Take Your Mama",
+    "artist": "Scissor Sisters",
+    "fifa_years": [
+      2005
+    ],
+    "preview_url": null,
+    "apple_music_id": null,
+    "spotify_id": null,
+    "era": "early"
+  },
+  {
+    "id": "modest-mouse-float-on-2005",
+    "title": "Float On",
+    "artist": "Modest Mouse",
+    "fifa_years": [
+      2005
+    ],
+    "preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview125/v4/56/9e/95/569e9580-cf9f-33b5-2f28-f0c92e792262/mzaf_6868662654903542220.plus.aac.p.m4a",
+    "apple_music_id": "190780833",
+    "spotify_id": null,
+    "era": "early"
+  },
+  {
+    "id": "gwen-stefani-what-you-waiting-for-jacques-lu-cont-remix-2005",
+    "title": "What You Waiting For? (Jacques Lu Cont Remix)",
+    "artist": "Gwen Stefani",
+    "fifa_years": [
+      2005
+    ],
+    "preview_url": null,
+    "apple_music_id": null,
+    "spotify_id": null,
+    "era": "early"
+  },
+  {
+    "id": "morrissey-irish-blood-english-heart-2005",
+    "title": "Irish Blood, English Heart",
+    "artist": "Morrissey",
+    "fifa_years": [
+      2005
+    ],
+    "preview_url": null,
+    "apple_music_id": null,
+    "spotify_id": null,
+    "era": "early"
+  },
+  {
+    "id": "the-subways-rock-n-roll-queen-2005",
+    "title": "Rock n Roll Queen",
+    "artist": "The Subways",
+    "fifa_years": [
+      2005
+    ],
+    "preview_url": null,
+    "apple_music_id": null,
+    "spotify_id": null,
+    "era": "early"
+  },
+  {
+    "id": "bloc-party-helicopter-2006",
+    "title": "Helicopter",
+    "artist": "Bloc Party",
+    "fifa_years": [
+      2006
+    ],
+    "preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/bb/a6/5f/bba65fef-b62e-4eb9-e36e-60d47cd27161/mzaf_15059159666744717770.plus.aac.p.m4a",
+    "apple_music_id": "50232351",
+    "spotify_id": null,
+    "era": "golden"
+  },
+  {
+    "id": "damian-marley-welcome-to-jamrock-2006",
+    "title": "Welcome to Jamrock",
+    "artist": "Damian Marley",
+    "fifa_years": [
+      2006
+    ],
+    "preview_url": null,
+    "apple_music_id": null,
+    "spotify_id": null,
+    "era": "golden"
+  },
+  {
+    "id": "oasis-lyla-2006",
+    "title": "Lyla",
+    "artist": "Oasis",
+    "fifa_years": [
+      2006
+    ],
+    "preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/f3/02/9e/f3029e90-8516-d5f2-7076-a01fee1f4b67/mzaf_7946607563330319820.plus.aac.p.m4a",
+    "apple_music_id": "1517526091",
+    "spotify_id": null,
+    "era": "golden"
+  },
+  {
+    "id": "teddybears-sthlm-cobrastyle-2006",
+    "title": "Cobrastyle",
+    "artist": "Teddybears Sthlm",
+    "fifa_years": [
+      2006
+    ],
+    "preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview112/v4/28/ae/a4/28aea49a-d008-32e8-a43f-6ca108454030/mzaf_15748024438282823101.plus.aac.p.m4a",
+    "apple_music_id": "189227775",
+    "spotify_id": null,
+    "era": "golden"
+  },
+  {
+    "id": "doves-black-and-white-town-2006",
+    "title": "Black and White Town",
+    "artist": "Doves",
+    "fifa_years": [
+      2006
+    ],
+    "preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview125/v4/21/7c/af/217cafdc-7772-cc1e-e895-ee31ace2bf35/mzaf_16337916437105783599.plus.aac.p.m4a",
+    "apple_music_id": "724424325",
+    "spotify_id": null,
+    "era": "golden"
+  },
+  {
+    "id": "franz-ferdinand-do-you-want-to-2006",
+    "title": "Do You Want To",
+    "artist": "Franz Ferdinand",
+    "fifa_years": [
+      2006
+    ],
+    "preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/24/cc/15/24cc15b1-b84b-a1f2-7af5-48ec4b9ec793/mzaf_276702863553273544.plus.aac.p.m4a",
+    "apple_music_id": "80970744",
+    "spotify_id": null,
+    "era": "golden"
+  },
+  {
+    "id": "soulwax-no-mans-land-2006",
+    "title": "No Mans Land",
+    "artist": "Soulwax",
+    "fifa_years": [
+      2006
+    ],
+    "preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/9d/5c/ab/9d5cab23-6252-22c0-4d64-3be96588c30c/mzaf_16910003894030107355.plus.aac.p.m4a",
+    "apple_music_id": "1500643065",
+    "spotify_id": null,
+    "era": "golden"
+  },
+  {
+    "id": "muse-supermassive-black-hole-2007",
+    "title": "Supermassive Black Hole",
+    "artist": "Muse",
+    "fifa_years": [
+      2007
+    ],
+    "preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview115/v4/44/ca/6e/44ca6e47-9910-8133-4ccb-dbe6a064f3ef/mzaf_15122557870955362047.plus.aac.p.m4a",
+    "apple_music_id": "992221997",
+    "spotify_id": null,
+    "era": "golden"
+  },
+  {
+    "id": "keane-nothing-in-my-way-2007",
+    "title": "Nothing in My Way",
+    "artist": "Keane",
+    "fifa_years": [
+      2007
+    ],
+    "preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/2c/4a/ae/2c4aae0e-7f2a-93ca-2fff-3e16412b7fe1/mzaf_13858898071089973075.plus.aac.p.m4a",
+    "apple_music_id": "1440983976",
+    "spotify_id": null,
+    "era": "golden"
+  },
+  {
+    "id": "the-feeling-sewn-2007",
+    "title": "Sewn",
+    "artist": "The Feeling",
+    "fifa_years": [
+      2007
+    ],
+    "preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview115/v4/04/5b/52/045b5284-7c7f-a9cb-c1fa-65a2322a0887/mzaf_10957791430393711777.plus.aac.p.m4a",
+    "apple_music_id": "1445281773",
+    "spotify_id": null,
+    "era": "golden"
+  },
+  {
+    "id": "the-automatic-monster-2007",
+    "title": "Monster",
+    "artist": "The Automatic",
+    "fifa_years": [
+      2007
+    ],
+    "preview_url": null,
+    "apple_music_id": null,
+    "spotify_id": null,
+    "era": "golden"
+  },
+  {
+    "id": "peter-bjorn-and-john-young-folks-2007",
+    "title": "Young Folks",
+    "artist": "Peter Bjorn and John",
+    "fifa_years": [
+      2007
+    ],
+    "preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/52/bc/3a/52bc3ab6-109a-c24f-51b2-26469328f816/mzaf_1759245466338016796.plus.aac.p.m4a",
+    "apple_music_id": "1442990320",
+    "spotify_id": null,
+    "era": "golden"
+  },
+  {
+    "id": "the-infadels-cant-get-enough-2007",
+    "title": "Can't Get Enough",
+    "artist": "The Infadels",
+    "fifa_years": [
+      2007
+    ],
+    "preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview125/v4/2d/05/b4/2d05b453-f3b3-da3b-cff2-d9b95b242c04/mzaf_8613670531337301080.plus.aac.p.m4a",
+    "apple_music_id": "111157287",
+    "spotify_id": null,
+    "era": "golden"
+  },
+  {
+    "id": "the-prototypes-kaleidoscope-2007",
+    "title": "Kaleidoscope",
+    "artist": "The Prototypes",
+    "fifa_years": [
+      2007
+    ],
+    "preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/69/e1/08/69e10822-b79c-a8c4-ab0f-59abb59850bf/mzaf_16409573624157559613.plus.aac.p.m4a",
+    "apple_music_id": "1830125171",
+    "spotify_id": null,
+    "era": "golden"
+  },
+  {
+    "id": "the-hoosiers-goodbye-mr-a-2008",
+    "title": "Goodbye Mr A",
+    "artist": "The Hoosiers",
+    "fifa_years": [
+      2008
+    ],
+    "preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview125/v4/8a/eb/14/8aeb140e-7a91-73d7-54e2-23d3b7264d24/mzaf_7739814355060667588.plus.aac.p.m4a",
+    "apple_music_id": "1299241565",
+    "spotify_id": null,
+    "era": "golden"
+  },
+  {
+    "id": "junkie-xl-clash-2008",
+    "title": "Clash",
+    "artist": "Junkie XL",
+    "fifa_years": [
+      2008
+    ],
+    "preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/fc/90/69/fc9069ff-5b3c-534b-30a5-c843c6328976/mzaf_17730677088435434876.plus.aac.p.m4a",
+    "apple_music_id": "1755370602",
+    "spotify_id": null,
+    "era": "golden"
+  },
+  {
+    "id": "duffy-mercy-2008",
+    "title": "Mercy",
+    "artist": "Duffy",
+    "fifa_years": [
+      2008
+    ],
+    "preview_url": null,
+    "apple_music_id": null,
+    "spotify_id": null,
+    "era": "golden"
+  },
+  {
+    "id": "the-veronicas-untouched-2008",
+    "title": "Untouched",
+    "artist": "The Veronicas",
+    "fifa_years": [
+      2008
+    ],
+    "preview_url": null,
+    "apple_music_id": null,
+    "spotify_id": null,
+    "era": "golden"
+  },
+  {
+    "id": "a-silent-film-you-will-leave-a-mark-2008",
+    "title": "You Will Leave a Mark",
+    "artist": "A Silent Film",
+    "fifa_years": [
+      2008
+    ],
+    "preview_url": null,
+    "apple_music_id": null,
+    "spotify_id": null,
+    "era": "golden"
+  },
+  {
+    "id": "datarock-fa-fa-fa-2008",
+    "title": "Fa-Fa-Fa",
+    "artist": "Datarock",
+    "fifa_years": [
+      2008
+    ],
+    "preview_url": null,
+    "apple_music_id": null,
+    "spotify_id": null,
+    "era": "golden"
+  },
+  {
+    "id": "the-wombats-moving-to-new-york-2008",
+    "title": "Moving to New York",
+    "artist": "The Wombats",
+    "fifa_years": [
+      2008
+    ],
+    "preview_url": null,
+    "apple_music_id": null,
+    "spotify_id": null,
+    "era": "golden"
+  },
+  {
+    "id": "mgmt-kids-2009",
+    "title": "Kids",
+    "artist": "MGMT",
+    "fifa_years": [
+      2009
+    ],
+    "preview_url": null,
+    "apple_music_id": null,
+    "spotify_id": null,
+    "era": "golden"
+  },
+  {
+    "id": "lykke-li-im-good-im-gone-2009",
+    "title": "I'm Good, I'm Gone",
+    "artist": "Lykke Li",
+    "fifa_years": [
+      2009
+    ],
+    "preview_url": null,
+    "apple_music_id": null,
+    "spotify_id": null,
+    "era": "golden"
+  },
+  {
+    "id": "the-kooks-moving-on-2009",
+    "title": "Moving On",
+    "artist": "The Kooks",
+    "fifa_years": [
+      2009
+    ],
+    "preview_url": null,
+    "apple_music_id": null,
+    "spotify_id": null,
+    "era": "golden"
+  },
+  {
+    "id": "cut-copy-lights-and-music-2009",
+    "title": "Lights & Music",
+    "artist": "Cut Copy",
+    "fifa_years": [
+      2009
+    ],
+    "preview_url": null,
+    "apple_music_id": null,
+    "spotify_id": null,
+    "era": "golden"
+  },
+  {
+    "id": "mia-paper-planes-2009",
+    "title": "Paper Planes",
+    "artist": "M.I.A.",
+    "fifa_years": [
+      2009
+    ],
+    "preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview115/v4/18/c1/28/18c128c5-55a2-8cce-1485-7e4c9c0819e5/mzaf_14329776023466908430.plus.aac.p.m4a",
+    "apple_music_id": "296393515",
+    "spotify_id": null,
+    "era": "golden"
+  },
+  {
+    "id": "the-script-many-too-many-2009",
+    "title": "Many Too Many",
+    "artist": "The Script",
+    "fifa_years": [
+      2009
+    ],
+    "preview_url": null,
+    "apple_music_id": null,
+    "spotify_id": null,
+    "era": "golden"
+  },
+  {
+    "id": "michael-franti-and-spearhead-say-hey-i-love-you-2009",
+    "title": "Say Hey (I Love You)",
+    "artist": "Michael Franti & Spearhead",
+    "fifa_years": [
+      2009
+    ],
+    "preview_url": null,
+    "apple_music_id": null,
+    "spotify_id": null,
+    "era": "golden"
+  },
+  {
+    "id": "peter-doherty-last-of-the-english-roses-2010",
+    "title": "Last of the English Roses",
+    "artist": "Peter Doherty",
+    "fifa_years": [
+      2010
+    ],
+    "preview_url": null,
+    "apple_music_id": null,
+    "spotify_id": null,
+    "era": "golden"
+  },
+  {
+    "id": "two-door-cinema-club-i-can-talk-2010",
+    "title": "I Can Talk",
+    "artist": "Two Door Cinema Club",
+    "fifa_years": [
+      2010
+    ],
+    "preview_url": null,
+    "apple_music_id": null,
+    "spotify_id": null,
+    "era": "golden"
+  },
+  {
+    "id": "major-lazer-hold-the-line-2010",
+    "title": "Hold the Line",
+    "artist": "Major Lazer",
+    "fifa_years": [
+      2010
+    ],
+    "preview_url": null,
+    "apple_music_id": null,
+    "spotify_id": null,
+    "era": "golden"
+  },
+  {
+    "id": "the-temper-trap-science-of-fear-2010",
+    "title": "Science of Fear",
+    "artist": "The Temper Trap",
+    "fifa_years": [
+      2010
+    ],
+    "preview_url": null,
+    "apple_music_id": null,
+    "spotify_id": null,
+    "era": "golden"
+  },
+  {
+    "id": "metric-gold-guns-girls-2010",
+    "title": "Gold Guns Girls",
+    "artist": "Metric",
+    "fifa_years": [
+      2010
+    ],
+    "preview_url": null,
+    "apple_music_id": null,
+    "spotify_id": null,
+    "era": "golden"
+  },
+  {
+    "id": "tommy-sparks-shes-got-me-dancing-2010",
+    "title": "She's Got Me Dancing",
+    "artist": "Tommy Sparks",
+    "fifa_years": [
+      2010
+    ],
+    "preview_url": null,
+    "apple_music_id": null,
+    "spotify_id": null,
+    "era": "golden"
+  },
+  {
+    "id": "the-whitest-boy-alive-1517-2010",
+    "title": "1517",
+    "artist": "The Whitest Boy Alive",
+    "fifa_years": [
+      2010
+    ],
+    "preview_url": null,
+    "apple_music_id": null,
+    "spotify_id": null,
+    "era": "golden"
+  },
+  {
+    "id": "mark-ronson-and-the-business-intl-bang-bang-bang-2011",
+    "title": "Bang Bang Bang",
+    "artist": "Mark Ronson & The Business Intl.",
+    "fifa_years": [
+      2011
+    ],
+    "preview_url": null,
+    "apple_music_id": null,
+    "spotify_id": null,
+    "era": "golden"
+  },
+  {
+    "id": "two-door-cinema-club-undercover-martyn-2011",
+    "title": "Undercover Martyn",
+    "artist": "Two Door Cinema Club",
+    "fifa_years": [
+      2011
+    ],
+    "preview_url": null,
+    "apple_music_id": null,
+    "spotify_id": null,
+    "era": "golden"
+  },
+  {
+    "id": "gorillaz-rhinestone-eyes-2011",
+    "title": "Rhinestone Eyes",
+    "artist": "Gorillaz",
+    "fifa_years": [
+      2011
+    ],
+    "preview_url": null,
+    "apple_music_id": null,
+    "spotify_id": null,
+    "era": "golden"
+  },
+  {
+    "id": "the-black-keys-tighten-up-2011",
+    "title": "Tighten Up",
+    "artist": "The Black Keys",
+    "fifa_years": [
+      2011
+    ],
+    "preview_url": null,
+    "apple_music_id": null,
+    "spotify_id": null,
+    "era": "golden"
+  },
+  {
+    "id": "knaan-wavin-flag-2011",
+    "title": "Wavin' Flag",
+    "artist": "K'naan",
+    "fifa_years": [
+      2011
+    ],
+    "preview_url": null,
+    "apple_music_id": null,
+    "spotify_id": null,
+    "era": "golden"
+  },
+  {
+    "id": "wyvern-lingo-odyssey-2011",
+    "title": "Odyssey",
+    "artist": "Wyvern Lingo",
+    "fifa_years": [
+      2011
+    ],
+    "preview_url": null,
+    "apple_music_id": null,
+    "spotify_id": null,
+    "era": "golden"
+  },
+  {
+    "id": "black-eyed-peas-dont-stop-the-party-2011",
+    "title": "Don't Stop the Party",
+    "artist": "Black Eyed Peas",
+    "fifa_years": [
+      2011
+    ],
+    "preview_url": null,
+    "apple_music_id": null,
+    "spotify_id": null,
+    "era": "golden"
+  },
+  {
+    "id": "foster-the-people-call-it-what-you-want-2012",
+    "title": "Call It What You Want",
+    "artist": "Foster the People",
+    "fifa_years": [
+      2012
+    ],
+    "preview_url": null,
+    "apple_music_id": null,
+    "spotify_id": null,
+    "era": "golden"
+  },
+  {
+    "id": "the-naked-and-famous-punching-in-a-dream-2012",
+    "title": "Punching in a Dream",
+    "artist": "The Naked and Famous",
+    "fifa_years": [
+      2012
+    ],
+    "preview_url": null,
+    "apple_music_id": null,
+    "spotify_id": null,
+    "era": "golden"
+  },
+  {
+    "id": "the-medics-city-2012",
+    "title": "City",
+    "artist": "The Medics",
+    "fifa_years": [
+      2012
+    ],
+    "preview_url": null,
+    "apple_music_id": null,
+    "spotify_id": null,
+    "era": "golden"
+  },
+  {
+    "id": "the-strokes-machu-picchu-2012",
+    "title": "Machu Picchu",
+    "artist": "The Strokes",
+    "fifa_years": [
+      2012
+    ],
+    "preview_url": null,
+    "apple_music_id": null,
+    "spotify_id": null,
+    "era": "golden"
+  },
+  {
+    "id": "little-dragon-nightlight-2012",
+    "title": "Nightlight",
+    "artist": "Little Dragon",
+    "fifa_years": [
+      2012
+    ],
+    "preview_url": null,
+    "apple_music_id": null,
+    "spotify_id": null,
+    "era": "golden"
+  },
+  {
+    "id": "digitalism-circles-2012",
+    "title": "Circles",
+    "artist": "Digitalism",
+    "fifa_years": [
+      2012
+    ],
+    "preview_url": null,
+    "apple_music_id": null,
+    "spotify_id": null,
+    "era": "golden"
+  },
+  {
+    "id": "givers-up-up-up-2012",
+    "title": "Up Up Up",
+    "artist": "Givers",
+    "fifa_years": [
+      2012
+    ],
+    "preview_url": null,
+    "apple_music_id": null,
+    "spotify_id": null,
+    "era": "golden"
+  },
+  {
+    "id": "marteria-verstrahlt-2012",
+    "title": "Verstrahlt",
+    "artist": "Marteria",
+    "fifa_years": [
+      2012
+    ],
+    "preview_url": null,
+    "apple_music_id": null,
+    "spotify_id": null,
+    "era": "golden"
+  },
+  {
+    "id": "imagine-dragons-on-top-of-the-world-2013",
+    "title": "On Top of the World",
+    "artist": "Imagine Dragons",
+    "fifa_years": [
+      2013
+    ],
+    "preview_url": null,
+    "apple_music_id": null,
+    "spotify_id": null,
+    "era": "golden"
+  },
+  {
+    "id": "kasabian-club-foot-2013",
+    "title": "Club Foot",
+    "artist": "Kasabian",
+    "fifa_years": [
+      2013
+    ],
+    "preview_url": null,
+    "apple_music_id": null,
+    "spotify_id": null,
+    "era": "golden"
+  },
+  {
+    "id": "bloc-party-we-are-not-good-people-2013",
+    "title": "We Are Not Good People",
+    "artist": "Bloc Party",
+    "fifa_years": [
+      2013
+    ],
+    "preview_url": null,
+    "apple_music_id": null,
+    "spotify_id": null,
+    "era": "golden"
+  },
+  {
+    "id": "madeon-finale-2013",
+    "title": "Finale",
+    "artist": "Madeon",
+    "fifa_years": [
+      2013
+    ],
+    "preview_url": null,
+    "apple_music_id": null,
+    "spotify_id": null,
+    "era": "golden"
+  },
+  {
+    "id": "two-door-cinema-club-sleep-alone-2013",
+    "title": "Sleep Alone",
+    "artist": "Two Door Cinema Club",
+    "fifa_years": [
+      2013
+    ],
+    "preview_url": null,
+    "apple_music_id": null,
+    "spotify_id": null,
+    "era": "golden"
+  },
+  {
+    "id": "deadmau5-professional-griefers-2013",
+    "title": "Professional Griefers",
+    "artist": "deadmau5 ft. Gerard Way",
+    "fifa_years": [
+      2013
+    ],
+    "preview_url": null,
+    "apple_music_id": null,
+    "spotify_id": null,
+    "era": "golden"
+  },
+  {
+    "id": "the-presets-ghosts-2013",
+    "title": "Ghosts",
+    "artist": "The Presets",
+    "fifa_years": [
+      2013
+    ],
+    "preview_url": null,
+    "apple_music_id": null,
+    "spotify_id": null,
+    "era": "golden"
+  },
+  {
+    "id": "fitz-and-the-tantrums-spark-2013",
+    "title": "Spark",
+    "artist": "Fitz and the Tantrums",
+    "fifa_years": [
+      2013
+    ],
+    "preview_url": null,
+    "apple_music_id": null,
+    "spotify_id": null,
+    "era": "golden"
+  },
+  {
+    "id": "bastille-pompeii-2014",
+    "title": "Pompeii",
+    "artist": "Bastille",
+    "fifa_years": [
+      2014
+    ],
+    "preview_url": null,
+    "apple_music_id": null,
+    "spotify_id": null,
+    "era": "golden"
+  },
+  {
+    "id": "john-newman-love-me-again-2014",
+    "title": "Love Me Again",
+    "artist": "John Newman",
+    "fifa_years": [
+      2014
+    ],
+    "preview_url": null,
+    "apple_music_id": null,
+    "spotify_id": null,
+    "era": "golden"
+  },
+  {
+    "id": "disclosure-f-for-you-2014",
+    "title": "F For You",
+    "artist": "Disclosure",
+    "fifa_years": [
+      2014
+    ],
+    "preview_url": null,
+    "apple_music_id": null,
+    "spotify_id": null,
+    "era": "golden"
+  },
+  {
+    "id": "smallpools-dreaming-2014",
+    "title": "Dreaming",
+    "artist": "Smallpools",
+    "fifa_years": [
+      2014
+    ],
+    "preview_url": null,
+    "apple_music_id": null,
+    "spotify_id": null,
+    "era": "golden"
+  },
+  {
+    "id": "foals-my-number-2014",
+    "title": "My Number",
+    "artist": "Foals",
+    "fifa_years": [
+      2014
+    ],
+    "preview_url": null,
+    "apple_music_id": null,
+    "spotify_id": null,
+    "era": "golden"
+  },
+  {
+    "id": "olympic-ayres-magic-2014",
+    "title": "Magic",
+    "artist": "Olympic Ayres",
+    "fifa_years": [
+      2014
+    ],
+    "preview_url": null,
+    "apple_music_id": null,
+    "spotify_id": null,
+    "era": "golden"
+  },
+  {
+    "id": "empire-of-the-sun-alive-2014",
+    "title": "Alive",
+    "artist": "Empire of the Sun",
+    "fifa_years": [
+      2014
+    ],
+    "preview_url": null,
+    "apple_music_id": null,
+    "spotify_id": null,
+    "era": "golden"
+  },
+  {
+    "id": "american-authors-hit-it-2014",
+    "title": "Hit It",
+    "artist": "American Authors",
+    "fifa_years": [
+      2014
+    ],
+    "preview_url": null,
+    "apple_music_id": null,
+    "spotify_id": null,
+    "era": "golden"
+  },
+  {
+    "id": "avicii-the-nights-2015",
+    "title": "The Nights",
+    "artist": "Avicii",
+    "fifa_years": [
+      2015
+    ],
+    "preview_url": null,
+    "apple_music_id": null,
+    "spotify_id": null,
+    "era": "golden"
+  },
+  {
+    "id": "vance-joy-mess-is-mine-2015",
+    "title": "Mess Is Mine",
+    "artist": "Vance Joy",
+    "fifa_years": [
+      2015
+    ],
+    "preview_url": null,
+    "apple_music_id": null,
+    "spotify_id": null,
+    "era": "golden"
+  },
+  {
+    "id": "jungle-busy-earnin-2015",
+    "title": "Busy Earnin'",
+    "artist": "Jungle",
+    "fifa_years": [
+      2015
+    ],
+    "preview_url": null,
+    "apple_music_id": null,
+    "spotify_id": null,
+    "era": "golden"
+  },
+  {
+    "id": "milky-chance-down-by-the-river-2015",
+    "title": "Down by the River",
+    "artist": "Milky Chance",
+    "fifa_years": [
+      2015
+    ],
+    "preview_url": null,
+    "apple_music_id": null,
+    "spotify_id": null,
+    "era": "golden"
+  },
+  {
+    "id": "kwabs-walk-2015",
+    "title": "Walk",
+    "artist": "Kwabs",
+    "fifa_years": [
+      2015
+    ],
+    "preview_url": null,
+    "apple_music_id": null,
+    "spotify_id": null,
+    "era": "golden"
+  },
+  {
+    "id": "foster-the-people-are-you-what-you-want-to-be-2015",
+    "title": "Are You What You Want to Be?",
+    "artist": "Foster the People",
+    "fifa_years": [
+      2015
+    ],
+    "preview_url": null,
+    "apple_music_id": null,
+    "spotify_id": null,
+    "era": "golden"
+  },
+  {
+    "id": "fmlybnd-come-alive-2015",
+    "title": "Come Alive",
+    "artist": "FMLYBND",
+    "fifa_years": [
+      2015
+    ],
+    "preview_url": null,
+    "apple_music_id": null,
+    "spotify_id": null,
+    "era": "golden"
+  },
+  {
+    "id": "saint-motel-my-type-2015",
+    "title": "My Type",
+    "artist": "Saint Motel",
+    "fifa_years": [
+      2015
+    ],
+    "preview_url": null,
+    "apple_music_id": null,
+    "spotify_id": null,
+    "era": "golden"
+  },
+  {
+    "id": "beck-dreams-2016",
+    "title": "Dreams",
+    "artist": "Beck",
+    "fifa_years": [
+      2016
+    ],
+    "preview_url": null,
+    "apple_music_id": null,
+    "spotify_id": null,
+    "era": "golden"
+  },
+  {
+    "id": "kygo-id-2016",
+    "title": "ID",
+    "artist": "Kygo",
+    "fifa_years": [
+      2016
+    ],
+    "preview_url": null,
+    "apple_music_id": null,
+    "spotify_id": null,
+    "era": "golden"
+  },
+  {
+    "id": "bastille-hangin-2016",
+    "title": "Hangin'",
+    "artist": "Bastille",
+    "fifa_years": [
+      2016
+    ],
+    "preview_url": null,
+    "apple_music_id": null,
+    "spotify_id": null,
+    "era": "golden"
+  },
+  {
+    "id": "foals-mountain-at-my-gates-2016",
+    "title": "Mountain at My Gates",
+    "artist": "Foals",
+    "fifa_years": [
+      2016
+    ],
+    "preview_url": null,
+    "apple_music_id": null,
+    "spotify_id": null,
+    "era": "golden"
+  },
+  {
+    "id": "best-coast-feeling-ok-2016",
+    "title": "Feeling OK",
+    "artist": "Best Coast",
+    "fifa_years": [
+      2016
+    ],
+    "preview_url": null,
+    "apple_music_id": null,
+    "spotify_id": null,
+    "era": "golden"
+  },
+  {
+    "id": "seahaven-pretend-2016",
+    "title": "Pretend",
+    "artist": "Seahaven",
+    "fifa_years": [
+      2016
+    ],
+    "preview_url": null,
+    "apple_music_id": null,
+    "spotify_id": null,
+    "era": "golden"
+  },
+  {
+    "id": "bomba-estero-soy-yo-2016",
+    "title": "Soy Yo",
+    "artist": "Bomba Estéreo",
+    "fifa_years": [
+      2016
+    ],
+    "preview_url": null,
+    "apple_music_id": null,
+    "spotify_id": null,
+    "era": "golden"
+  },
+  {
+    "id": "glass-animals-youth-2017",
+    "title": "Youth",
+    "artist": "Glass Animals",
+    "fifa_years": [
+      2017
+    ],
+    "preview_url": null,
+    "apple_music_id": null,
+    "spotify_id": null,
+    "era": "modern"
+  },
+  {
+    "id": "bastille-send-them-off-2017",
+    "title": "Send Them Off!",
+    "artist": "Bastille",
+    "fifa_years": [
+      2017
+    ],
+    "preview_url": null,
+    "apple_music_id": null,
+    "spotify_id": null,
+    "era": "modern"
+  },
+  {
+    "id": "catfish-and-the-bottlemen-postpone-2017",
+    "title": "Postpone",
+    "artist": "Catfish and the Bottlemen",
+    "fifa_years": [
+      2017
+    ],
+    "preview_url": null,
+    "apple_music_id": null,
+    "spotify_id": null,
+    "era": "modern"
+  },
+  {
+    "id": "empire-of-the-sun-high-and-low-2017",
+    "title": "High and Low",
+    "artist": "Empire of the Sun",
+    "fifa_years": [
+      2017
+    ],
+    "preview_url": null,
+    "apple_music_id": null,
+    "spotify_id": null,
+    "era": "modern"
+  },
+  {
+    "id": "paper-route-chariots-2017",
+    "title": "Chariots",
+    "artist": "Paper Route",
+    "fifa_years": [
+      2017
+    ],
+    "preview_url": null,
+    "apple_music_id": null,
+    "spotify_id": null,
+    "era": "modern"
+  },
+  {
+    "id": "phantogram-same-old-blues-2017",
+    "title": "Same Old Blues",
+    "artist": "Phantogram",
+    "fifa_years": [
+      2017
+    ],
+    "preview_url": null,
+    "apple_music_id": null,
+    "spotify_id": null,
+    "era": "modern"
+  },
+  {
+    "id": "porter-robinson-and-madeon-shelter-2017",
+    "title": "Shelter",
+    "artist": "Porter Robinson & Madeon",
+    "fifa_years": [
+      2017
+    ],
+    "preview_url": null,
+    "apple_music_id": null,
+    "spotify_id": null,
+    "era": "modern"
+  },
+  {
+    "id": "portugal-the-man-live-in-the-moment-2018",
+    "title": "Live in the Moment",
+    "artist": "Portugal. The Man",
+    "fifa_years": [
+      2018
+    ],
+    "preview_url": null,
+    "apple_music_id": null,
+    "spotify_id": null,
+    "era": "modern"
+  },
+  {
+    "id": "the-war-on-drugs-holding-on-2018",
+    "title": "Holding On",
+    "artist": "The War on Drugs",
+    "fifa_years": [
+      2018
+    ],
+    "preview_url": null,
+    "apple_music_id": null,
+    "spotify_id": null,
+    "era": "modern"
+  },
+  {
+    "id": "tash-sultana-jungle-2018",
+    "title": "Jungle",
+    "artist": "Tash Sultana",
+    "fifa_years": [
+      2018
+    ],
+    "preview_url": null,
+    "apple_music_id": null,
+    "spotify_id": null,
+    "era": "modern"
+  },
+  {
+    "id": "kygo-and-justin-jesso-star-gazing-2018",
+    "title": "Star gazing",
+    "artist": "Kygo & Justin Jesso",
+    "fifa_years": [
+      2018
+    ],
+    "preview_url": null,
+    "apple_music_id": null,
+    "spotify_id": null,
+    "era": "modern"
+  },
+  {
+    "id": "the-xx-dangerous-2018",
+    "title": "Dangerous",
+    "artist": "The xx",
+    "fifa_years": [
+      2018
+    ],
+    "preview_url": null,
+    "apple_music_id": null,
+    "spotify_id": null,
+    "era": "modern"
+  },
+  {
+    "id": "tom-grennan-found-what-ive-been-looking-for-2018",
+    "title": "Found What I've Been Looking For",
+    "artist": "Tom Grennan",
+    "fifa_years": [
+      2018
+    ],
+    "preview_url": null,
+    "apple_music_id": null,
+    "spotify_id": null,
+    "era": "modern"
+  },
+  {
+    "id": "the-killers-run-for-cover-2018",
+    "title": "Run For Cover",
+    "artist": "The Killers",
+    "fifa_years": [
+      2018
+    ],
+    "preview_url": null,
+    "apple_music_id": null,
+    "spotify_id": null,
+    "era": "modern"
+  },
+  {
+    "id": "childish-gambino-feels-like-summer-2019",
+    "title": "Feels Like Summer",
+    "artist": "Childish Gambino",
+    "fifa_years": [
+      2019
+    ],
+    "preview_url": null,
+    "apple_music_id": null,
+    "spotify_id": null,
+    "era": "modern"
+  },
+  {
+    "id": "billie-eilish-you-should-see-me-in-a-crown-2019",
+    "title": "you should see me in a crown",
+    "artist": "Billie Eilish",
+    "fifa_years": [
+      2019
+    ],
+    "preview_url": null,
+    "apple_music_id": null,
+    "spotify_id": null,
+    "era": "modern"
+  },
+  {
+    "id": "gorillaz-humility-2019",
+    "title": "Humility",
+    "artist": "Gorillaz",
+    "fifa_years": [
+      2019
+    ],
+    "preview_url": null,
+    "apple_music_id": null,
+    "spotify_id": null,
+    "era": "modern"
+  },
+  {
+    "id": "tiesto-and-dzeko-jackie-chan-2019",
+    "title": "Jackie Chan",
+    "artist": "Tiësto & Dzeko ft. Preme & Post Malone",
+    "fifa_years": [
+      2019
+    ],
+    "preview_url": null,
+    "apple_music_id": null,
+    "spotify_id": null,
+    "era": "modern"
+  },
+  {
+    "id": "ghali-habibi-2019",
+    "title": "Habibi",
+    "artist": "Ghali",
+    "fifa_years": [
+      2019
+    ],
+    "preview_url": null,
+    "apple_music_id": null,
+    "spotify_id": null,
+    "era": "modern"
+  },
+  {
+    "id": "firebeatz-and-schella-lightning-2019",
+    "title": "Lightning",
+    "artist": "Firebeatz & Schella",
+    "fifa_years": [
+      2019
+    ],
+    "preview_url": null,
+    "apple_music_id": null,
+    "spotify_id": null,
+    "era": "modern"
+  },
+  {
+    "id": "bugzy-malone-ordinary-people-2019",
+    "title": "Ordinary People",
+    "artist": "Bugzy Malone",
+    "fifa_years": [
+      2019
+    ],
+    "preview_url": null,
+    "apple_music_id": null,
+    "spotify_id": null,
+    "era": "modern"
+  },
+  {
+    "id": "j-balvin-and-bad-bunny-que-pena-2020",
+    "title": "Que Pena",
+    "artist": "J Balvin & Bad Bunny",
+    "fifa_years": [
+      2020
+    ],
+    "preview_url": null,
+    "apple_music_id": null,
+    "spotify_id": null,
+    "era": "modern"
+  },
+  {
+    "id": "dominic-fike-phone-numbers-2020",
+    "title": "Phone Numbers",
+    "artist": "Dominic Fike",
+    "fifa_years": [
+      2020
+    ],
+    "preview_url": null,
+    "apple_music_id": null,
+    "spotify_id": null,
+    "era": "modern"
+  },
+  {
+    "id": "major-lazer-que-calor-2020",
+    "title": "Que Calor",
+    "artist": "Major Lazer ft. J Balvin & El Alfa",
+    "fifa_years": [
+      2020
+    ],
+    "preview_url": null,
+    "apple_music_id": null,
+    "spotify_id": null,
+    "era": "modern"
+  },
+  {
+    "id": "goldlink-zulu-screams-2020",
+    "title": "Zulu Screams",
+    "artist": "GoldLink",
+    "fifa_years": [
+      2020
+    ],
+    "preview_url": null,
+    "apple_music_id": null,
+    "spotify_id": null,
+    "era": "modern"
+  },
+  {
+    "id": "aj-tracey-stretch-it-2020",
+    "title": "Stretch It",
+    "artist": "AJ Tracey",
+    "fifa_years": [
+      2020
+    ],
+    "preview_url": null,
+    "apple_music_id": null,
+    "spotify_id": null,
+    "era": "modern"
+  },
+  {
+    "id": "judah-and-the-lion-why-did-you-run-2020",
+    "title": "Why Did You Run?",
+    "artist": "Judah & the Lion",
+    "fifa_years": [
+      2020
+    ],
+    "preview_url": null,
+    "apple_music_id": null,
+    "spotify_id": null,
+    "era": "modern"
+  },
+  {
+    "id": "kaytranada-go-dj-2020",
+    "title": "Go DJ",
+    "artist": "Kaytranada",
+    "fifa_years": [
+      2020
+    ],
+    "preview_url": null,
+    "apple_music_id": null,
+    "spotify_id": null,
+    "era": "modern"
+  },
+  {
+    "id": "glass-animals-heat-waves-2021",
+    "title": "Heat Waves",
+    "artist": "Glass Animals",
+    "fifa_years": [
+      2021
+    ],
+    "preview_url": null,
+    "apple_music_id": null,
+    "spotify_id": null,
+    "era": "modern"
+  },
+  {
+    "id": "celeste-stop-this-flame-2021",
+    "title": "Stop This Flame",
+    "artist": "Celeste",
+    "fifa_years": [
+      2021
+    ],
+    "preview_url": null,
+    "apple_music_id": null,
+    "spotify_id": null,
+    "era": "modern"
+  },
+  {
+    "id": "disclosure-energy-2021",
+    "title": "Energy",
+    "artist": "Disclosure",
+    "fifa_years": [
+      2021
+    ],
+    "preview_url": null,
+    "apple_music_id": null,
+    "spotify_id": null,
+    "era": "modern"
+  },
+  {
+    "id": "mac-miller-blue-world-2021",
+    "title": "Blue World",
+    "artist": "Mac Miller",
+    "fifa_years": [
+      2021
+    ],
+    "preview_url": null,
+    "apple_music_id": null,
+    "spotify_id": null,
+    "era": "modern"
+  },
+  {
+    "id": "kawala-ticket-to-ride-2021",
+    "title": "Ticket To Ride",
+    "artist": "Kawala",
+    "fifa_years": [
+      2021
+    ],
+    "preview_url": null,
+    "apple_music_id": null,
+    "spotify_id": null,
+    "era": "modern"
+  },
+  {
+    "id": "dua-lipa-love-is-religion-the-blessed-madonna-remix-2021",
+    "title": "Love Is Religion (The Blessed Madonna Remix)",
+    "artist": "Dua Lipa",
+    "fifa_years": [
+      2021
+    ],
+    "preview_url": null,
+    "apple_music_id": null,
+    "spotify_id": null,
+    "era": "modern"
+  },
+  {
+    "id": "biig-piig-erra-2021",
+    "title": "Erra",
+    "artist": "Biig Piig",
+    "fifa_years": [
+      2021
+    ],
+    "preview_url": null,
+    "apple_music_id": null,
+    "spotify_id": null,
+    "era": "modern"
+  },
+  {
+    "id": "glass-animals-i-dont-wanna-talk-i-just-wanna-dance-2022",
+    "title": "I Don't Wanna Talk (I Just Wanna Dance)",
+    "artist": "Glass Animals",
+    "fifa_years": [
+      2022
+    ],
+    "preview_url": null,
+    "apple_music_id": null,
+    "spotify_id": null,
+    "era": "modern"
+  },
+  {
+    "id": "chvrches-good-girls-2022",
+    "title": "Good Girls",
+    "artist": "CHVRCHES",
+    "fifa_years": [
+      2022
+    ],
+    "preview_url": null,
+    "apple_music_id": null,
+    "spotify_id": null,
+    "era": "modern"
+  },
+  {
+    "id": "joy-crookes-feet-dont-fail-me-now-2022",
+    "title": "Feet Don't Fail Me Now",
+    "artist": "Joy Crookes",
+    "fifa_years": [
+      2022
+    ],
+    "preview_url": null,
+    "apple_music_id": null,
+    "spotify_id": null,
+    "era": "modern"
+  },
+  {
+    "id": "elderbrook-and-bob-moses-inner-light-2022",
+    "title": "Inner Light",
+    "artist": "Elderbrook & Bob Moses",
+    "fifa_years": [
+      2022
+    ],
+    "preview_url": null,
+    "apple_music_id": null,
+    "spotify_id": null,
+    "era": "modern"
+  },
+  {
+    "id": "girl-in-red-apartment-402-2022",
+    "title": "Apartment 402",
+    "artist": "Girl in Red",
+    "fifa_years": [
+      2022
+    ],
+    "preview_url": null,
+    "apple_music_id": null,
+    "spotify_id": null,
+    "era": "modern"
+  },
+  {
+    "id": "lorde-you-shape-me-2022",
+    "title": "You Shape Me",
+    "artist": "Lorde",
+    "fifa_years": [
+      2022
+    ],
+    "preview_url": null,
+    "apple_music_id": null,
+    "spotify_id": null,
+    "era": "modern"
+  },
+  {
+    "id": "casper-caan-last-chance-2022",
+    "title": "Last Chance",
+    "artist": "Casper Caan",
+    "fifa_years": [
+      2022
+    ],
+    "preview_url": null,
+    "apple_music_id": null,
+    "spotify_id": null,
+    "era": "modern"
+  },
+  {
+    "id": "gorillaz-new-gold-2023",
+    "title": "New Gold",
+    "artist": "Gorillaz ft. Tame Impala & Bootie Brown",
+    "fifa_years": [
+      2023
+    ],
+    "preview_url": null,
+    "apple_music_id": null,
+    "spotify_id": null,
+    "era": "modern"
+  },
+  {
+    "id": "yeah-yeah-yeahs-spitting-off-the-edge-of-the-world-2023",
+    "title": "Spitting Off the Edge of the World",
+    "artist": "Yeah Yeah Yeahs",
+    "fifa_years": [
+      2023
+    ],
+    "preview_url": null,
+    "apple_music_id": null,
+    "spotify_id": null,
+    "era": "modern"
+  },
+  {
+    "id": "bad-bunny-and-bomba-estero-ojitos-lindos-2023",
+    "title": "Ojitos Lindos",
+    "artist": "Bad Bunny & Bomba Estéreo",
+    "fifa_years": [
+      2023
+    ],
+    "preview_url": null,
+    "apple_music_id": null,
+    "spotify_id": null,
+    "era": "modern"
+  },
+  {
+    "id": "disclosure-and-raye-waterfall-2023",
+    "title": "Waterfall",
+    "artist": "Disclosure & RAYE",
+    "fifa_years": [
+      2023
+    ],
+    "preview_url": null,
+    "apple_music_id": null,
+    "spotify_id": null,
+    "era": "modern"
+  },
+  {
+    "id": "phoenix-tonight-2023",
+    "title": "Tonight",
+    "artist": "Phoenix ft. Ezra Koenig",
+    "fifa_years": [
+      2023
+    ],
+    "preview_url": null,
+    "apple_music_id": null,
+    "spotify_id": null,
+    "era": "modern"
+  },
+  {
+    "id": "kojey-radical-payback-2023",
+    "title": "Payback",
+    "artist": "Kojey Radical ft. Knucks",
+    "fifa_years": [
+      2023
+    ],
+    "preview_url": null,
+    "apple_music_id": null,
+    "spotify_id": null,
+    "era": "modern"
+  },
+  {
+    "id": "nia-archives-forbidden-feelingz-2023",
+    "title": "Forbidden Feelingz",
+    "artist": "Nia Archives",
+    "fifa_years": [
+      2023
+    ],
+    "preview_url": null,
+    "apple_music_id": null,
+    "spotify_id": null,
+    "era": "modern"
+  },
+  {
+    "id": "the-rolling-stones-angry-2024",
+    "title": "Angry",
+    "artist": "The Rolling Stones",
+    "fifa_years": [
+      2024
+    ],
+    "preview_url": null,
+    "apple_music_id": null,
+    "spotify_id": null,
+    "era": "modern"
+  },
+  {
+    "id": "skrillex-fred-again-and-flowdan-rumble-2024",
+    "title": "Rumble",
+    "artist": "Skrillex, Fred again.. & Flowdan",
+    "fifa_years": [
+      2024
+    ],
+    "preview_url": null,
+    "apple_music_id": null,
+    "spotify_id": null,
+    "era": "modern"
+  },
+  {
+    "id": "stormzy-longevity-flow-2024",
+    "title": "Longevity Flow",
+    "artist": "Stormzy",
+    "fifa_years": [
+      2024
+    ],
+    "preview_url": null,
+    "apple_music_id": null,
+    "spotify_id": null,
+    "era": "modern"
+  },
+  {
+    "id": "the-last-dinner-party-nothing-matters-2024",
+    "title": "Nothing Matters",
+    "artist": "The Last Dinner Party",
+    "fifa_years": [
+      2024
+    ],
+    "preview_url": null,
+    "apple_music_id": null,
+    "spotify_id": null,
+    "era": "modern"
+  },
+  {
+    "id": "bas-and-j-cole-passport-bros-2024",
+    "title": "Passport Bros",
+    "artist": "Bas & J. Cole",
+    "fifa_years": [
+      2024
+    ],
+    "preview_url": null,
+    "apple_music_id": null,
+    "spotify_id": null,
+    "era": "modern"
+  },
+  {
+    "id": "fred-again-and-obongjayar-adore-u-2024",
+    "title": "adore u",
+    "artist": "Fred again.. & Obongjayar",
+    "fifa_years": [
+      2024
+    ],
+    "preview_url": null,
+    "apple_music_id": null,
+    "spotify_id": null,
+    "era": "modern"
+  },
+  {
+    "id": "english-teacher-the-worlds-biggest-paving-slab-2024",
+    "title": "The World's Biggest Paving Slab",
+    "artist": "English Teacher",
+    "fifa_years": [
+      2024
+    ],
+    "preview_url": null,
+    "apple_music_id": null,
+    "spotify_id": null,
+    "era": "modern"
+  },
+  {
+    "id": "billie-eilish-chihiro-2025",
+    "title": "CHIHIRO",
+    "artist": "Billie Eilish",
+    "fifa_years": [
+      2025
+    ],
+    "preview_url": null,
+    "apple_music_id": null,
+    "spotify_id": null,
+    "era": "modern"
+  },
+  {
+    "id": "catfish-and-the-bottlemen-suntitled-2025",
+    "title": "Suntitled",
+    "artist": "Catfish and the Bottlemen",
+    "fifa_years": [
+      2025
+    ],
+    "preview_url": null,
+    "apple_music_id": null,
+    "spotify_id": null,
+    "era": "modern"
+  },
+  {
+    "id": "fontaines-dc-starburster-2025",
+    "title": "Starburster",
+    "artist": "Fontaines D.C.",
+    "fifa_years": [
+      2025
+    ],
+    "preview_url": null,
+    "apple_music_id": null,
+    "spotify_id": null,
+    "era": "modern"
+  },
+  {
+    "id": "charli-xcx-sympathy-is-a-knife-2025",
+    "title": "Sympathy is a knife",
+    "artist": "Charli xcx",
+    "fifa_years": [
+      2025
+    ],
+    "preview_url": null,
+    "apple_music_id": null,
+    "spotify_id": null,
+    "era": "modern"
+  },
+  {
+    "id": "fred-again-places-to-be-2025",
+    "title": "places to be",
+    "artist": "Fred again.., Anderson .Paak & CHIKA",
+    "fifa_years": [
+      2025
+    ],
+    "preview_url": null,
+    "apple_music_id": null,
+    "spotify_id": null,
+    "era": "modern"
+  },
+  {
+    "id": "jamie-xx-all-you-children-2025",
+    "title": "All You Children",
+    "artist": "Jamie xx ft. The Avalanches",
+    "fifa_years": [
+      2025
+    ],
+    "preview_url": null,
+    "apple_music_id": null,
+    "spotify_id": null,
+    "era": "modern"
+  },
+  {
+    "id": "disclosure-shes-gone-dance-on-2025",
+    "title": "She's Gone, Dance On",
+    "artist": "Disclosure",
+    "fifa_years": [
+      2025
+    ],
+    "preview_url": null,
+    "apple_music_id": null,
+    "spotify_id": null,
+    "era": "modern"
+  }
 ]

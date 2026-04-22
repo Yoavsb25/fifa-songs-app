@@ -12,7 +12,7 @@ import urllib.request
 from pathlib import Path
 
 SONGS_PATH = Path(__file__).parent.parent / "FIFASongsQuiz" / "Resources" / "songs.json"
-SLEEP_BETWEEN = 0.4  # seconds — stays under iTunes rate limits
+SLEEP_BETWEEN = 2.0  # seconds — stay well under iTunes rate limits
 
 
 def search_itunes(artist: str, title: str) -> dict | None:
