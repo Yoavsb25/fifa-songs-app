@@ -1,2 +1,0 @@
-{"sessionId":"037b96","hypothesisId":"H_E","location":"StatsStore.swift:resetDailyCountIfNeeded","message":"resetDailyCountIfNeeded called","data":{"today":"2026-04-23","lastPlayDate":"","roundsPlayedToday":0,"willReset":true},"timestamp":1776964841580}
-{"sessionId":"037b96","hypothesisId":"H_E","location":"StatsStore.swift:resetDailyCountIfNeeded","message":"resetDailyCountIfNeeded called","data":{"today":"2026-04-23","lastPlayDate":"","roundsPlayedToday":0,"willReset":true},"timestamp":1776964842674}

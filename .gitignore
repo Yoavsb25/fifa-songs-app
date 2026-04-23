@@ -1,5 +1,6 @@
 # Secrets
 GoogleService-Info.plist
+scripts/serviceAccountKey.json
 
 docs/
 

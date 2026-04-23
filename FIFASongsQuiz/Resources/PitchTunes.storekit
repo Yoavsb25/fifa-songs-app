@@ -82,7 +82,7 @@
               "locale" : "en_US"
             }
           ],
-          "productID" : "com.pitchtunes.premium.monthly",
+          "productID" : "pitchstar.premium.monthly",
           "recurringSubscriptionPeriod" : "P1M",
           "referenceName" : "Premium Monthly",
           "subscriptionGroupID" : "21369174",
@@ -107,7 +107,7 @@
               "locale" : "en_US"
             }
           ],
-          "productID" : "com.pitchtunes.premium.yearly",
+          "productID" : "pitchstar.premium.annual",
           "recurringSubscriptionPeriod" : "P1Y",
           "referenceName" : "Premium Yearly",
           "subscriptionGroupID" : "21369174",
