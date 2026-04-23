@@ -9,51 +9,58 @@ struct ResultView: View {
     }
 
     var body: some View {
-        ZStack {
-            AppColors.background.ignoresSafeArea()
+        GeometryReader { geo in
+            ZStack {
+                AppColors.background.ignoresSafeArea()
 
-            VStack(spacing: 0) {
-                // Top colour bar
-                LinearGradient(
-                    colors: [.clear, correctColor, .clear],
-                    startPoint: .leading,
-                    endPoint: .trailing
-                )
-                .frame(height: 4)
+                VStack(spacing: 0) {
+                    // Push content below the status bar
+                    Color.clear.frame(height: geo.safeAreaInsets.top)
 
-                // Verdict banner
-                verdictBanner
+                    // Top colour bar
+                    LinearGradient(
+                        colors: [.clear, correctColor, .clear],
+                        startPoint: .leading,
+                        endPoint: .trailing
+                    )
+                    .frame(height: 4)
 
-                // Album art — full width
-                albumArt
-                    .overlay(alignment: .bottom) {
-                        // Bottom fade so song details float over it
-                        LinearGradient(
-                            colors: [.clear, AppColors.background],
-                            startPoint: .top,
-                            endPoint: .bottom
-                        )
-                        .frame(height: 60)
+                    // Verdict banner
+                    verdictBanner
+
+                    Spacer()
+
+                    // Album art — full width
+                    albumArt
+                        .overlay(alignment: .bottom) {
+                            // Bottom fade so song details float over it
+                            LinearGradient(
+                                colors: [.clear, AppColors.background],
+                                startPoint: .top,
+                                endPoint: .bottom
+                            )
+                            .frame(height: 60)
+                        }
+
+                    // Song details (overlap art fade)
+                    songDetails
+                        .padding(.top, -8)
+
+                    Spacer()
+
+                    // Next button
+                    Button(action: onNext) {
+                        Text("Next →")
+                            .font(.system(size: 16, weight: .bold))
+                            .foregroundStyle(.white)
+                            .frame(maxWidth: .infinity)
+                            .frame(height: 52)
+                            .background(AppColors.primary)
+                            .clipShape(RoundedRectangle(cornerRadius: 14))
                     }
-
-                // Song details (overlap art fade)
-                songDetails
-                    .padding(.top, -8)
-
-                Spacer()
-
-                // Next button
-                Button(action: onNext) {
-                    Text("Next →")
-                        .font(.system(size: 16, weight: .bold))
-                        .foregroundStyle(.white)
-                        .frame(maxWidth: .infinity)
-                        .frame(height: 52)
-                        .background(AppColors.primary)
-                        .clipShape(RoundedRectangle(cornerRadius: 14))
+                    .padding(.horizontal, 16)
+                    .padding(.bottom, max(geo.safeAreaInsets.bottom, 16))
                 }
-                .padding(.horizontal, 16)
-                .padding(.bottom, 32)
             }
         }
         .transition(.move(edge: .bottom).combined(with: .opacity))
