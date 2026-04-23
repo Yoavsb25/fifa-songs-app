@@ -78,13 +78,29 @@ struct CatalogView: View {
     }
 
     private func songRow(_ song: Song) -> some View {
-        VStack(alignment: .leading, spacing: 2) {
-            Text(song.title)
-                .font(.system(size: 15, weight: .semibold))
-                .foregroundStyle(.white)
-            Text(song.artist)
-                .font(.system(size: 13))
-                .foregroundStyle(AppColors.textSecondary)
+        HStack {
+            VStack(alignment: .leading, spacing: 2) {
+                Text(song.title)
+                    .font(.system(size: 15, weight: .semibold))
+                    .foregroundStyle(.white)
+                Text(song.artist)
+                    .font(.system(size: 13))
+                    .foregroundStyle(AppColors.textSecondary)
+            }
+
+            Spacer()
+
+            if let url = song.appleMusicURL {
+                Link(destination: url) {
+                    Image(systemName: "music.note")
+                        .font(.system(size: 12, weight: .semibold))
+                        .foregroundStyle(AppColors.primary)
+                        .frame(width: 30, height: 30)
+                        .background(AppColors.surfaceElevated)
+                        .clipShape(Circle())
+                        .overlay(Circle().stroke(AppColors.border, lineWidth: 1))
+                }
+            }
         }
         .padding(.vertical, 2)
         .listRowBackground(AppColors.surface)
