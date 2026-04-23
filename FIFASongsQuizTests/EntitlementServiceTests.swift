@@ -1,0 +1,114 @@
+import XCTest
+import StoreKitTest
+@testable import FIFASongsQuiz
+
+@MainActor
+final class EntitlementServiceTests: XCTestCase {
+
+    var testSession: SKTestSession!
+
+    override func setUp() async throws {
+        try await super.setUp()
+        testSession = try SKTestSession(configurationFileNamed: "PitchTunes")
+        testSession.disableDialogs = true
+        testSession.clearTransactions()
+        testSession.resetToDefaultState()
+    }
+
+    override func tearDown() async throws {
+        testSession?.clearTransactions()
+        try await super.tearDown()
+    }
+
+    // MARK: - Default state
+
+    func testDefaultStateIsFree() {
+        let service = EntitlementService()
+        XCTAssertEqual(service.state, .free)
+    }
+
+    // MARK: - Free tier canStartRound
+
+    func testFreeUserCanStartRoundWhenUnderLimit() {
+        let service = EntitlementService()
+        XCTAssertTrue(service.canStartRound(roundsPlayedToday: 0))
+        XCTAssertTrue(service.canStartRound(roundsPlayedToday: 1))
+        XCTAssertTrue(service.canStartRound(roundsPlayedToday: 2))
+    }
+
+    func testFreeUserCannotStartRoundAtOrOverLimit() {
+        let service = EntitlementService()
+        XCTAssertFalse(service.canStartRound(roundsPlayedToday: 3))
+        XCTAssertFalse(service.canStartRound(roundsPlayedToday: 10))
+    }
+
+    // MARK: - Premium canStartRound
+
+    func testPremiumUserCanAlwaysStartRound() {
+        let service = EntitlementService(initialState: .premium)
+        XCTAssertEqual(service.state, .premium)
+        XCTAssertTrue(service.canStartRound(roundsPlayedToday: 0))
+        XCTAssertTrue(service.canStartRound(roundsPlayedToday: 100))
+    }
+
+    // MARK: - State transitions via initialState
+
+    func testFreeStateBlocksAtLimit() {
+        let service = EntitlementService(initialState: .free)
+        XCTAssertEqual(service.state, .free)
+        XCTAssertTrue(service.canStartRound(roundsPlayedToday: 2))
+        XCTAssertFalse(service.canStartRound(roundsPlayedToday: 3))
+    }
+
+    func testPremiumStateNeverBlocks() {
+        let service = EntitlementService(initialState: .premium)
+        XCTAssertEqual(service.state, .premium)
+        for i in 0...100 {
+            XCTAssertTrue(service.canStartRound(roundsPlayedToday: i))
+        }
+    }
+
+    // MARK: - StoreKit integration (requires scheme StoreKit config)
+
+    func testStoreKitPurchaseSimulation() async throws {
+        let service = EntitlementService()
+        XCTAssertEqual(service.state, .free)
+
+        do {
+            try testSession.buyProduct(productIdentifier: "com.pitchtunes.premium.monthly")
+            await service.refreshEntitlement()
+            XCTAssertEqual(service.state, .premium)
+            XCTAssertTrue(service.canStartRound(roundsPlayedToday: 100))
+        } catch {
+            throw XCTSkip("StoreKit purchase simulation not available in this environment: \(error)")
+        }
+    }
+
+    func testStoreKitYearlyPurchaseSimulation() async throws {
+        let service = EntitlementService()
+
+        do {
+            try testSession.buyProduct(productIdentifier: "com.pitchtunes.premium.yearly")
+            await service.refreshEntitlement()
+            XCTAssertEqual(service.state, .premium)
+        } catch {
+            throw XCTSkip("StoreKit purchase simulation not available in this environment: \(error)")
+        }
+    }
+
+    func testStoreKitExpirySimulation() async throws {
+        let service = EntitlementService()
+
+        do {
+            try testSession.buyProduct(productIdentifier: "com.pitchtunes.premium.monthly")
+            await service.refreshEntitlement()
+            XCTAssertEqual(service.state, .premium)
+
+            try testSession.expireSubscription(productIdentifier: "com.pitchtunes.premium.monthly")
+            await service.refreshEntitlement()
+            XCTAssertEqual(service.state, .free)
+        } catch {
+            throw XCTSkip("StoreKit subscription expiry not available in this environment: \(error)")
+        }
+    }
+}

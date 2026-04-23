@@ -37,6 +37,7 @@
 		8C10FCEFDAA3006C316668BB /* AudioPlayerControlView.swift in Sources */ = {isa = PBXBuildFile; fileRef = D20A37661BE28047DB34F8A3 /* AudioPlayerControlView.swift */; };
 		935D5B7E6571B5ABE410EC30 /* QuizSession.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3CF3C598AEC738336BB90768 /* QuizSession.swift */; };
 		986284F68EBF251E51840EB1 /* DailyChallengeServiceTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9D5D9D9E241A9FD77FCD5ED3 /* DailyChallengeServiceTests.swift */; };
+		FF001122BEEF334455667788 /* EntitlementServiceTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = FF009988BEEF334455667788 /* EntitlementServiceTests.swift */; };
 		99D6BBA83A91B14959FE2588 /* AudioService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 99014A8F0743610C6E208096 /* AudioService.swift */; };
 		9F95EAF8FAC4CC62C4E2563E /* ResultView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2DCD1A0F0660C76BD98160CC /* ResultView.swift */; };
 		B640D7ABE7BC5AF77C1A13BB /* DailyChallengeService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 537245C7A4462764ADF0B8B3 /* DailyChallengeService.swift */; };
@@ -54,6 +55,7 @@
 		E78FB86E274A0F27EFB7704A /* DailyChallenge.swift in Sources */ = {isa = PBXBuildFile; fileRef = 039403BF93349FC4321ACBC9 /* DailyChallenge.swift */; };
 		E98A5773DA7E76B7D2F21410 /* songs.json in Resources */ = {isa = PBXBuildFile; fileRef = DAC8711A28D0AA786C188E51 /* songs.json */; };
 		EE001122BEEF334455667788 /* PitchTunes.storekit in Resources */ = {isa = PBXBuildFile; fileRef = EE009988BEEF334455667788 /* PitchTunes.storekit */; };
+		EE001122BEEF998877665544 /* PitchTunes.storekit in Resources */ = {isa = PBXBuildFile; fileRef = EE009988BEEF334455667788 /* PitchTunes.storekit */; };
 		EA5D587011F9D529024DA5AD /* SessionStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = F41BAD81846E2A3F28EC9424 /* SessionStore.swift */; };
 		FF46D3599621EE4AF1013E9B /* EntitlementService.swift in Sources */ = {isa = PBXBuildFile; fileRef = B7AAFA1D65D280A4F33EFD64 /* EntitlementService.swift */; };
 /* End PBXBuildFile section */
@@ -100,6 +102,7 @@
 		8CDBDC2BFEEBF1F6E110ADAD /* QuizMode.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = QuizMode.swift; sourceTree = "<group>"; };
 		99014A8F0743610C6E208096 /* AudioService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AudioService.swift; sourceTree = "<group>"; };
 		9D5D9D9E241A9FD77FCD5ED3 /* DailyChallengeServiceTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DailyChallengeServiceTests.swift; sourceTree = "<group>"; };
+		FF009988BEEF334455667788 /* EntitlementServiceTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EntitlementServiceTests.swift; sourceTree = "<group>"; };
 		9F0590A88C90F2EE4458F386 /* WaveformView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WaveformView.swift; sourceTree = "<group>"; };
 		A35EBA8BEE9E250DBB803548 /* Constants.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Constants.swift; sourceTree = "<group>"; };
 		DA7E5678BEEF001122334455 /* DateUtils.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DateUtils.swift; sourceTree = "<group>"; };
@@ -347,6 +350,7 @@
 			children = (
 				217C1F77E6CFFA5B0212710D /* AudioServiceTests.swift */,
 				9D5D9D9E241A9FD77FCD5ED3 /* DailyChallengeServiceTests.swift */,
+				FF009988BEEF334455667788 /* EntitlementServiceTests.swift */,
 				00D49F06D0DEE7A954DA93EE /* QuizEngineTests.swift */,
 				C9F4419E802500150795A432 /* SessionStoreTests.swift */,
 				70C722674291AF749F14F6AB /* SongRepositoryTests.swift */,
@@ -392,6 +396,7 @@
 			isa = PBXNativeTarget;
 			buildConfigurationList = A8AED199078D91EED5F93B35 /* Build configuration list for PBXNativeTarget "FIFASongsQuizTests" */;
 			buildPhases = (
+				AABBCCDD001122BEEF334455 /* Resources */,
 				007FEC1D62EDE2EA3E625FAF /* Sources */,
 			);
 			buildRules = (
@@ -449,6 +454,14 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		AABBCCDD001122BEEF334455 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				EE001122BEEF998877665544 /* PitchTunes.storekit in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXResourcesBuildPhase section */
 
 /* Begin PBXSourcesBuildPhase section */
@@ -458,6 +471,7 @@
 			files = (
 				8087ADDF9B4CFED96DE176C3 /* AudioServiceTests.swift in Sources */,
 				986284F68EBF251E51840EB1 /* DailyChallengeServiceTests.swift in Sources */,
+				FF001122BEEF334455667788 /* EntitlementServiceTests.swift in Sources */,
 				2F218E9085C2C4B2C0E57659 /* QuizEngineTests.swift in Sources */,
 				13A1F857311ED2B26B838A06 /* SessionStoreTests.swift in Sources */,
 				C1B9AE9C58453E353AB532F1 /* SongRepositoryTests.swift in Sources */,

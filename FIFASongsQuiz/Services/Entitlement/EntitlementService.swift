@@ -12,6 +12,10 @@ import StoreKit
         Task { await self.refreshEntitlement() }
     }
 
+    init(initialState: EntitlementState) {
+        state = initialState
+    }
+
     deinit {
         transactionListenerTask?.cancel()
     }
