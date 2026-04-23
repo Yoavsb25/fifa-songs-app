@@ -94,7 +94,7 @@ struct OnboardingView: View {
                         .foregroundStyle(.white)
                 }
 
-                Text("Pitch Tunes")
+                Text("Pitch Star")
                     .font(.system(size: 22, weight: .heavy))
                     .foregroundStyle(.white)
 

@@ -97,7 +97,7 @@ struct PaywallView: View {
                         .foregroundStyle(.white)
                 }
 
-                Text("PITCH TUNES PREMIUM")
+                Text("PITCH STAR PREMIUM")
                     .font(.system(size: 10, weight: .bold))
                     .foregroundStyle(AppColors.amber)
                     .tracking(2)

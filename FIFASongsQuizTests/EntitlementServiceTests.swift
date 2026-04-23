@@ -9,7 +9,7 @@ final class EntitlementServiceTests: XCTestCase {
 
     override func setUp() async throws {
         try await super.setUp()
-        testSession = try SKTestSession(configurationFileNamed: "PitchTunes")
+        testSession = try SKTestSession(configurationFileNamed: "PitchStar")
         testSession.disableDialogs = true
         testSession.clearTransactions()
         testSession.resetToDefaultState()

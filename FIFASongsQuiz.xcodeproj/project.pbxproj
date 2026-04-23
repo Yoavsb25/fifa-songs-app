@@ -14,7 +14,7 @@
 		14F3CA8FE6886712D575BB92 /* StatsStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 12EDE342DA4037D22DA30616 /* StatsStore.swift */; };
 		16DFC4EF002D8FB031FB0010 /* AnswerTileView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7CE7A5155FD4B40B7B873D69 /* AnswerTileView.swift */; };
 		204F490BFDAFFFA5BA5A7BD0 /* AudioServiceProtocol.swift in Sources */ = {isa = PBXBuildFile; fileRef = FF7909FFFB561EC656C61B4E /* AudioServiceProtocol.swift */; };
-		20E17304405FAACFA8C5280A /* PitchTunes.storekit in Resources */ = {isa = PBXBuildFile; fileRef = 155DF26BAFBBCCB60BE1C023 /* PitchTunes.storekit */; };
+		20E17304405FAACFA8C5280A /* PitchStar.storekit in Resources */ = {isa = PBXBuildFile; fileRef = 155DF26BAFBBCCB60BE1C023 /* PitchStar.storekit */; };
 		2EE134DA515479207EF0E787 /* AppColors.swift in Sources */ = {isa = PBXBuildFile; fileRef = F06AF223634DC437D539260F /* AppColors.swift */; };
 		2F218E9085C2C4B2C0E57659 /* QuizEngineTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 00D49F06D0DEE7A954DA93EE /* QuizEngineTests.swift */; };
 		375BB1100FC7C96B6F039756 /* QuizMode.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8CDBDC2BFEEBF1F6E110ADAD /* QuizMode.swift */; };
@@ -99,7 +99,7 @@
 		10276F91B7558EDED5C37975 /* DateUtils.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DateUtils.swift; sourceTree = "<group>"; };
 		10EA218C4F8BA94DF646641E /* GoogleService-Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = "GoogleService-Info.plist"; sourceTree = "<group>"; };
 		12EDE342DA4037D22DA30616 /* StatsStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StatsStore.swift; sourceTree = "<group>"; };
-		155DF26BAFBBCCB60BE1C023 /* PitchTunes.storekit */ = {isa = PBXFileReference; lastKnownFileType = text; path = PitchTunes.storekit; sourceTree = "<group>"; };
+		155DF26BAFBBCCB60BE1C023 /* PitchStar.storekit */ = {isa = PBXFileReference; lastKnownFileType = text; path = PitchStar.storekit; sourceTree = "<group>"; };
 		217C1F77E6CFFA5B0212710D /* AudioServiceTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AudioServiceTests.swift; sourceTree = "<group>"; };
 		2BE32F69ED65A14B81DE690B /* App_Icon.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = App_Icon.png; sourceTree = "<group>"; };
 		2DCD1A0F0660C76BD98160CC /* ResultView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ResultView.swift; sourceTree = "<group>"; };
@@ -365,7 +365,7 @@
 			isa = PBXGroup;
 			children = (
 				EF7683722883A489D9EC85CB /* Assets.xcassets */,
-				155DF26BAFBBCCB60BE1C023 /* PitchTunes.storekit */,
+				155DF26BAFBBCCB60BE1C023 /* PitchStar.storekit */,
 				DAC8711A28D0AA786C188E51 /* songs.json */,
 			);
 			path = Resources;
@@ -523,7 +523,7 @@
 				C340BAD8F739E1EB91D74B2F /* App_Icon.png in Resources */,
 				E7DA2D13A73E3CC8F3632DAF /* Assets.xcassets in Resources */,
 				69151CB14AF67253965ED973 /* GoogleService-Info.plist in Resources */,
-				20E17304405FAACFA8C5280A /* PitchTunes.storekit in Resources */,
+				20E17304405FAACFA8C5280A /* PitchStar.storekit in Resources */,
 				E98A5773DA7E76B7D2F21410 /* songs.json in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -621,7 +621,7 @@
 				CURRENT_PROJECT_VERSION = 1;
 				DEVELOPMENT_TEAM = 6N7RVYUA2U;
 				GENERATE_INFOPLIST_FILE = YES;
-				INFOPLIST_KEY_CFBundleDisplayName = "Pitch Tunes";
+				INFOPLIST_KEY_CFBundleDisplayName = "Pitch Star";
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
 				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
@@ -664,7 +664,7 @@
 				CURRENT_PROJECT_VERSION = 1;
 				DEVELOPMENT_TEAM = 6N7RVYUA2U;
 				GENERATE_INFOPLIST_FILE = YES;
-				INFOPLIST_KEY_CFBundleDisplayName = "Pitch Tunes";
+				INFOPLIST_KEY_CFBundleDisplayName = "Pitch Star";
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
 				IPHONEOS_DEPLOYMENT_TARGET = 17.0;

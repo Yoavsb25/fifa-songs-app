@@ -73,7 +73,7 @@ struct HomeView: View {
             .frame(height: 80)
 
             VStack(spacing: 6) {
-                Text("PITCH TUNES")
+                Text("PITCH STAR")
                     .font(.system(size: 10, weight: .bold))
                     .foregroundStyle(AppColors.primary)
                     .tracking(2.5)

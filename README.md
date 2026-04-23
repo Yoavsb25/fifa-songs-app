@@ -30,7 +30,7 @@
 
 From FIFA 98 through FIFA 24, EA Sports quietly built one of the most beloved music libraries in gaming history. Basement Jaxx. Franz Ferdinand. The Streets. Kasabian. Athletes performing in sold-out stadiums heard those songs first in a bedroom, on a 32-inch CRT, controller in hand.
 
-**Pitch Tunes** is a quiz app that lives inside that nostalgia. Hear a 30-second clip. Pick the FIFA year it came from. Get scored. Come back tomorrow.
+**Pitch Star** is a quiz app that lives inside that nostalgia. Hear a 30-second clip. Pick the FIFA year it came from. Get scored. Come back tomorrow.
 
 It's a simple idea. But the emotion it taps into is not simple at all.
 
@@ -213,7 +213,7 @@ open FIFASongsQuiz.xcodeproj
 # Or build from terminal
 xcodebuild build \
   -scheme FIFASongsQuiz \
-  -destination 'platform=iOS Simulator,name=iPhone 16'
+  -destination 'platform=iOS Simulator,name=iPhone 17'
 ```
 
 ### Run Tests
@@ -221,7 +221,7 @@ xcodebuild build \
 ```bash
 xcodebuild test \
   -scheme FIFASongsQuiz \
-  -destination 'platform=iOS Simulator,name=iPhone 16'
+  -destination 'platform=iOS Simulator,name=iPhone 17'
 ```
 
 ### Song Data
@@ -275,7 +275,7 @@ Phase 5 — App Store Launch    ░░░░░░░░░░░░░░░░
 
 ## A Note on Naming
 
-The app cannot be called "FIFA Songs Quiz" on the App Store. FIFA is an EA / FIFA trademark. The working app store name candidates are **Pitch Tunes**, **Goalside FM**, and **Kickoff Sounds**. "FIFA" may appear in descriptive body text only — not in the title, subtitle, or keyword fields.
+The app cannot be called "FIFA Songs Quiz" on the App Store. FIFA is an EA / FIFA trademark. The App Store name is **Pitch Star**. "FIFA" may appear in descriptive body text only — not in the title, subtitle, or keyword fields.
 
 Similarly, music previews use Apple Music's Search API (30-second clips), which are explicitly licensed for third-party use. No audio is bundled or served from our own servers.
 

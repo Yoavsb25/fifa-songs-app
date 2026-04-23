@@ -10,7 +10,7 @@ struct ShareCardView: View {
             VStack(spacing: 0) {
                 // Top row
                 HStack {
-                    Text("Pitch Tunes")
+                    Text("Pitch Star")
                         .font(.system(size: 13, weight: .semibold))
                         .foregroundStyle(.white)
 
