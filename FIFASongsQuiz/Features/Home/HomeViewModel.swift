@@ -4,13 +4,13 @@ import Foundation
     var pendingMode: QuizMode? = nil
     var showComeBackAlert = false
 
-    func fetchDailyChallenge(service: DailyChallengeService) {
+    func fetchDailyChallenge(service: any DailyChallengeServiceProtocol) {
         Task {
             await service.fetchTodayChallenge()
         }
     }
 
-    func dailyChallengeTapped(service: DailyChallengeService, statsStore: StatsStore) {
+    func dailyChallengeTapped(service: any DailyChallengeServiceProtocol, statsStore: any StatsStoreProtocol) {
         guard case .available(let challenge) = service.state else { return }
 
         if statsStore.hasPlayedTodaysChallenge {
@@ -20,7 +20,7 @@ import Foundation
         }
     }
 
-    func randomTapped(songRepository: SongRepository) {
+    func randomTapped(songRepository: any SongRepositoryProtocol) {
         if songRepository.allPlayableSongs().isEmpty { return }
         pendingMode = .random
     }

@@ -11,8 +11,8 @@ import SwiftUI
 
     let mode: QuizMode
 
-    private var audioService: AudioService?
-    private var statsStore: StatsStore?
+    private var audioService: (any AudioServiceProtocol)?
+    private var statsStore: (any StatsStoreProtocol)?
     private var revealTask: Task<Void, Never>?
     private var autoAdvanceTask: Task<Void, Never>?
     private var hasStarted = false
@@ -21,7 +21,7 @@ import SwiftUI
         self.mode = mode
     }
 
-    func start(songRepository: SongRepository, audioService: AudioService, statsStore: StatsStore) {
+    func start(songRepository: any SongRepositoryProtocol, audioService: any AudioServiceProtocol, statsStore: any StatsStoreProtocol) {
         guard !hasStarted else { return }
         hasStarted = true
         self.audioService = audioService
@@ -83,7 +83,7 @@ import SwiftUI
         }
     }
 
-    func restartSession(songRepository: SongRepository) {
+    func restartSession(songRepository: any SongRepositoryProtocol) {
         guard let audio = audioService, let stats = statsStore else { return }
         cancelTimers()
         hasStarted = false
