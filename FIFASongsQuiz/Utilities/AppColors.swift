@@ -12,4 +12,10 @@ enum AppColors {
     static let wrong           = Color(red: 1.0, green: 0.271, blue: 0.227)     // #FF453A
     static let amber           = Color(red: 1.0, green: 0.722, blue: 0)         // #FFB800
     static let textSecondary   = Color(red: 0.557, green: 0.557, blue: 0.576)   // #8E8E93
+
+    static let dailyCardGradientStart = Color(red: 0.051, green: 0.188, blue: 0.094)
+    static let dailyCardGradientMid   = Color(red: 0.027, green: 0.102, blue: 0.051)
+
+    static let streakBadgeBackground  = Color(red: 0.173, green: 0.141, blue: 0)
+    static let streakBadgeBorder      = Color(red: 1.0, green: 0.584, blue: 0)
 }

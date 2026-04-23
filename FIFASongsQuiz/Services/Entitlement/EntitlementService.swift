@@ -4,7 +4,7 @@ import StoreKit
 @Observable @MainActor final class EntitlementService: EntitlementServiceProtocol {
     private(set) var state: EntitlementState = .free
 
-    private let productIDs = Set(["com.pitchtunes.premium.monthly", "com.pitchtunes.premium.yearly"])
+    private let productIDs = ProductIDs.all
     nonisolated(unsafe) private var transactionListenerTask: Task<Void, Never>?
 
     init() {

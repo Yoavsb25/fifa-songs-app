@@ -14,7 +14,6 @@ import SwiftUI
     private(set) var isAnswerRevealed = false
     private(set) var showingResult = false
     private(set) var showingEndOfRound = false
-    private(set) var shareCard: UIImage? = nil
 
     let mode: QuizMode
 
@@ -102,7 +101,6 @@ import SwiftUI
         hasStarted = false
         showingResult = false
         showingEndOfRound = false
-        shareCard = nil
         resetAnswerState()
         start(songRepository: songRepository, audioService: audio, statsStore: stats, entitlementState: entitlementState)
     }
@@ -115,25 +113,6 @@ import SwiftUI
             guard let url = currentURL() else { return }
             Task { await audio.play(url: url) }
         }
-    }
-
-    @MainActor
-    func makeShareCard() -> UIImage? {
-        let model = ShareCardModel(
-            score: sessionStore.score,
-            correctCount: sessionStore.answers.filter(\.isCorrect).count,
-            wrongCount: sessionStore.answers.filter { !$0.isCorrect }.count,
-            streakPeak: sessionStore.peakStreak,
-            isDaily: mode == .random ? false : true,
-            date: {
-                if case .daily(let c) = mode { return c.date }
-                return nil
-            }()
-        )
-        let cardView = ShareCardView(model: model)
-        let renderer = ImageRenderer(content: cardView)
-        renderer.scale = UITraitCollection.current.displayScale
-        return renderer.uiImage
     }
 
     // MARK: - Private

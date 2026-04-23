@@ -1,7 +1,7 @@
 import SwiftUI
 
 struct AudioPlayerControlView: View {
-    let audioService: AudioService
+    let audioService: any AudioServiceProtocol
     let onPlayPause: () -> Void
 
     private var progress: Double {

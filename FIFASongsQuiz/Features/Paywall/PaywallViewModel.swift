@@ -3,7 +3,7 @@ import StoreKit
 
 @Observable @MainActor final class PaywallViewModel {
     private(set) var products: [Product] = []
-    var selectedProductID: String = "com.pitchtunes.premium.yearly"
+    var selectedProductID: String = ProductIDs.yearly
     private(set) var isPurchasing = false
     private(set) var isRestoring = false
     private(set) var purchaseSuccess = false
@@ -20,11 +20,11 @@ import StoreKit
     }
 
     var monthlyProduct: Product? {
-        products.first { $0.id == "com.pitchtunes.premium.monthly" }
+        products.first { $0.id == ProductIDs.monthly }
     }
 
     var yearlyProduct: Product? {
-        products.first { $0.id == "com.pitchtunes.premium.yearly" }
+        products.first { $0.id == ProductIDs.yearly }
     }
 
     func load() async {

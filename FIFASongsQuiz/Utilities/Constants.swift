@@ -17,3 +17,9 @@ enum QuizTiming {
     static let resultShowDelay: Duration = .milliseconds(300)
     static let autoAdvanceDelay: Duration = .seconds(4)
 }
+
+enum ProductIDs {
+    static let monthly = "com.pitchtunes.premium.monthly"
+    static let yearly  = "com.pitchtunes.premium.yearly"
+    static let all: Set<String> = [monthly, yearly]
+}

@@ -2,10 +2,11 @@ import SwiftUI
 
 struct HomeView: View {
     @Environment(AppEnvironment.self) private var env
+    @Environment(AppRouter.self) private var router
     @State private var viewModel = HomeViewModel()
 
     var body: some View {
-        @Bindable var vm = viewModel
+        @Bindable var r = router
 
         ZStack {
             AppColors.background.ignoresSafeArea()
@@ -29,20 +30,32 @@ struct HomeView: View {
                 .padding(.bottom, 32)
             }
         }
-        .fullScreenCover(item: $vm.pendingMode) { mode in
+        .fullScreenCover(item: $r.activeQuiz) { mode in
             QuizView(mode: mode)
                 .environment(env)
+                .environment(router)
         }
-        .alert("Come back tomorrow", isPresented: $vm.showComeBackAlert) {
+        .alert("Come back tomorrow", isPresented: $r.showAlert) {
             Button("OK", role: .cancel) {}
         } message: {
-            Text("Come back tomorrow for a new challenge.")
+            Text(router.alertMessage ?? "")
         }
-        .sheet(isPresented: $vm.showPaywall) {
+        .sheet(isPresented: $r.showPaywall) {
             PaywallView(entitlementService: env.entitlementService)
         }
         .onAppear {
             viewModel.fetchDailyChallenge(service: env.dailyChallengeService)
+        }
+    }
+
+    private func handle(_ action: HomeAction) {
+        switch action {
+        case .startQuiz(let mode):
+            router.presentQuiz(mode: mode)
+        case .showComeBackAlert:
+            router.alertMessage = "Come back tomorrow for a new challenge."
+        case .showPaywall:
+            router.presentPaywall()
         }
     }
 
@@ -89,18 +102,20 @@ struct HomeView: View {
         }()
 
         Button {
-            viewModel.dailyChallengeTapped(
+            if let action = viewModel.dailyChallengeTapped(
                 service: env.dailyChallengeService,
                 statsStore: env.statsStore
-            )
+            ) {
+                handle(action)
+            }
         } label: {
             ZStack(alignment: .topLeading) {
                 RoundedRectangle(cornerRadius: 18)
                     .fill(
                         LinearGradient(
                             stops: [
-                                .init(color: Color(red: 0.051, green: 0.188, blue: 0.094), location: 0),
-                                .init(color: Color(red: 0.027, green: 0.102, blue: 0.051), location: 0.6),
+                                .init(color: AppColors.dailyCardGradientStart, location: 0),
+                                .init(color: AppColors.dailyCardGradientMid, location: 0.6),
                                 .init(color: AppColors.background, location: 1)
                             ],
                             startPoint: .topLeading,
@@ -112,7 +127,6 @@ struct HomeView: View {
                             .stroke(AppColors.primary.opacity(0.20), lineWidth: 1)
                     )
 
-                // Pitch-line texture (right side)
                 GeometryReader { geo in
                     HStack(spacing: 0) {
                         Spacer()
@@ -131,7 +145,6 @@ struct HomeView: View {
                 }
                 .clipShape(RoundedRectangle(cornerRadius: 18))
 
-                // Top accent bar
                 VStack(spacing: 0) {
                     LinearGradient(
                         colors: [AppColors.primary, AppColors.correct, .clear],
@@ -145,7 +158,6 @@ struct HomeView: View {
                     Spacer()
                 }
 
-                // Content
                 VStack(alignment: .leading, spacing: 10) {
                     Text("TODAY'S CHALLENGE")
                         .font(.system(size: 9, weight: .bold))
@@ -201,11 +213,13 @@ struct HomeView: View {
 
     private var randomCard: some View {
         Button {
-            viewModel.randomTapped(
+            if let action = viewModel.randomTapped(
                 songRepository: env.songRepository,
-                entitlement: env.entitlementService,
+                entitlementService: env.entitlementService,
                 statsStore: env.statsStore
-            )
+            ) {
+                handle(action)
+            }
         } label: {
             HStack(spacing: 14) {
                 ZStack {

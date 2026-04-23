@@ -76,4 +76,29 @@ final class StatsStoreTests: XCTestCase {
         freshStore.resetDailyCountIfNeeded()
         XCTAssertEqual(freshStore.roundsPlayedToday, 2)
     }
+
+    func testTotalScoreAccumulates() {
+        store.recordRound(score: 200, correctCount: 4, streakPeak: 2, isDaily: false)
+        store.recordRound(score: 300, correctCount: 6, streakPeak: 3, isDaily: false)
+        XCTAssertEqual(store.totalScore, 500)
+    }
+
+    func testTotalRoundsEverIncrements() {
+        store.recordRound(score: 100, correctCount: 2, streakPeak: 1, isDaily: false)
+        store.recordRound(score: 100, correctCount: 2, streakPeak: 1, isDaily: true)
+        XCTAssertEqual(store.totalRoundsEver, 2)
+    }
+
+    func testDayStreakStartsAtOneForFirstPlay() {
+        store.recordRound(score: 100, correctCount: 2, streakPeak: 1, isDaily: false)
+        XCTAssertEqual(store.currentDayStreak, 1)
+    }
+
+    func testPersistedStateReloadsCorrectly() {
+        store.recordRound(score: 500, correctCount: 10, streakPeak: 5, isDaily: false)
+        let reloaded = StatsStore(defaults: defaults)
+        XCTAssertEqual(reloaded.totalScore, 500)
+        XCTAssertEqual(reloaded.totalRoundsEver, 1)
+        XCTAssertEqual(reloaded.roundsPlayedToday, 1)
+    }
 }

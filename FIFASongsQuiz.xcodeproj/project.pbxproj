@@ -19,6 +19,8 @@
 		2F218E9085C2C4B2C0E57659 /* QuizEngineTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 00D49F06D0DEE7A954DA93EE /* QuizEngineTests.swift */; };
 		375BB1100FC7C96B6F039756 /* QuizMode.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8CDBDC2BFEEBF1F6E110ADAD /* QuizMode.swift */; };
 		37F49DDA999DE2B3B04F5EC5 /* FIFASongsQuizApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = F7D1272474EBEC7BD66DA1A3 /* FIFASongsQuizApp.swift */; };
+		F1A2B3C4D5E6F7A8B9C0D1E2 /* AppRouter.swift in Sources */ = {isa = PBXBuildFile; fileRef = E2D1C0B9A8F7E6D5C4B3A2F1 /* AppRouter.swift */; };
+		A3B4C5D6E7F8A9B0C1D2E3F4 /* ShareCardRenderer.swift in Sources */ = {isa = PBXBuildFile; fileRef = F4E3D2C1B0A9F8E7D6C5B4A3 /* ShareCardRenderer.swift */; };
 		3BEC9A2E4C0A5FE9FDC83AF7 /* QuizViewModelTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 071F007320228DB232EB53BE /* QuizViewModelTests.swift */; };
 		46CAA4549670BB85A3867F8F /* PaywallView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7B351BFDE193CE36538EA84A /* PaywallView.swift */; };
 		5AB4C82738E1ADF4DF335EE4 /* StatsStoreProtocol.swift in Sources */ = {isa = PBXBuildFile; fileRef = 607BB404283F76F36DB87AEA /* StatsStoreProtocol.swift */; };
@@ -80,6 +82,8 @@
 		039403BF93349FC4321ACBC9 /* DailyChallenge.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DailyChallenge.swift; sourceTree = "<group>"; };
 		05A3B44501A794FB13E8610D /* HomeView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HomeView.swift; sourceTree = "<group>"; };
 		06AAF3B2D9B6A9D13B9F82C2 /* AppEnvironment.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppEnvironment.swift; sourceTree = "<group>"; };
+		E2D1C0B9A8F7E6D5C4B3A2F1 /* AppRouter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppRouter.swift; sourceTree = "<group>"; };
+		F4E3D2C1B0A9F8E7D6C5B4A3 /* ShareCardRenderer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ShareCardRenderer.swift; sourceTree = "<group>"; };
 		071F007320228DB232EB53BE /* QuizViewModelTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = QuizViewModelTests.swift; sourceTree = "<group>"; };
 		0D4333C88C639BEFA0F2B620 /* FirebaseBackendService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FirebaseBackendService.swift; sourceTree = "<group>"; };
 		10276F91B7558EDED5C37975 /* DateUtils.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DateUtils.swift; sourceTree = "<group>"; };
@@ -278,6 +282,7 @@
 			children = (
 				BB177FD5AF5B5E49CD8E8AEF /* AppDelegate.swift */,
 				06AAF3B2D9B6A9D13B9F82C2 /* AppEnvironment.swift */,
+				E2D1C0B9A8F7E6D5C4B3A2F1 /* AppRouter.swift */,
 				F7D1272474EBEC7BD66DA1A3 /* FIFASongsQuizApp.swift */,
 			);
 			path = App;
@@ -313,6 +318,7 @@
 				F06AF223634DC437D539260F /* AppColors.swift */,
 				A35EBA8BEE9E250DBB803548 /* Constants.swift */,
 				10276F91B7558EDED5C37975 /* DateUtils.swift */,
+				F4E3D2C1B0A9F8E7D6C5B4A3 /* ShareCardRenderer.swift */,
 				CE41E636A7188567078B4CAB /* ShareSheet.swift */,
 			);
 			path = Utilities;
@@ -520,6 +526,7 @@
 				FF46D3599621EE4AF1013E9B /* EntitlementService.swift in Sources */,
 				7FC7B0EB992AEEC8B6F1DB8B /* EntitlementServiceProtocol.swift in Sources */,
 				37F49DDA999DE2B3B04F5EC5 /* FIFASongsQuizApp.swift in Sources */,
+				F1A2B3C4D5E6F7A8B9C0D1E2 /* AppRouter.swift in Sources */,
 				1022692C0CFD6A1670ADBDE9 /* FirebaseBackendService.swift in Sources */,
 				CE02CEC124330B91C8E701F4 /* HomeView.swift in Sources */,
 				BB8A0B9BA1B667AE2F6EECE2 /* HomeViewModel.swift in Sources */,
@@ -536,6 +543,7 @@
 				EA5D587011F9D529024DA5AD /* SessionStore.swift in Sources */,
 				80928CEA2AD6ECAF94CE7900 /* ShareCardModel.swift in Sources */,
 				89EB6C282648706E36FA861B /* ShareCardView.swift in Sources */,
+				A3B4C5D6E7F8A9B0C1D2E3F4 /* ShareCardRenderer.swift in Sources */,
 				82CB1531DFC559913477AE27 /* ShareSheet.swift in Sources */,
 				D66377AD3C730DE45CC0F045 /* Song.swift in Sources */,
 				BDC3A9C791E44B1230B592F4 /* SongRepository.swift in Sources */,

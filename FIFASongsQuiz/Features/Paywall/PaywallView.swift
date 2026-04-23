@@ -143,20 +143,20 @@ struct PaywallView: View {
     private var productSelector: some View {
         HStack(spacing: 10) {
             productCard(
-                productID: "com.pitchtunes.premium.monthly",
+                productID: ProductIDs.monthly,
                 period: "Monthly",
                 price: viewModel.monthlyProduct?.displayPrice ?? "$2.99",
                 perUnit: "/ month",
                 badge: nil,
-                isSelected: viewModel.selectedProductID == "com.pitchtunes.premium.monthly"
+                isSelected: viewModel.selectedProductID == ProductIDs.monthly
             )
             productCard(
-                productID: "com.pitchtunes.premium.yearly",
+                productID: ProductIDs.yearly,
                 period: "Yearly",
                 price: viewModel.yearlyProduct?.displayPrice ?? "$19.99",
                 perUnit: "/ year",
                 badge: "Save 44%",
-                isSelected: viewModel.selectedProductID == "com.pitchtunes.premium.yearly"
+                isSelected: viewModel.selectedProductID == ProductIDs.yearly
             )
         }
     }

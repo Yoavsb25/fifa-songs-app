@@ -2,6 +2,7 @@ import Foundation
 
 protocol AudioServiceProtocol: AnyObject {
     var playbackState: AudioPlaybackState { get }
+    var currentTime: Double { get }
     func play(url: URL) async
     func pause()
     func stop()

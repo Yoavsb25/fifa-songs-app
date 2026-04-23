@@ -1,9 +1,12 @@
 import Foundation
 
+enum HomeAction {
+    case startQuiz(QuizMode)
+    case showComeBackAlert
+    case showPaywall
+}
+
 @Observable @MainActor final class HomeViewModel {
-    var pendingMode: QuizMode? = nil
-    var showComeBackAlert = false
-    var showPaywall = false
 
     func fetchDailyChallenge(service: any DailyChallengeServiceProtocol) {
         Task {
@@ -11,23 +14,29 @@ import Foundation
         }
     }
 
-    func dailyChallengeTapped(service: any DailyChallengeServiceProtocol, statsStore: any StatsStoreProtocol) {
-        guard case .available(let challenge) = service.state else { return }
+    func dailyChallengeTapped(
+        service: any DailyChallengeServiceProtocol,
+        statsStore: any StatsStoreProtocol
+    ) -> HomeAction? {
+        guard case .available(let challenge) = service.state else { return nil }
 
         if statsStore.hasPlayedTodaysChallenge {
-            showComeBackAlert = true
+            return .showComeBackAlert
         } else {
-            pendingMode = .daily(challenge)
+            return .startQuiz(.daily(challenge))
         }
     }
 
     func randomTapped(
         songRepository: any SongRepositoryProtocol,
-        entitlement: any EntitlementServiceProtocol,
+        entitlementService: any EntitlementServiceProtocol,
         statsStore: any StatsStoreProtocol
-    ) {
-        if songRepository.allPlayableSongs().isEmpty { return }
-        pendingMode = .random
+    ) -> HomeAction? {
+        guard !songRepository.allPlayableSongs().isEmpty else { return nil }
+        guard entitlementService.canStartRound(roundsPlayedToday: statsStore.roundsPlayedToday) else {
+            return .showPaywall
+        }
+        return .startQuiz(.random)
     }
 
     func formattedToday() -> String {

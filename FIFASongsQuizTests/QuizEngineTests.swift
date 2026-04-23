@@ -109,6 +109,24 @@ final class QuizEngineTests: XCTestCase {
         }
     }
 
+    func testDistractorYearsWithFewerThanThreeCandidates() {
+        let pool = [2007, 2010]
+        let distractors = engine.distractorYears(for: 2007, in: pool)
+        XCTAssertEqual(distractors.count, 1)
+        XCTAssertEqual(distractors.first, 2010)
+    }
+
+    func testDistractorYearsWithEmptyPool() {
+        let distractors = engine.distractorYears(for: 2007, in: [])
+        XCTAssertTrue(distractors.isEmpty)
+    }
+
+    func testDistractorYearsExcludesCorrectYear() {
+        let pool = [2007]
+        let distractors = engine.distractorYears(for: 2007, in: pool)
+        XCTAssertTrue(distractors.isEmpty)
+    }
+
     func testDailySessionSkipsSongsWithoutPreviewURL() {
         var noPreview = songs[0]
         noPreview = Song(

@@ -4,6 +4,7 @@ import SwiftUI
 struct FIFASongsQuizApp: App {
     @UIApplicationDelegateAdaptor(AppDelegate.self) private var appDelegate
     @State private var env = AppEnvironment()
+    @State private var router = AppRouter()
     @AppStorage("hasSeenOnboarding") private var hasSeenOnboarding = false
     @Environment(\.scenePhase) private var scenePhase
 
@@ -11,6 +12,7 @@ struct FIFASongsQuizApp: App {
         WindowGroup {
             HomeView()
                 .environment(env)
+                .environment(router)
                 .fullScreenCover(isPresented: .init(
                     get: { !hasSeenOnboarding },
                     set: { hasSeenOnboarding = !$0 }

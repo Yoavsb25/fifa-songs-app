@@ -1,18 +1,32 @@
 import Foundation
 
 @Observable @MainActor final class AppEnvironment {
-    let songRepository: SongRepository
-    let audioService: AudioService
-    let entitlementService: EntitlementService
-    let dailyChallengeService: DailyChallengeService
-    let statsStore: StatsStore
+    let songRepository: any SongRepositoryProtocol
+    let audioService: any AudioServiceProtocol
+    let entitlementService: any EntitlementServiceProtocol
+    let dailyChallengeService: any DailyChallengeServiceProtocol
+    let statsStore: any StatsStoreProtocol
 
     init() {
-        songRepository = SongRepository()
-        audioService = AudioService()
-        entitlementService = EntitlementService()
-        dailyChallengeService = DailyChallengeService()
-        statsStore = StatsStore()
-        statsStore.resetDailyCountIfNeeded()
+        self.songRepository = SongRepository()
+        self.audioService = AudioService()
+        self.entitlementService = EntitlementService()
+        self.dailyChallengeService = DailyChallengeService()
+        self.statsStore = StatsStore()
+        self.statsStore.resetDailyCountIfNeeded()
+    }
+
+    init(
+        songRepository: any SongRepositoryProtocol,
+        audioService: any AudioServiceProtocol,
+        entitlementService: any EntitlementServiceProtocol,
+        dailyChallengeService: any DailyChallengeServiceProtocol,
+        statsStore: any StatsStoreProtocol
+    ) {
+        self.songRepository = songRepository
+        self.audioService = audioService
+        self.entitlementService = entitlementService
+        self.dailyChallengeService = dailyChallengeService
+        self.statsStore = statsStore
     }
 }

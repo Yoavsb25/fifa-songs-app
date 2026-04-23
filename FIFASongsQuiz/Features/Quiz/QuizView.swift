@@ -2,11 +2,11 @@ import SwiftUI
 
 struct QuizView: View {
     @Environment(AppEnvironment.self) private var env
+    @Environment(AppRouter.self) private var router
     @State private var viewModel: QuizViewModel
     @Environment(\.dismiss) private var dismiss
     @State private var shareImage: UIImage? = nil
     @State private var showShareSheet = false
-    @State private var showPaywall = false
 
     init(mode: QuizMode = .random) {
         _viewModel = State(initialValue: QuizViewModel(mode: mode))
@@ -24,13 +24,17 @@ struct QuizView: View {
                     isPremium: env.entitlementService.state == .premium,
                     onShare: handleShare,
                     onPlayAgain: {
-                        viewModel.restartSession(
-                            songRepository: env.songRepository,
-                            entitlementState: env.entitlementService.state
-                        )
+                        if env.entitlementService.canStartRound(roundsPlayedToday: env.statsStore.roundsPlayedToday) {
+                            viewModel.restartSession(
+                                songRepository: env.songRepository,
+                                entitlementState: env.entitlementService.state
+                            )
+                        } else {
+                            router.presentPaywall()
+                        }
                     },
                     onHome: { dismiss() },
-                    onPremiumTapped: { showPaywall = true }
+                    onPremiumTapped: { router.presentPaywall() }
                 )
                 .transition(.opacity)
             } else {
@@ -59,18 +63,26 @@ struct QuizView: View {
             }
         }
         .animation(.spring(duration: 0.35), value: viewModel.showingResult)
-        .sheet(isPresented: $showShareSheet) {
+        .background {
             if let image = shareImage {
-                ShareSheet(items: [image])
+                ActivityPresenter(items: [image], isPresented: $showShareSheet)
             }
         }
-        .sheet(isPresented: $showPaywall) {
+        .sheet(isPresented: Binding(
+            get: { router.showPaywall },
+            set: { router.showPaywall = $0 }
+        )) {
             PaywallView(entitlementService: env.entitlementService)
         }
     }
 
     private func handleShare() {
-        shareImage = viewModel.makeShareCard()
+        shareImage = ShareCardRenderer.render(
+            score: viewModel.score,
+            answers: viewModel.roundAnswers,
+            peakStreak: viewModel.roundPeakStreak,
+            mode: viewModel.mode
+        )
         if shareImage != nil { showShareSheet = true }
     }
 
@@ -134,9 +146,9 @@ struct QuizView: View {
                     .foregroundStyle(AppColors.amber)
                     .padding(.horizontal, 10)
                     .padding(.vertical, 4)
-                    .background(Color(red: 0.173, green: 0.141, blue: 0))
+                    .background(AppColors.streakBadgeBackground)
                     .clipShape(Capsule())
-                    .overlay(Capsule().stroke(Color(red: 1.0, green: 0.584, blue: 0), lineWidth: 1))
+                    .overlay(Capsule().stroke(AppColors.streakBadgeBorder, lineWidth: 1))
                 } else {
                     // Reserve space to keep center pill truly centered
                     Color.clear.frame(width: 44, height: 26)
