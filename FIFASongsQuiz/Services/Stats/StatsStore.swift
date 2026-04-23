@@ -7,7 +7,7 @@ struct DailyResult: Codable, Equatable {
     let streakPeak: Int
 }
 
-@Observable final class StatsStore {
+@Observable final class StatsStore: StatsStoreProtocol {
 
     private(set) var roundsPlayedToday: Int
     private(set) var lastPlayDate: String

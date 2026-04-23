@@ -1,10 +1,10 @@
 import Foundation
 
-enum EntitlementState {
+enum EntitlementState: Equatable {
     case free, premium
 }
 
 protocol EntitlementServiceProtocol: AnyObject {
     var state: EntitlementState { get }
-    func canStartRound() -> Bool
+    func canStartRound(roundsPlayedToday: Int) -> Bool
 }

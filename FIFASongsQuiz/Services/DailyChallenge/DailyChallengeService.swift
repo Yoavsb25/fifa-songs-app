@@ -6,7 +6,7 @@ enum DailyChallengeState: Equatable {
     case unavailable
 }
 
-@Observable final class DailyChallengeService {
+@Observable final class DailyChallengeService: DailyChallengeServiceProtocol {
 
     private(set) var state: DailyChallengeState = .loading
 
