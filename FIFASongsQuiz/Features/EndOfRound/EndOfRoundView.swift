@@ -4,9 +4,11 @@ struct EndOfRoundView: View {
     let score: Int
     let answers: [AnswerResult]
     let mode: QuizMode
+    let isPremium: Bool
     let onShare: () -> Void
     let onPlayAgain: () -> Void
     let onHome: () -> Void
+    let onPremiumTapped: () -> Void
 
     @State private var displayedScore: Int = 0
 
@@ -17,90 +19,272 @@ struct EndOfRoundView: View {
         return false
     }
 
+    private var rankLabel: String {
+        switch correctCount {
+        case 0...2: return "TONE DEAF"
+        case 3...5: return "CASUAL FAN"
+        case 6...7: return "SHARP EAR"
+        case 8...9: return "FIFA HEAD"
+        default:    return "LEGEND 🏆"
+        }
+    }
+
+    private var bestStreak: Int {
+        var current = 0
+        var best = 0
+        for a in answers {
+            if a.isCorrect {
+                current += 1
+                best = max(best, current)
+            } else {
+                current = 0
+            }
+        }
+        return best
+    }
+
+    private var avgScore: Int {
+        guard !answers.isEmpty else { return 0 }
+        return score / answers.count
+    }
+
     var body: some View {
         ZStack {
             AppColors.background.ignoresSafeArea()
 
-            VStack(spacing: 0) {
+            // Amber ambient glow header
+            VStack {
+                RadialGradient(
+                    colors: [AppColors.amber.opacity(0.12), .clear],
+                    center: UnitPoint(x: 0.5, y: -0.1),
+                    startRadius: 0,
+                    endRadius: 300
+                )
+                .frame(height: 120)
                 Spacer()
+            }
+            .ignoresSafeArea()
 
-                VStack(spacing: 8) {
+            ScrollView(showsIndicators: false) {
+                VStack(spacing: 0) {
+                    Spacer().frame(height: 40)
+
+                    // Rank badge
+                    Text(rankLabel)
+                        .font(.system(size: 11, weight: .bold))
+                        .foregroundStyle(AppColors.amber)
+                        .tracking(1.5)
+                        .padding(.horizontal, 14)
+                        .padding(.vertical, 4)
+                        .background(AppColors.amber.opacity(0.12))
+                        .clipShape(Capsule())
+                        .overlay(Capsule().stroke(AppColors.amber.opacity(0.30), lineWidth: 1))
+
+                    Spacer().frame(height: 12)
+
+                    // Score hero
                     Text("\(displayedScore)")
-                        .font(.system(size: 64, weight: .bold))
+                        .font(.system(size: 68, weight: .heavy))
                         .foregroundStyle(.white)
+                        .tracking(-2)
                         .contentTransition(.numericText())
                         .animation(.easeOut(duration: 1.2), value: displayedScore)
 
-                    Text("\(correctCount) out of \(answers.count) correct")
-                        .font(.system(size: 15))
-                        .foregroundStyle(AppColors.textSecondary)
-                }
-
-                Spacer()
-
-                VStack(spacing: 8) {
-                    Text("Unlock unlimited rounds")
-                        .font(.system(size: 15, weight: .semibold))
-                        .foregroundStyle(.white)
-                    Text("Subscribe for full catalogue access")
+                    Text("\(correctCount) of \(answers.count) correct")
                         .font(.system(size: 13))
                         .foregroundStyle(AppColors.textSecondary)
+                        .padding(.top, 2)
+
+                    Spacer().frame(height: 28)
+
+                    // Answer breakdown dots
+                    answerDots
+                        .padding(.horizontal, 24)
+
+                    Spacer().frame(height: 24)
+
+                    // Mini stats row
+                    miniStatsRow
+                        .padding(.horizontal, 16)
+
+                    Spacer().frame(height: 20)
+
+                    // Bottom action area
+                    VStack(spacing: 12) {
+                        if !isPremium { premiumCard }
+                        if !isDaily { playAgainButton }
+                        shareHomeRow
+                    }
+                    .padding(.horizontal, 16)
+                    .padding(.bottom, 32)
                 }
-                .frame(maxWidth: .infinity)
-                .padding(16)
-                .background(AppColors.surface, in: RoundedRectangle(cornerRadius: 16))
-                .overlay(
-                    RoundedRectangle(cornerRadius: 16)
-                        .stroke(AppColors.border, lineWidth: 1)
-                )
-                .padding(.horizontal, 16)
-                .padding(.bottom, 16)
-
-                VStack(spacing: 12) {
-                    Button(action: onShare) {
-                        HStack(spacing: 8) {
-                            Image(systemName: "square.and.arrow.up")
-                            Text("Share Result")
-                        }
-                        .font(.system(size: 17, weight: .semibold))
-                        .foregroundStyle(AppColors.primary)
-                        .frame(maxWidth: .infinity)
-                        .frame(height: 52)
-                        .background(AppColors.primary.opacity(0.12))
-                        .clipShape(RoundedRectangle(cornerRadius: 14))
-                    }
-
-                    if !isDaily {
-                        Button(action: onPlayAgain) {
-                            Text("Play Again")
-                                .font(.system(size: 17, weight: .semibold))
-                                .foregroundStyle(.white)
-                                .frame(maxWidth: .infinity)
-                                .frame(height: 52)
-                                .background(AppColors.primary)
-                                .clipShape(RoundedRectangle(cornerRadius: 14))
-                        }
-                    }
-
-                    Button(action: onHome) {
-                        Text("Home")
-                            .font(.system(size: 17, weight: .semibold))
-                            .foregroundStyle(.white)
-                            .frame(maxWidth: .infinity)
-                            .frame(height: 52)
-                            .background(.clear)
-                            .overlay(
-                                RoundedRectangle(cornerRadius: 14)
-                                    .stroke(AppColors.border, lineWidth: 1.5)
-                            )
-                    }
-                }
-                .padding(.horizontal, 16)
-                .padding(.bottom, 40)
             }
         }
         .onAppear {
             displayedScore = score
+        }
+    }
+
+    // MARK: - Answer Breakdown Dots
+
+    private var answerDots: some View {
+        let columns = Array(repeating: GridItem(.fixed(22), spacing: 8), count: 10)
+        return LazyVGrid(columns: columns, spacing: 8) {
+            ForEach(Array(answers.enumerated()), id: \.offset) { _, answer in
+                ZStack {
+                    Circle()
+                        .fill(answer.isCorrect ? AppColors.correct : AppColors.wrong)
+                        .frame(width: 22, height: 22)
+                    Text(answer.isCorrect ? "✓" : "✕")
+                        .font(.system(size: 9, weight: .bold))
+                        .foregroundStyle(.white)
+                }
+            }
+        }
+    }
+
+    // MARK: - Mini Stats Row
+
+    private var miniStatsRow: some View {
+        HStack(spacing: 0) {
+            miniStatColumn(
+                value: "\(bestStreak) 🔥",
+                label: "best streak",
+                valueColor: AppColors.amber
+            )
+
+            Divider()
+                .frame(width: 1, height: 28)
+                .background(AppColors.border)
+
+            miniStatColumn(
+                value: "\(avgScore)",
+                label: "avg score",
+                valueColor: .white
+            )
+
+            Divider()
+                .frame(width: 1, height: 28)
+                .background(AppColors.border)
+
+            miniStatColumn(
+                value: "\(answers.count)",
+                label: "rounds played",
+                valueColor: .white
+            )
+        }
+        .padding(.vertical, 14)
+        .frame(maxWidth: .infinity)
+        .background(AppColors.surface)
+        .clipShape(RoundedRectangle(cornerRadius: 14))
+        .overlay(
+            RoundedRectangle(cornerRadius: 14)
+                .stroke(AppColors.surfaceElevated, lineWidth: 1)
+        )
+    }
+
+    private func miniStatColumn(value: String, label: String, valueColor: Color) -> some View {
+        VStack(spacing: 3) {
+            Text(value)
+                .font(.system(size: 18, weight: .bold))
+                .foregroundStyle(valueColor)
+            Text(label)
+                .font(.system(size: 10))
+                .foregroundStyle(AppColors.textSecondary)
+        }
+        .frame(maxWidth: .infinity)
+    }
+
+    // MARK: - Premium Card
+
+    private var premiumCard: some View {
+        Button(action: onPremiumTapped) {
+            HStack(spacing: 12) {
+                ZStack {
+                    RoundedRectangle(cornerRadius: 10)
+                        .fill(
+                            LinearGradient(
+                                colors: [AppColors.amber, Color(red: 1.0, green: 0.584, blue: 0)],
+                                startPoint: .topLeading,
+                                endPoint: .bottomTrailing
+                            )
+                        )
+                        .frame(width: 34, height: 34)
+                    Image(systemName: "star.fill")
+                        .font(.system(size: 16, weight: .semibold))
+                        .foregroundStyle(.white)
+                }
+
+                VStack(alignment: .leading, spacing: 2) {
+                    Text("Go Premium")
+                        .font(.system(size: 13, weight: .semibold))
+                        .foregroundStyle(.white)
+                    Text("Unlimited rounds · Full catalogue")
+                        .font(.system(size: 11))
+                        .foregroundStyle(AppColors.textSecondary)
+                }
+
+                Spacer()
+
+                Text("$2.99/mo →")
+                    .font(.system(size: 11, weight: .bold))
+                    .foregroundStyle(AppColors.amber)
+            }
+            .padding(.horizontal, 14)
+            .padding(.vertical, 12)
+            .background(AppColors.surface)
+            .clipShape(RoundedRectangle(cornerRadius: 14))
+            .overlay(
+                RoundedRectangle(cornerRadius: 14)
+                    .stroke(AppColors.border, lineWidth: 1)
+            )
+        }
+    }
+
+    // MARK: - Play Again Button
+
+    private var playAgainButton: some View {
+        Button(action: onPlayAgain) {
+            Text("Play Again")
+                .font(.system(size: 17, weight: .semibold))
+                .foregroundStyle(.white)
+                .frame(maxWidth: .infinity)
+                .frame(height: 52)
+                .background(AppColors.primary)
+                .clipShape(RoundedRectangle(cornerRadius: 14))
+        }
+    }
+
+    // MARK: - Share + Home Row
+
+    private var shareHomeRow: some View {
+        HStack(spacing: 12) {
+            Button(action: onShare) {
+                Text("↑ Share")
+                    .font(.system(size: 14, weight: .semibold))
+                    .foregroundStyle(AppColors.primary)
+                    .frame(maxWidth: .infinity)
+                    .frame(height: 52)
+                    .background(AppColors.primary.opacity(0.10))
+                    .clipShape(RoundedRectangle(cornerRadius: 14))
+                    .overlay(
+                        RoundedRectangle(cornerRadius: 14)
+                            .stroke(AppColors.primary.opacity(0.25), lineWidth: 1)
+                    )
+            }
+
+            Button(action: onHome) {
+                Text("Home")
+                    .font(.system(size: 14, weight: .semibold))
+                    .foregroundStyle(AppColors.textSecondary)
+                    .frame(maxWidth: .infinity)
+                    .frame(height: 52)
+                    .background(.clear)
+                    .overlay(
+                        RoundedRectangle(cornerRadius: 14)
+                            .stroke(AppColors.border, lineWidth: 1.5)
+                    )
+            }
         }
     }
 }

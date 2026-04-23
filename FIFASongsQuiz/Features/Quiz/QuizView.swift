@@ -6,6 +6,7 @@ struct QuizView: View {
     @Environment(\.dismiss) private var dismiss
     @State private var shareImage: UIImage? = nil
     @State private var showShareSheet = false
+    @State private var showPaywall = false
 
     init(mode: QuizMode = .random) {
         _viewModel = State(initialValue: QuizViewModel(mode: mode))
@@ -20,11 +21,16 @@ struct QuizView: View {
                     score: viewModel.score,
                     answers: viewModel.roundAnswers,
                     mode: viewModel.mode,
+                    isPremium: env.entitlementService.state == .premium,
                     onShare: handleShare,
                     onPlayAgain: {
-                        viewModel.restartSession(songRepository: env.songRepository)
+                        viewModel.restartSession(
+                            songRepository: env.songRepository,
+                            entitlementState: env.entitlementService.state
+                        )
                     },
-                    onHome: { dismiss() }
+                    onHome: { dismiss() },
+                    onPremiumTapped: { showPaywall = true }
                 )
                 .transition(.opacity)
             } else {
@@ -36,7 +42,8 @@ struct QuizView: View {
             viewModel.start(
                 songRepository: env.songRepository,
                 audioService: env.audioService,
-                statsStore: env.statsStore
+                statsStore: env.statsStore,
+                entitlementState: env.entitlementService.state
             )
         }
         .overlay(alignment: .bottom) {
@@ -54,6 +61,9 @@ struct QuizView: View {
                 ShareSheet(items: [image])
             }
         }
+        .sheet(isPresented: $showPaywall) {
+            PaywallView(entitlementService: env.entitlementService)
+        }
     }
 
     private func handleShare() {
@@ -63,29 +73,74 @@ struct QuizView: View {
 
     private var quizContent: some View {
         VStack(spacing: 0) {
-            HStack {
-                Text("\(viewModel.score)")
-                    .font(.system(size: 22, weight: .bold))
-                    .foregroundStyle(.white)
-                    .contentTransition(.numericText())
-                    .animation(.spring(), value: viewModel.score)
+            // Full-width progress bar (very top, above safe area content)
+            GeometryReader { geo in
+                ZStack(alignment: .leading) {
+                    Rectangle()
+                        .fill(AppColors.surface)
+                        .frame(height: 3)
+                    Rectangle()
+                        .fill(AppColors.primary)
+                        .frame(
+                            width: geo.size.width * (Double(min(viewModel.currentIndex + 1, 10)) / 10.0),
+                            height: 3
+                        )
+                        .clipShape(.rect(topLeadingRadius: 0, bottomLeadingRadius: 0, bottomTrailingRadius: 2, topTrailingRadius: 2))
+                        .animation(.easeInOut(duration: 0.3), value: viewModel.currentIndex)
+                }
+            }
+            .frame(height: 3)
+
+            // Score / Streak strip
+            HStack(spacing: 0) {
+                // Score column (left)
+                VStack(alignment: .leading, spacing: 1) {
+                    Text("SCORE")
+                        .font(.system(size: 9, weight: .semibold))
+                        .foregroundStyle(AppColors.textSecondary)
+                        .tracking(1.5)
+                    Text("\(viewModel.score)")
+                        .font(.system(size: 22, weight: .heavy))
+                        .foregroundStyle(.white)
+                        .contentTransition(.numericText())
+                        .animation(.spring(), value: viewModel.score)
+                }
 
                 Spacer()
 
-                Text("Q\(min(viewModel.currentIndex + 1, 10)) / 10")
-                    .font(.system(size: 13))
+                // Question counter pill (center)
+                Text("Q\(min(viewModel.currentIndex + 1, 10)) of 10")
+                    .font(.system(size: 11))
                     .foregroundStyle(AppColors.textSecondary)
+                    .padding(.horizontal, 10)
+                    .padding(.vertical, 4)
+                    .background(AppColors.surface)
+                    .clipShape(Capsule())
+                    .overlay(Capsule().stroke(AppColors.border, lineWidth: 1))
 
                 Spacer()
 
+                // Streak badge (right, only when > 0)
                 if viewModel.streak > 0 {
-                    Label("\(viewModel.streak)", systemImage: "flame.fill")
-                        .font(.system(size: 15, weight: .semibold))
-                        .foregroundStyle(AppColors.amber)
+                    HStack(spacing: 4) {
+                        Image(systemName: "flame.fill")
+                            .font(.system(size: 12, weight: .semibold))
+                        Text("\(viewModel.streak)")
+                            .font(.system(size: 13, weight: .bold))
+                    }
+                    .foregroundStyle(AppColors.amber)
+                    .padding(.horizontal, 10)
+                    .padding(.vertical, 4)
+                    .background(Color(red: 0.173, green: 0.141, blue: 0))
+                    .clipShape(Capsule())
+                    .overlay(Capsule().stroke(Color(red: 1.0, green: 0.584, blue: 0), lineWidth: 1))
+                } else {
+                    // Reserve space to keep center pill truly centered
+                    Color.clear.frame(width: 44, height: 26)
                 }
             }
             .padding(.horizontal, 16)
-            .padding(.top, 16)
+            .padding(.top, 14)
             .padding(.bottom, 8)
 
             AudioPlayerControlView(
@@ -118,8 +173,8 @@ struct QuizView: View {
 
             Button(action: { viewModel.skip() }) {
                 Text("Skip")
-                    .font(.system(size: 17, weight: .semibold))
-                    .foregroundStyle(.white)
+                    .font(.system(size: 14, weight: .semibold))
+                    .foregroundStyle(AppColors.textSecondary)
                     .frame(maxWidth: .infinity)
                     .frame(height: 52)
                     .background(.clear)
