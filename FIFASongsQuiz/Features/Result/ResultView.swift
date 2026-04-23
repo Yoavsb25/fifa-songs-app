@@ -2,6 +2,8 @@ import SwiftUI
 
 struct ResultView: View {
     let answer: AnswerResult
+    let safeAreaTop: CGFloat
+    let safeAreaBottom: CGFloat
     let onNext: () -> Void
 
     private var correctColor: Color {
@@ -9,58 +11,56 @@ struct ResultView: View {
     }
 
     var body: some View {
-        GeometryReader { geo in
-            ZStack {
-                AppColors.background.ignoresSafeArea()
+        ZStack {
+            AppColors.background.ignoresSafeArea()
 
-                VStack(spacing: 0) {
-                    // Push content below the status bar
-                    Color.clear.frame(height: geo.safeAreaInsets.top)
+            VStack(spacing: 0) {
+                // Push content below the status bar
+                Color.clear.frame(height: safeAreaTop)
 
-                    // Top colour bar
-                    LinearGradient(
-                        colors: [.clear, correctColor, .clear],
-                        startPoint: .leading,
-                        endPoint: .trailing
-                    )
-                    .frame(height: 4)
+                // Top colour bar
+                LinearGradient(
+                    colors: [.clear, correctColor, .clear],
+                    startPoint: .leading,
+                    endPoint: .trailing
+                )
+                .frame(height: 4)
 
-                    // Verdict banner
-                    verdictBanner
+                // Verdict banner
+                verdictBanner
 
-                    Spacer()
+                Spacer()
 
-                    // Album art — full width
-                    albumArt
-                        .overlay(alignment: .bottom) {
-                            // Bottom fade so song details float over it
-                            LinearGradient(
-                                colors: [.clear, AppColors.background],
-                                startPoint: .top,
-                                endPoint: .bottom
-                            )
-                            .frame(height: 60)
-                        }
-
-                    // Song details (overlap art fade)
-                    songDetails
-                        .padding(.top, -8)
-
-                    Spacer()
-
-                    // Next button
-                    Button(action: onNext) {
-                        Text("Next →")
-                            .font(.system(size: 16, weight: .bold))
-                            .foregroundStyle(.white)
-                            .frame(maxWidth: .infinity)
-                            .frame(height: 52)
-                            .background(AppColors.primary)
-                            .clipShape(RoundedRectangle(cornerRadius: 14))
+                // Album art — full width
+                albumArt
+                    .overlay(alignment: .bottom) {
+                        // Bottom fade so song details float over it
+                        LinearGradient(
+                            colors: [.clear, AppColors.background],
+                            startPoint: .top,
+                            endPoint: .bottom
+                        )
+                        .frame(height: 60)
                     }
-                    .padding(.horizontal, 16)
-                    .padding(.bottom, max(geo.safeAreaInsets.bottom, 16))
+
+                // Song details (overlap art fade)
+                songDetails
+                    .padding(.top, -8)
+
+                Spacer()
+
+                // Next button
+                Button(action: onNext) {
+                    Text("Next →")
+                        .font(.system(size: 16, weight: .bold))
+                        .foregroundStyle(.white)
+                        .frame(maxWidth: .infinity)
+                        .frame(height: 52)
+                        .background(AppColors.primary)
+                        .clipShape(RoundedRectangle(cornerRadius: 14))
                 }
+                .padding(.horizontal, 16)
+                .padding(.bottom, max(safeAreaBottom, 16))
             }
         }
         .transition(.move(edge: .bottom).combined(with: .opacity))

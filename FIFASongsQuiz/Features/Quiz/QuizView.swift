@@ -53,13 +53,17 @@ struct QuizView: View {
         .onDisappear {
             env.audioService.stop()
         }
-        .overlay(alignment: .bottom) {
-            if viewModel.showingResult, let lastAnswer = viewModel.lastAnswer {
-                ResultView(
-                    answer: lastAnswer,
-                    onNext: { viewModel.advanceToNext() }
-                )
-                .ignoresSafeArea()
+        .overlay {
+            GeometryReader { geo in
+                if viewModel.showingResult, let lastAnswer = viewModel.lastAnswer {
+                    ResultView(
+                        answer: lastAnswer,
+                        safeAreaTop: geo.safeAreaInsets.top,
+                        safeAreaBottom: geo.safeAreaInsets.bottom,
+                        onNext: { viewModel.advanceToNext() }
+                    )
+                    .ignoresSafeArea()
+                }
             }
         }
         .animation(.spring(duration: 0.35), value: viewModel.showingResult)
