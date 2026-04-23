@@ -22,6 +22,9 @@ struct HomeView: View {
                     randomCard
                         .padding(.horizontal, 14)
 
+                    decadeSection
+                        .padding(.top, 8)
+
                     if shouldShowStats {
                         statsStrip
                             .padding(.horizontal, 14)
@@ -245,6 +248,82 @@ struct HomeView: View {
                 Image(systemName: "chevron.right")
                     .font(.system(size: 13, weight: .semibold))
                     .foregroundStyle(AppColors.border)
+            }
+            .padding(.horizontal, 14)
+            .padding(.vertical, 14)
+            .frame(maxWidth: .infinity)
+            .background(AppColors.surface)
+            .clipShape(RoundedRectangle(cornerRadius: 14))
+            .overlay(
+                RoundedRectangle(cornerRadius: 14)
+                    .stroke(AppColors.surfaceElevated, lineWidth: 1)
+            )
+        }
+    }
+
+    // MARK: - Decade Section
+
+    private var decadeSection: some View {
+        VStack(alignment: .leading, spacing: 8) {
+            HStack {
+                Text("DECADE MODE")
+                    .font(.system(size: 9, weight: .bold))
+                    .foregroundStyle(AppColors.primary)
+                    .tracking(2)
+                Spacer()
+                if env.entitlementService.state == .free {
+                    Label("Premium", systemImage: "lock.fill")
+                        .font(.system(size: 10, weight: .semibold))
+                        .foregroundStyle(AppColors.amber)
+                }
+            }
+            .padding(.horizontal, 14)
+
+            ForEach([Song.Era.early, .golden, .modern], id: \.self) { era in
+                decadeCard(era: era)
+                    .padding(.horizontal, 14)
+            }
+        }
+    }
+
+    private func decadeCard(era: Song.Era) -> some View {
+        Button {
+            viewModel.decadeTapped(
+                era: era,
+                entitlement: env.entitlementService,
+                songRepository: env.songRepository
+            )
+        } label: {
+            HStack(spacing: 14) {
+                ZStack {
+                    RoundedRectangle(cornerRadius: 10)
+                        .fill(AppColors.surfaceElevated)
+                        .frame(width: 36, height: 36)
+                    Image(systemName: "calendar")
+                        .font(.system(size: 15, weight: .semibold))
+                        .foregroundStyle(AppColors.primary)
+                }
+
+                VStack(alignment: .leading, spacing: 3) {
+                    Text(era.displayName)
+                        .font(.system(size: 14, weight: .semibold))
+                        .foregroundStyle(.white)
+                    Text("\(era.yearRange) · 10 questions")
+                        .font(.system(size: 11))
+                        .foregroundStyle(AppColors.textSecondary)
+                }
+
+                Spacer()
+
+                if env.entitlementService.state == .free {
+                    Image(systemName: "lock.fill")
+                        .font(.system(size: 13))
+                        .foregroundStyle(AppColors.amber)
+                } else {
+                    Image(systemName: "chevron.right")
+                        .font(.system(size: 13, weight: .semibold))
+                        .foregroundStyle(AppColors.border)
+                }
             }
             .padding(.horizontal, 14)
             .padding(.vertical, 14)

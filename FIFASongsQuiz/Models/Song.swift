@@ -22,3 +22,21 @@ struct Song: Codable, Identifiable {
         case spotifyID = "spotify_id"
     }
 }
+
+extension Song.Era {
+    var displayName: String {
+        switch self {
+        case .early: return "Early Era"
+        case .golden: return "Golden Era"
+        case .modern: return "Modern Era"
+        }
+    }
+
+    var yearRange: String {
+        switch self {
+        case .early: return "FIFA 98–05"
+        case .golden: return "FIFA 06–16"
+        case .modern: return "FIFA 17–24"
+        }
+    }
+}

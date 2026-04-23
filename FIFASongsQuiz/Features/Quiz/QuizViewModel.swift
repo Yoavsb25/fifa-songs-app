@@ -49,6 +49,9 @@ import SwiftUI
             let dailySongs = songRepository.songs(withIDs: challenge.songIDs)
                 .filter { $0.previewURL != nil }
             session = engine.generateSession(for: dailySongs, from: allSongs)
+        case .decade(let era):
+            let eraSongs = songRepository.songs(for: era)
+            session = engine.generateSession(from: eraSongs)
         }
 
         sessionStore.reset()
@@ -118,12 +121,17 @@ import SwiftUI
     // MARK: - Private
 
     private func recordRound() {
-        let isDaily = mode != .random
+        let isDaily: Bool
+        if case .daily = mode { isDaily = true } else { isDaily = false }
+        let eraAnswers = sessionStore.answers.map { answer in
+            (era: answer.question.song.era, isCorrect: answer.isCorrect)
+        }
         statsStore?.recordRound(
             score: sessionStore.score,
             correctCount: sessionStore.answers.filter(\.isCorrect).count,
             streakPeak: sessionStore.peakStreak,
-            isDaily: isDaily
+            isDaily: isDaily,
+            eraAnswers: eraAnswers
         )
     }
 

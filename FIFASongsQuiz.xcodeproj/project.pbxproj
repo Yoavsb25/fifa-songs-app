@@ -65,6 +65,16 @@
 		E98A5773DA7E76B7D2F21410 /* songs.json in Resources */ = {isa = PBXBuildFile; fileRef = DAC8711A28D0AA786C188E51 /* songs.json */; };
 		EA5D587011F9D529024DA5AD /* SessionStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = F41BAD81846E2A3F28EC9424 /* SessionStore.swift */; };
 		FF46D3599621EE4AF1013E9B /* EntitlementService.swift in Sources */ = {isa = PBXBuildFile; fileRef = B7AAFA1D65D280A4F33EFD64 /* EntitlementService.swift */; };
+		PA0001BBCCDD0001EEFF0001 /* PaywallViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = PA0002BBCCDD0002EEFF0002 /* PaywallViewModel.swift */; };
+		PA0003BBCCDD0003EEFF0003 /* PaywallView.swift in Sources */ = {isa = PBXBuildFile; fileRef = PA0004BBCCDD0004EEFF0004 /* PaywallView.swift */; };
+		PA0005BBCCDD0005EEFF0005 /* QuizViewModelTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = PA0006BBCCDD0006EEFF0006 /* QuizViewModelTests.swift */; };
+		PA0007BBCCDD0007EEFF0007 /* PaywallViewModelTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = PA0008BBCCDD0008EEFF0008 /* PaywallViewModelTests.swift */; };
+		PH0011AABBCC0011DDEEFF11 /* MainTabView.swift in Sources */ = {isa = PBXBuildFile; fileRef = PH0001AABBCC0001DDEEFF01 /* MainTabView.swift */; };
+		PH0012AABBCC0012DDEEFF12 /* StatsViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = PH0002AABBCC0002DDEEFF02 /* StatsViewModel.swift */; };
+		PH0013AABBCC0013DDEEFF13 /* StatsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = PH0003AABBCC0003DDEEFF03 /* StatsView.swift */; };
+		PH0014AABBCC0014DDEEFF14 /* CatalogViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = PH0004AABBCC0004DDEEFF04 /* CatalogViewModel.swift */; };
+		PH0015AABBCC0015DDEEFF15 /* CatalogView.swift in Sources */ = {isa = PBXBuildFile; fileRef = PH0005AABBCC0005DDEEFF05 /* CatalogView.swift */; };
+		PH0016AABBCC0016DDEEFF16 /* StatsStoreEraTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = PH0006AABBCC0006DDEEFF06 /* StatsStoreEraTests.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -136,6 +146,16 @@
 		F85EE810A1922560C7B1DCAF /* ShareCardView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ShareCardView.swift; sourceTree = "<group>"; };
 		FF227C3E3BAEFA562FF1B893 /* FIFASongsQuiz.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = FIFASongsQuiz.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		FF7909FFFB561EC656C61B4E /* AudioServiceProtocol.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AudioServiceProtocol.swift; sourceTree = "<group>"; };
+		PA0002BBCCDD0002EEFF0002 /* PaywallViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PaywallViewModel.swift; sourceTree = "<group>"; };
+		PA0004BBCCDD0004EEFF0004 /* PaywallView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PaywallView.swift; sourceTree = "<group>"; };
+		PA0006BBCCDD0006EEFF0006 /* QuizViewModelTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = QuizViewModelTests.swift; sourceTree = "<group>"; };
+		PA0008BBCCDD0008EEFF0008 /* PaywallViewModelTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PaywallViewModelTests.swift; sourceTree = "<group>"; };
+		PH0001AABBCC0001DDEEFF01 /* MainTabView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MainTabView.swift; sourceTree = "<group>"; };
+		PH0002AABBCC0002DDEEFF02 /* StatsViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StatsViewModel.swift; sourceTree = "<group>"; };
+		PH0003AABBCC0003DDEEFF03 /* StatsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StatsView.swift; sourceTree = "<group>"; };
+		PH0004AABBCC0004DDEEFF04 /* CatalogViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CatalogViewModel.swift; sourceTree = "<group>"; };
+		PH0005AABBCC0005DDEEFF05 /* CatalogView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CatalogView.swift; sourceTree = "<group>"; };
+		PH0006AABBCC0006DDEEFF06 /* StatsStoreEraTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StatsStoreEraTests.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -197,12 +217,14 @@
 		48EB61282996DE8456C52DA9 /* Features */ = {
 			isa = PBXGroup;
 			children = (
+				PH0022AABBCC0022DDEEFF22 /* Catalog */,
 				FFD0DA3501F54CA759BB84F4 /* EndOfRound */,
 				4F0D8D810275550D08E41E3B /* Home */,
 				D02D4851125F0D754315CD39 /* Onboarding */,
 				D03C3A379D529DDC81A0303F /* Paywall */,
 				625970D45ADC0D02084A75E3 /* Quiz */,
 				3CDE9D6D2CAA03718ED26B2D /* Result */,
+				PH0021AABBCC0021DDEEFF21 /* Stats */,
 			);
 			path = Features;
 			sourceTree = "<group>";
@@ -283,6 +305,7 @@
 				BB177FD5AF5B5E49CD8E8AEF /* AppDelegate.swift */,
 				06AAF3B2D9B6A9D13B9F82C2 /* AppEnvironment.swift */,
 				E2D1C0B9A8F7E6D5C4B3A2F1 /* AppRouter.swift */,
+				PH0001AABBCC0001DDEEFF01 /* MainTabView.swift */,
 				F7D1272474EBEC7BD66DA1A3 /* FIFASongsQuizApp.swift */,
 			);
 			path = App;
@@ -386,6 +409,7 @@
 				C9F4419E802500150795A432 /* SessionStoreTests.swift */,
 				70C722674291AF749F14F6AB /* SongRepositoryTests.swift */,
 				6066886293914B105ECBFFF0 /* StatsStoreTests.swift */,
+				PH0006AABBCC0006DDEEFF06 /* StatsStoreEraTests.swift */,
 			);
 			path = FIFASongsQuizTests;
 			sourceTree = "<group>";
@@ -397,6 +421,24 @@
 				F85EE810A1922560C7B1DCAF /* ShareCardView.swift */,
 			);
 			path = EndOfRound;
+			sourceTree = "<group>";
+		};
+		PH0021AABBCC0021DDEEFF21 /* Stats */ = {
+			isa = PBXGroup;
+			children = (
+				PH0002AABBCC0002DDEEFF02 /* StatsViewModel.swift */,
+				PH0003AABBCC0003DDEEFF03 /* StatsView.swift */,
+			);
+			path = Stats;
+			sourceTree = "<group>";
+		};
+		PH0022AABBCC0022DDEEFF22 /* Catalog */ = {
+			isa = PBXGroup;
+			children = (
+				PH0004AABBCC0004DDEEFF04 /* CatalogViewModel.swift */,
+				PH0005AABBCC0005DDEEFF05 /* CatalogView.swift */,
+			);
+			path = Catalog;
 			sourceTree = "<group>";
 		};
 /* End PBXGroup section */
@@ -502,6 +544,7 @@
 				13A1F857311ED2B26B838A06 /* SessionStoreTests.swift in Sources */,
 				C1B9AE9C58453E353AB532F1 /* SongRepositoryTests.swift in Sources */,
 				14468C9A3E81EEA60FC05FCB /* StatsStoreTests.swift in Sources */,
+				PH0016AABBCC0016DDEEFF16 /* StatsStoreEraTests.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -527,8 +570,13 @@
 				7FC7B0EB992AEEC8B6F1DB8B /* EntitlementServiceProtocol.swift in Sources */,
 				37F49DDA999DE2B3B04F5EC5 /* FIFASongsQuizApp.swift in Sources */,
 				F1A2B3C4D5E6F7A8B9C0D1E2 /* AppRouter.swift in Sources */,
+				PH0011AABBCC0011DDEEFF11 /* MainTabView.swift in Sources */,
 				1022692C0CFD6A1670ADBDE9 /* FirebaseBackendService.swift in Sources */,
 				CE02CEC124330B91C8E701F4 /* HomeView.swift in Sources */,
+				PH0012AABBCC0012DDEEFF12 /* StatsViewModel.swift in Sources */,
+				PH0013AABBCC0013DDEEFF13 /* StatsView.swift in Sources */,
+				PH0014AABBCC0014DDEEFF14 /* CatalogViewModel.swift in Sources */,
+				PH0015AABBCC0015DDEEFF15 /* CatalogView.swift in Sources */,
 				BB8A0B9BA1B667AE2F6EECE2 /* HomeViewModel.swift in Sources */,
 				7E11B37D725FD7C168FE2FD0 /* OnboardingView.swift in Sources */,
 				46CAA4549670BB85A3867F8F /* PaywallView.swift in Sources */,

@@ -49,6 +49,16 @@ final class SongRepositoryTests: XCTestCase {
         XCTAssertTrue(freeSongs.allSatisfy { $0.era == .golden && $0.previewURL != nil })
     }
 
+    func testSongsForEraReturnsOnlyMatchingEraAndPlayable() {
+        for era in [Song.Era.early, Song.Era.golden, Song.Era.modern] {
+            let result = repo.songs(for: era)
+            XCTAssertTrue(
+                result.allSatisfy { $0.era == era && $0.previewURL != nil },
+                "songs(for: .\(era.rawValue)) returned songs with wrong era or missing previewURL"
+            )
+        }
+    }
+
     func testRandomSongOnlyReturnsPlayable() {
         // Returns nil when no preview_url populated (expected pre-enrichment)
         // Returns a song with non-nil previewURL after enrichment

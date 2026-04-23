@@ -127,6 +127,19 @@ final class QuizEngineTests: XCTestCase {
         XCTAssertTrue(distractors.isEmpty)
     }
 
+    func testDecadeModeSessionContainsOnlyEraMatchingSongs() {
+        let repo = SongRepository()
+        let goldenSongs = repo.songs(for: .golden)
+        guard !goldenSongs.isEmpty else { return }
+
+        let engine = QuizEngine()
+        let session = engine.generateSession(from: goldenSongs, count: min(5, goldenSongs.count))
+        XCTAssertTrue(
+            session.questions.allSatisfy { $0.song.era == .golden },
+            "Decade session must only contain songs from the selected era"
+        )
+    }
+
     func testDailySessionSkipsSongsWithoutPreviewURL() {
         var noPreview = songs[0]
         noPreview = Song(

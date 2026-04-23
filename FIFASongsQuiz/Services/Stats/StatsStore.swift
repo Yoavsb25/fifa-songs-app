@@ -15,6 +15,10 @@ struct DailyResult: Codable, Equatable {
     private(set) var totalScore: Int
     private(set) var totalRoundsEver: Int
     private(set) var currentDayStreak: Int
+    private(set) var longestStreak: Int
+    private(set) var totalSongsHeard: Int
+    private(set) var eraCorrect: [String: Int]
+    private(set) var eraTotal: [String: Int]
 
     var hasPlayedTodaysChallenge: Bool {
         lastDailyResult?.date == DateUtils.todayISO()
@@ -29,6 +33,10 @@ struct DailyResult: Codable, Equatable {
         static let totalScore = "statsTotalScore"
         static let totalRoundsEver = "statsTotalRoundsEver"
         static let currentDayStreak = "statsCurrentDayStreak"
+        static let longestStreak = "statsLongestStreak"
+        static let totalSongsHeard = "statsTotalSongsHeard"
+        static let eraCorrect = "statsEraCorrect"
+        static let eraTotal = "statsEraTotal"
     }
 
     init(defaults: UserDefaults = .standard) {
@@ -38,12 +46,25 @@ struct DailyResult: Codable, Equatable {
         totalScore = defaults.integer(forKey: Keys.totalScore)
         totalRoundsEver = defaults.integer(forKey: Keys.totalRoundsEver)
         currentDayStreak = defaults.integer(forKey: Keys.currentDayStreak)
+        longestStreak = defaults.integer(forKey: Keys.longestStreak)
+        totalSongsHeard = defaults.integer(forKey: Keys.totalSongsHeard)
         if let data = defaults.data(forKey: Keys.lastDailyResult) {
             lastDailyResult = try? JSONDecoder().decode(DailyResult.self, from: data)
         }
+        eraCorrect = (defaults.data(forKey: Keys.eraCorrect)
+            .flatMap { try? JSONDecoder().decode([String: Int].self, from: $0) }) ?? [:]
+        eraTotal = (defaults.data(forKey: Keys.eraTotal)
+            .flatMap { try? JSONDecoder().decode([String: Int].self, from: $0) }) ?? [:]
     }
 
-    func recordRound(score: Int, correctCount: Int, streakPeak: Int, isDaily: Bool) {
+    func accuracy(for era: Song.Era) -> Double? {
+        let total = eraTotal[era.rawValue, default: 0]
+        guard total > 0 else { return nil }
+        return Double(eraCorrect[era.rawValue, default: 0]) / Double(total)
+    }
+
+    func recordRound(score: Int, correctCount: Int, streakPeak: Int, isDaily: Bool,
+                     eraAnswers: [(era: Song.Era, isCorrect: Bool)]) {
         let today = DateUtils.todayISO()
 
         if lastPlayDate != today {
@@ -61,6 +82,21 @@ struct DailyResult: Codable, Equatable {
         totalRoundsEver += 1
         defaults.set(totalScore, forKey: Keys.totalScore)
         defaults.set(totalRoundsEver, forKey: Keys.totalRoundsEver)
+
+        if streakPeak > longestStreak {
+            longestStreak = streakPeak
+            defaults.set(longestStreak, forKey: Keys.longestStreak)
+        }
+
+        totalSongsHeard += eraAnswers.count
+        defaults.set(totalSongsHeard, forKey: Keys.totalSongsHeard)
+
+        for answer in eraAnswers {
+            let key = answer.era.rawValue
+            eraCorrect[key, default: 0] += answer.isCorrect ? 1 : 0
+            eraTotal[key, default: 0] += 1
+        }
+        saveEraAccuracy()
 
         if isDaily {
             let result = DailyResult(date: today, score: score, correctCount: correctCount, streakPeak: streakPeak)
@@ -87,6 +123,15 @@ struct DailyResult: Codable, Equatable {
         guard lastPlayDate != today else { return }
         roundsPlayedToday = 0
         defaults.set(0, forKey: Keys.roundsPlayedToday)
+    }
+
+    private func saveEraAccuracy() {
+        if let data = try? JSONEncoder().encode(eraCorrect) {
+            defaults.set(data, forKey: Keys.eraCorrect)
+        }
+        if let data = try? JSONEncoder().encode(eraTotal) {
+            defaults.set(data, forKey: Keys.eraTotal)
+        }
     }
 
     private static let isoDateFormatter: DateFormatter = {

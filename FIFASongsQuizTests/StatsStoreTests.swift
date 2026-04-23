@@ -18,17 +18,17 @@ final class StatsStoreTests: XCTestCase {
     }
 
     func testRecordRandomRoundIncrementsRoundsPlayedToday() {
-        store.recordRound(score: 500, correctCount: 10, streakPeak: 5, isDaily: false)
+        store.recordRound(score: 500, correctCount: 10, streakPeak: 5, isDaily: false, eraAnswers: [])
         XCTAssertEqual(store.roundsPlayedToday, 1)
     }
 
     func testRecordRandomRoundDoesNotSetLastDailyResult() {
-        store.recordRound(score: 500, correctCount: 10, streakPeak: 5, isDaily: false)
+        store.recordRound(score: 500, correctCount: 10, streakPeak: 5, isDaily: false, eraAnswers: [])
         XCTAssertNil(store.lastDailyResult)
     }
 
     func testRecordDailyRoundSetsLastDailyResult() {
-        store.recordRound(score: 400, correctCount: 8, streakPeak: 4, isDaily: true)
+        store.recordRound(score: 400, correctCount: 8, streakPeak: 4, isDaily: true, eraAnswers: [])
         XCTAssertNotNil(store.lastDailyResult)
         XCTAssertEqual(store.lastDailyResult?.score, 400)
         XCTAssertEqual(store.lastDailyResult?.correctCount, 8)
@@ -36,7 +36,7 @@ final class StatsStoreTests: XCTestCase {
     }
 
     func testRecordDailyRoundDoesNotIncrementRoundsPlayedToday() {
-        store.recordRound(score: 400, correctCount: 8, streakPeak: 4, isDaily: true)
+        store.recordRound(score: 400, correctCount: 8, streakPeak: 4, isDaily: true, eraAnswers: [])
         XCTAssertEqual(store.roundsPlayedToday, 0)
     }
 
@@ -45,7 +45,7 @@ final class StatsStoreTests: XCTestCase {
     }
 
     func testHasPlayedTodaysChallengeIsTrueAfterDailyRecord() {
-        store.recordRound(score: 300, correctCount: 6, streakPeak: 3, isDaily: true)
+        store.recordRound(score: 300, correctCount: 6, streakPeak: 3, isDaily: true, eraAnswers: [])
         XCTAssertTrue(store.hasPlayedTodaysChallenge)
     }
 
