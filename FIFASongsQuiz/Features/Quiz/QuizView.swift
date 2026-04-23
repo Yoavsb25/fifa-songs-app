@@ -165,8 +165,6 @@ struct QuizView: View {
             .padding(.horizontal, 16)
             .padding(.vertical, 16)
 
-            Spacer()
-
             if let question = viewModel.currentQuestion {
                 LazyVGrid(
                     columns: [GridItem(.flexible(), spacing: 8), GridItem(.flexible(), spacing: 8)],

@@ -97,14 +97,14 @@ struct EndOfRoundView: View {
 
                     Spacer().frame(height: 28)
 
-                    // Answer breakdown dots
-                    answerDots
-                        .padding(.horizontal, 24)
-
-                    Spacer().frame(height: 24)
-
                     // Mini stats row
                     miniStatsRow
+                        .padding(.horizontal, 16)
+
+                    Spacer().frame(height: 20)
+
+                    // Round recap
+                    songRecapList
                         .padding(.horizontal, 16)
 
                     Spacer().frame(height: 20)
@@ -125,21 +125,54 @@ struct EndOfRoundView: View {
         }
     }
 
-    // MARK: - Answer Breakdown Dots
+    // MARK: - Song Recap List
 
-    private var answerDots: some View {
-        let columns = Array(repeating: GridItem(.fixed(22), spacing: 8), count: 10)
-        return LazyVGrid(columns: columns, spacing: 8) {
-            ForEach(Array(answers.enumerated()), id: \.offset) { _, answer in
-                ZStack {
-                    Circle()
-                        .fill(answer.isCorrect ? AppColors.correct : AppColors.wrong)
-                        .frame(width: 22, height: 22)
-                    Text(answer.isCorrect ? "✓" : "✕")
-                        .font(.system(size: 9, weight: .bold))
-                        .foregroundStyle(.white)
+    private var songRecapList: some View {
+        VStack(alignment: .leading, spacing: 8) {
+            Text("ROUND RECAP")
+                .font(.system(size: 9, weight: .bold))
+                .foregroundStyle(AppColors.primary)
+                .tracking(2)
+
+            VStack(spacing: 0) {
+                ForEach(Array(answers.enumerated()), id: \.offset) { index, answer in
+                    HStack(spacing: 10) {
+                        ZStack {
+                            Circle()
+                                .fill(answer.isCorrect ? AppColors.correct : AppColors.wrong)
+                                .frame(width: 22, height: 22)
+                            Text(answer.isCorrect ? "✓" : "✕")
+                                .font(.system(size: 9, weight: .bold))
+                                .foregroundStyle(.white)
+                        }
+
+                        Text(answer.question.song.title)
+                            .font(.system(size: 13, weight: .semibold))
+                            .foregroundStyle(.white)
+                            .lineLimit(1)
+
+                        Spacer()
+
+                        Text(String(format: "FIFA %02d", answer.question.correctYear % 100))
+                            .font(.system(size: 11))
+                            .foregroundStyle(AppColors.textSecondary)
+                    }
+                    .padding(.horizontal, 14)
+                    .padding(.vertical, 10)
+
+                    if index < answers.count - 1 {
+                        Rectangle()
+                            .fill(AppColors.border)
+                            .frame(height: 1)
+                    }
                 }
             }
+            .background(AppColors.surface)
+            .clipShape(RoundedRectangle(cornerRadius: 14))
+            .overlay(
+                RoundedRectangle(cornerRadius: 14)
+                    .stroke(AppColors.border, lineWidth: 1)
+            )
         }
     }
 

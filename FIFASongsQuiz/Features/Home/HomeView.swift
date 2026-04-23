@@ -25,10 +25,8 @@ struct HomeView: View {
                     decadeSection
                         .padding(.top, 8)
 
-                    if shouldShowStats {
-                        statsStrip
-                            .padding(.horizontal, 14)
-                    }
+                    statsStrip
+                        .padding(.horizontal, 14)
                 }
                 .padding(.bottom, 32)
             }
@@ -206,7 +204,7 @@ struct HomeView: View {
                 .padding(.top, 3)
             }
             .frame(maxWidth: .infinity)
-            .frame(minHeight: 120)
+            .frame(minHeight: 180)
         }
         .disabled(isUnavailable || state == .loading)
         .opacity(isUnavailable ? 0.5 : 1.0)
@@ -338,12 +336,6 @@ struct HomeView: View {
     }
 
     // MARK: - Stats Strip
-
-    private var shouldShowStats: Bool {
-        env.statsStore.currentDayStreak > 0
-            || env.statsStore.totalScore > 0
-            || env.statsStore.totalRoundsEver > 0
-    }
 
     private var statsStrip: some View {
         HStack(spacing: 0) {
