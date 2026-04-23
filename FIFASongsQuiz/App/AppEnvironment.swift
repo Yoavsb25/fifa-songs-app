@@ -10,7 +10,7 @@ import Foundation
     init() {
         self.songRepository = SongRepository()
         self.audioService = AudioService()
-        self.entitlementService = EntitlementService()
+        self.entitlementService = EntitlementService(initialState: .premium)
         self.dailyChallengeService = DailyChallengeService()
         self.statsStore = StatsStore()
         self.statsStore.resetDailyCountIfNeeded()
