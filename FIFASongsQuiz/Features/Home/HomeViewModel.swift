@@ -26,10 +26,6 @@ import Foundation
         entitlement: any EntitlementServiceProtocol,
         statsStore: any StatsStoreProtocol
     ) {
-        guard entitlement.canStartRound(roundsPlayedToday: statsStore.roundsPlayedToday) else {
-            showPaywall = true
-            return
-        }
         if songRepository.allPlayableSongs().isEmpty { return }
         pendingMode = .random
     }

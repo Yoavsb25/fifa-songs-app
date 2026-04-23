@@ -78,7 +78,7 @@ struct AnswerTileView: View {
 
     private var labelColor: Color {
         switch displayState {
-        case .idle, .locked: return AppColors.textSecondary
+        case .idle, .locked: return AppColors.primary
         case .correct, .wrong: return .white.opacity(0.8)
         }
     }

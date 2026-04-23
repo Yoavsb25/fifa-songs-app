@@ -46,6 +46,9 @@ struct QuizView: View {
                 entitlementState: env.entitlementService.state
             )
         }
+        .onDisappear {
+            env.audioService.stop()
+        }
         .overlay(alignment: .bottom) {
             if viewModel.showingResult, let lastAnswer = viewModel.lastAnswer {
                 ResultView(

@@ -1,5 +1,5 @@
 {
-  "identifier" : "D75EDDEE",
+  "identifier" : "PitchTunesStore",
   "nonConsumableProducts" : [
 
   ],
@@ -10,8 +10,6 @@
 
   ],
   "settings" : {
-    "_failTransactionsEnabled" : false,
-    "_interruptedPurchasesEnabled" : false,
     "_locale" : "en_US",
     "_storeKitErrors" : [
       {
@@ -58,7 +56,7 @@
   },
   "subscriptionGroups" : [
     {
-      "id" : "20000001",
+      "id" : "21369174",
       "localizations" : [
 
       ],
@@ -75,7 +73,7 @@
           "displayPrice" : "2.99",
           "familyShareable" : false,
           "groupNumber" : 1,
-          "internalID" : "20000002",
+          "internalID" : "84927341",
           "introductoryOffer" : null,
           "localizations" : [
             {
@@ -87,7 +85,7 @@
           "productID" : "com.pitchtunes.premium.monthly",
           "recurringSubscriptionPeriod" : "P1M",
           "referenceName" : "Premium Monthly",
-          "subscriptionGroupID" : "20000001",
+          "subscriptionGroupID" : "21369174",
           "type" : "RecurringSubscription"
         },
         {
@@ -100,7 +98,7 @@
           "displayPrice" : "19.99",
           "familyShareable" : false,
           "groupNumber" : 2,
-          "internalID" : "20000003",
+          "internalID" : "94827153",
           "introductoryOffer" : null,
           "localizations" : [
             {
@@ -112,7 +110,7 @@
           "productID" : "com.pitchtunes.premium.yearly",
           "recurringSubscriptionPeriod" : "P1Y",
           "referenceName" : "Premium Yearly",
-          "subscriptionGroupID" : "20000001",
+          "subscriptionGroupID" : "21369174",
           "type" : "RecurringSubscription"
         }
       ]

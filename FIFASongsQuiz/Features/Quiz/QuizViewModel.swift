@@ -88,6 +88,7 @@ import SwiftUI
         sessionStore.advance()
 
         if sessionStore.isComplete {
+            audioService?.stop()
             recordRound()
             showingEndOfRound = true
         } else {
