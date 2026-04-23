@@ -119,7 +119,7 @@ import SwiftUI
         )
         let cardView = ShareCardView(model: model)
         let renderer = ImageRenderer(content: cardView)
-        renderer.scale = UIScreen.main.scale
+        renderer.scale = UITraitCollection.current.displayScale
         return renderer.uiImage
     }
 

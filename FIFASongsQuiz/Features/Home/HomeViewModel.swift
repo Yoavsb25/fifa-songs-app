@@ -24,4 +24,11 @@ import Foundation
         if songRepository.allPlayableSongs().isEmpty { return }
         pendingMode = .random
     }
+
+    func formattedToday() -> String {
+        let formatter = DateFormatter()
+        formatter.dateStyle = .long
+        formatter.timeStyle = .none
+        return formatter.string(from: Date())
+    }
 }

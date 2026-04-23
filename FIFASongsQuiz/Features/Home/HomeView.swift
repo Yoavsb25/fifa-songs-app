@@ -80,7 +80,7 @@ struct HomeView: View {
                             Text("Completed · \(result.correctCount)/10 ✓")
                                 .foregroundStyle(AppColors.correct)
                         } else {
-                            Text(formattedToday())
+                            Text(viewModel.formattedToday())
                         }
                     }
                     .font(.system(size: 13))
@@ -166,10 +166,4 @@ struct HomeView: View {
         }
     }
 
-    private func formattedToday() -> String {
-        let formatter = DateFormatter()
-        formatter.dateStyle = .long
-        formatter.timeStyle = .none
-        return formatter.string(from: Date())
-    }
 }
