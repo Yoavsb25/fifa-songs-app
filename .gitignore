@@ -33,3 +33,8 @@ Podfile.lock
 CLAUDE.md
 .worktrees/
 docs/superpowers/
+
+docs/
+.cursor/
+.claude/
+.superpowers/
