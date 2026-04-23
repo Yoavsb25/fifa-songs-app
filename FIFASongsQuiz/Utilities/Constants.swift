@@ -11,3 +11,9 @@ extension Array {
         return self[index]
     }
 }
+
+enum QuizTiming {
+    static let answerRevealDelay: Duration = .milliseconds(400)
+    static let resultShowDelay: Duration = .milliseconds(300)
+    static let autoAdvanceDelay: Duration = .seconds(4)
+}

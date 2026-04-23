@@ -50,13 +50,13 @@ import SwiftUI
         selectedYear = year
 
         revealTask = Task {
-            try? await Task.sleep(for: .milliseconds(400))
+            try? await Task.sleep(for: QuizTiming.answerRevealDelay)
             guard !Task.isCancelled else { return }
             isAnswerRevealed = true
             _ = sessionStore.submitAnswer(year)
             triggerHaptic(correct: year == sessionStore.answers.last?.question.correctYear)
 
-            try? await Task.sleep(for: .milliseconds(300))
+            try? await Task.sleep(for: QuizTiming.resultShowDelay)
             guard !Task.isCancelled else { return }
             showingResult = true
             scheduleAutoAdvance()
@@ -155,7 +155,7 @@ import SwiftUI
 
     private func scheduleAutoAdvance() {
         autoAdvanceTask = Task {
-            try? await Task.sleep(for: .seconds(4))
+            try? await Task.sleep(for: QuizTiming.autoAdvanceDelay)
             guard !Task.isCancelled else { return }
             advanceToNext()
         }
