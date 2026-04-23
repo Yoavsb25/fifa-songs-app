@@ -92,13 +92,21 @@ struct CatalogView: View {
 
             if let url = song.appleMusicURL {
                 Link(destination: url) {
-                    Image(systemName: "music.note")
-                        .font(.system(size: 12, weight: .semibold))
-                        .foregroundStyle(AppColors.primary)
+                    Image(systemName: "apple.logo")
+                        .font(.system(size: 13, weight: .medium))
+                        .foregroundStyle(.white)
                         .frame(width: 30, height: 30)
-                        .background(AppColors.surfaceElevated)
-                        .clipShape(Circle())
-                        .overlay(Circle().stroke(AppColors.border, lineWidth: 1))
+                        .background(
+                            LinearGradient(
+                                colors: [
+                                    Color(red: 0.988, green: 0.227, blue: 0.373),
+                                    Color(red: 0.863, green: 0.149, blue: 0.498)
+                                ],
+                                startPoint: .topLeading,
+                                endPoint: .bottomTrailing
+                            )
+                        )
+                        .clipShape(RoundedRectangle(cornerRadius: 7))
                 }
             }
         }

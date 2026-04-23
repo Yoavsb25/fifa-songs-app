@@ -168,17 +168,25 @@ struct ResultView: View {
             if let url = answer.question.song.appleMusicURL {
                 Link(destination: url) {
                     HStack(spacing: 6) {
-                        Image(systemName: "music.note")
-                            .font(.system(size: 12, weight: .semibold))
+                        Image(systemName: "apple.logo")
+                            .font(.system(size: 14, weight: .medium))
                         Text("Listen on Apple Music")
                             .font(.system(size: 13, weight: .semibold))
                     }
                     .foregroundStyle(.white)
-                    .padding(.horizontal, 14)
-                    .padding(.vertical, 8)
-                    .background(AppColors.surfaceElevated)
+                    .padding(.horizontal, 16)
+                    .padding(.vertical, 10)
+                    .background(
+                        LinearGradient(
+                            colors: [
+                                Color(red: 0.988, green: 0.227, blue: 0.373),
+                                Color(red: 0.863, green: 0.149, blue: 0.498)
+                            ],
+                            startPoint: .leading,
+                            endPoint: .trailing
+                        )
+                    )
                     .clipShape(Capsule())
-                    .overlay(Capsule().stroke(AppColors.border, lineWidth: 1))
                 }
                 .padding(.top, 12)
             }
