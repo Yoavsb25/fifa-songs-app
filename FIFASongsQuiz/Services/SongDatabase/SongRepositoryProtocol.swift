@@ -6,4 +6,5 @@ protocol SongRepositoryProtocol: AnyObject {
     func randomSong() -> Song?
     func allPlayableSongs() -> [Song]
     func songs(withIDs ids: [String]) -> [Song]
+    func songs(for era: Song.Era) -> [Song]
 }

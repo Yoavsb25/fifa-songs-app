@@ -25,6 +25,10 @@ import Foundation
         return ids.compactMap { lookup[$0] }
     }
 
+    func songs(for era: Song.Era) -> [Song] {
+        allSongs.filter { $0.era == era && $0.previewURL != nil }
+    }
+
     private static func load() -> [Song] {
         guard let url = Bundle.main.url(forResource: "songs", withExtension: "json"),
               let data = try? Data(contentsOf: url) else {
