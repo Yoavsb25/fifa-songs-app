@@ -9,7 +9,7 @@ struct FIFASongsQuizApp: App {
 
     var body: some Scene {
         WindowGroup {
-            HomeView()
+            MainTabView()
                 .environment(env)
                 .fullScreenCover(isPresented: .init(
                     get: { !hasSeenOnboarding },
