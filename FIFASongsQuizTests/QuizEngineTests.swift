@@ -128,12 +128,9 @@ final class QuizEngineTests: XCTestCase {
     }
 
     func testDecadeModeSessionContainsOnlyEraMatchingSongs() {
-        let repo = SongRepository()
-        let goldenSongs = repo.songs(for: .golden)
-        guard !goldenSongs.isEmpty else { return }
-
-        let engine = QuizEngine()
-        let session = engine.generateSession(from: goldenSongs, count: min(5, goldenSongs.count))
+        // Uses stub songs (all .golden from setUp) — no real SongRepository dependency
+        let session = engine.generateSession(from: songs, count: songs.count)
+        XCTAssertFalse(session.questions.isEmpty)
         XCTAssertTrue(
             session.questions.allSatisfy { $0.song.era == .golden },
             "Decade session must only contain songs from the selected era"

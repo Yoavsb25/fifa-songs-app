@@ -2,7 +2,7 @@ import AVFoundation
 import CoreMedia
 import Foundation
 
-@Observable final class AudioService: AudioServiceProtocol {
+@Observable @MainActor final class AudioService: AudioServiceProtocol {
     private(set) var playbackState: AudioPlaybackState = .idle
 
     private let player = AVPlayer()
@@ -30,12 +30,14 @@ import Foundation
             object: item,
             queue: .main
         ) { [weak self] _ in
-            self?.stallTimeout?.cancel()
-            self?.playbackState = .completed
+            Task { @MainActor [weak self] in
+                self?.stallTimeout?.cancel()
+                self?.playbackState = .completed
+            }
         }
 
         timeControlObserver = player.observe(\.timeControlStatus, options: [.new]) { [weak self] player, _ in
-            DispatchQueue.main.async { [weak self] in
+            Task { @MainActor [weak self] in
                 guard let self else { return }
                 switch player.timeControlStatus {
                 case .playing:
@@ -109,13 +111,15 @@ import Foundation
             object: nil,
             queue: .main
         ) { [weak self] notification in
-            guard
-                let typeValue = notification.userInfo?[AVAudioSessionInterruptionTypeKey] as? UInt,
-                let type = AVAudioSession.InterruptionType(rawValue: typeValue),
-                type == .began,
-                case .playing = self?.playbackState
-            else { return }
-            self?.playbackState = .paused
+            Task { @MainActor [weak self] in
+                guard let self,
+                      let typeValue = notification.userInfo?[AVAudioSessionInterruptionTypeKey] as? UInt,
+                      let type = AVAudioSession.InterruptionType(rawValue: typeValue),
+                      type == .began,
+                      case .playing = self.playbackState
+                else { return }
+                self.playbackState = .paused
+            }
         }
     }
 

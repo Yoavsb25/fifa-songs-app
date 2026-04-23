@@ -1,6 +1,6 @@
 import Foundation
 
-@Observable final class SongRepository: SongRepositoryProtocol {
+final class SongRepository: SongRepositoryProtocol {
     private(set) var allSongs: [Song] = []
 
     init() {

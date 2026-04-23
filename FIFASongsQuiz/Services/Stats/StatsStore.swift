@@ -112,14 +112,6 @@ struct DailyResult: Codable, Equatable {
 
     func resetDailyCountIfNeeded() {
         let today = DateUtils.todayISO()
-        // #region agent log
-        let wasReset = lastPlayDate != today
-        let logPayload_RD = "{\"sessionId\":\"037b96\",\"hypothesisId\":\"H_E\",\"location\":\"StatsStore.swift:resetDailyCountIfNeeded\",\"message\":\"resetDailyCountIfNeeded called\",\"data\":{\"today\":\"\(today)\",\"lastPlayDate\":\"\(lastPlayDate)\",\"roundsPlayedToday\":\(roundsPlayedToday),\"willReset\":\(wasReset)},\"timestamp\":\(Int(Date().timeIntervalSince1970 * 1000))}\n"
-        if let d = logPayload_RD.data(using: .utf8) {
-            let u = URL(fileURLWithPath: "/Users/yoavsborovsky/Documents/GitHub/fifa-songs-app/.cursor/debug-037b96.log")
-            if FileManager.default.fileExists(atPath: u.path) { if let fh = try? FileHandle(forWritingTo: u) { fh.seekToEndOfFile(); fh.write(d); try? fh.close() } } else { try? d.write(to: u) }
-        }
-        // #endregion
         guard lastPlayDate != today else { return }
         roundsPlayedToday = 0
         defaults.set(0, forKey: Keys.roundsPlayedToday)

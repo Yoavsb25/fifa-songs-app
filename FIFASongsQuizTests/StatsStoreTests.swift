@@ -78,14 +78,14 @@ final class StatsStoreTests: XCTestCase {
     }
 
     func testTotalScoreAccumulates() {
-        store.recordRound(score: 200, correctCount: 4, streakPeak: 2, isDaily: false)
-        store.recordRound(score: 300, correctCount: 6, streakPeak: 3, isDaily: false)
+        store.recordRound(score: 200, correctCount: 4, streakPeak: 2, isDaily: false, eraAnswers: [])
+        store.recordRound(score: 300, correctCount: 6, streakPeak: 3, isDaily: false, eraAnswers: [])
         XCTAssertEqual(store.totalScore, 500)
     }
 
     func testTotalRoundsEverIncrements() {
-        store.recordRound(score: 100, correctCount: 2, streakPeak: 1, isDaily: false)
-        store.recordRound(score: 100, correctCount: 2, streakPeak: 1, isDaily: true)
+        store.recordRound(score: 100, correctCount: 2, streakPeak: 1, isDaily: false, eraAnswers: [])
+        store.recordRound(score: 100, correctCount: 2, streakPeak: 1, isDaily: true, eraAnswers: [])
         XCTAssertEqual(store.totalRoundsEver, 2)
     }
 

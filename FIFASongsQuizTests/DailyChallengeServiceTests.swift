@@ -75,18 +75,30 @@ final class DailyChallengeServiceTests: XCTestCase {
 
     // MARK: - Fetch failure with valid cache
 
-    func testFetchFailureWithValidCacheReturnsAvailable() async {
-        let cached = DailyChallenge(date: yesterday, songIDs: ["cached"], version: 1)
-        storeCached(cached)
+    func testFetchFailureWithStaleCacheReturnsUnavailable() async {
+        let staleCache = DailyChallenge(date: yesterday, songIDs: ["cached"], version: 1)
+        storeCached(staleCache)
+        mockBackend.stubbedError = BackendError.networkUnavailable
+
+        let service = DailyChallengeService(backend: mockBackend, defaults: defaults)
+        await service.fetchTodayChallenge()
+
+        XCTAssertEqual(service.state, .unavailable,
+            "Stale cache (wrong date) must not be served when network fails")
+    }
+
+    func testFetchFailureWithTodaysCacheReturnsAvailable() async {
+        let todaysCache = DailyChallenge(date: today, songIDs: ["fresh"], version: 1)
+        storeCached(todaysCache)
         mockBackend.stubbedError = BackendError.networkUnavailable
 
         let service = DailyChallengeService(backend: mockBackend, defaults: defaults)
         await service.fetchTodayChallenge()
 
         if case .available(let challenge) = service.state {
-            XCTAssertEqual(challenge.songIDs, ["cached"])
+            XCTAssertEqual(challenge.songIDs, ["fresh"])
         } else {
-            XCTFail("Expected .available (from cache), got \(service.state)")
+            XCTFail("Expected .available from today's cache, got \(service.state)")
         }
     }
 

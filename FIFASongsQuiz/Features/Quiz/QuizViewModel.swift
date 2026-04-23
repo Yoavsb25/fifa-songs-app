@@ -34,6 +34,7 @@ import SwiftUI
         entitlementState: EntitlementState
     ) {
         guard !hasStarted else { return }
+        if entitlementState == .free && statsStore.roundsPlayedToday >= 3 { return }
         hasStarted = true
         self.audioService = audioService
         self.statsStore = statsStore

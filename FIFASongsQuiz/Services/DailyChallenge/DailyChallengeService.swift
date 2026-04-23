@@ -34,7 +34,7 @@ enum DailyChallengeState: Equatable {
             saveCache(challenge)
             state = .available(challenge)
         } catch {
-            if let cached = loadCached() {
+            if let cached = loadCached(), cached.date == today {
                 state = .available(cached)
             } else {
                 state = .unavailable

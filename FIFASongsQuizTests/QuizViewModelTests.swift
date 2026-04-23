@@ -61,10 +61,17 @@ private final class MockStatsStore: StatsStoreProtocol {
     var totalScore: Int = 0
     var totalRoundsEver: Int = 0
     var currentDayStreak: Int = 0
+    var longestStreak: Int = 0
+    var totalSongsHeard: Int = 0
+    var eraCorrect: [String: Int] = [:]
+    var eraTotal: [String: Int] = [:]
 
     private(set) var recordRoundCalls: [(score: Int, correctCount: Int, streakPeak: Int, isDaily: Bool)] = []
 
-    func recordRound(score: Int, correctCount: Int, streakPeak: Int, isDaily: Bool) {
+    func accuracy(for era: Song.Era) -> Double? { nil }
+
+    func recordRound(score: Int, correctCount: Int, streakPeak: Int, isDaily: Bool,
+                     eraAnswers: [(era: Song.Era, isCorrect: Bool)]) {
         recordRoundCalls.append((score, correctCount, streakPeak, isDaily))
     }
 
@@ -110,6 +117,32 @@ final class QuizViewModelTests: XCTestCase {
         XCTAssertNotNil(vm.currentQuestion)
         XCTAssertEqual(vm.currentIndex, 0)
         XCTAssertEqual(vm.score, 0)
+        XCTAssertEqual(audio.playCallCount, 1)
+    }
+
+    func testFreeUserAtRoundLimitCannotStart() {
+        let vm = QuizViewModel()
+        let audio = MockAudioService()
+        let repo = MockSongRepository()
+        let stats = MockStatsStore()
+        stats.roundsPlayedToday = 3
+
+        vm.start(songRepository: repo, audioService: audio, statsStore: stats, entitlementState: .free)
+
+        XCTAssertNil(vm.currentQuestion, "start() must be a no-op when free user has hit the round limit")
+        XCTAssertEqual(audio.playCallCount, 0)
+    }
+
+    func testPremiumUserAboveRoundLimitCanStart() {
+        let vm = QuizViewModel()
+        let audio = MockAudioService()
+        let repo = MockSongRepository()
+        let stats = MockStatsStore()
+        stats.roundsPlayedToday = 100
+
+        vm.start(songRepository: repo, audioService: audio, statsStore: stats, entitlementState: .premium)
+
+        XCTAssertNotNil(vm.currentQuestion)
         XCTAssertEqual(audio.playCallCount, 1)
     }
 
