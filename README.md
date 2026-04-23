@@ -19,7 +19,6 @@
 ![iOS](https://img.shields.io/badge/iOS-17%2B-000000?style=flat-square&logo=apple&logoColor=white)
 ![SwiftUI](https://img.shields.io/badge/UI-SwiftUI-0063CD?style=flat-square)
 ![Architecture](https://img.shields.io/badge/Architecture-MVVM%20%2B%20%40Observable-8A2BE2?style=flat-square)
-![Status](https://img.shields.io/badge/Status-Phase%204%20%2F%205-00C853?style=flat-square)
 ![License](https://img.shields.io/badge/License-MIT-3A3A3C?style=flat-square)
 
 </div>
@@ -88,16 +87,16 @@ Ten questions. One score. Streak multiplier up to 5×. Every correct answer reve
 |---------|--------|
 | Daily Challenge | One curated 10-song round per day, free for all users |
 | Quiz Mode | 3 rounds per day |
-| Song Pool | FIFA 06–FIFA 16 ("the golden era") |
+| Song pool | Golden era only (FIFA 06–16), tracks with a bundled preview URL |
 | Scoring | 100 × min(streak, 5) per correct answer |
-| Share Card | Shareable result image for the Daily Challenge |
+| Share card | Shareable image of your score after a round (e.g. daily challenge) |
 
 ### Premium — Full Kit ($2.99/mo · $19.99/yr)
 | Feature | Detail |
 |---------|--------|
 | Unlimited Rounds | No daily cap |
-| Full Catalog | FIFA 98 → FIFA 24 (1,000+ songs) |
-| Decade Mode | Filter rounds by era — "2000s only", "early 2010s" |
+| Full catalog | All eras with previews: early (98–05), golden (06–16), modern (17–24) — the full bundled set |
+| Decade mode | 10-question rounds scoped to one catalogue era (`Song.Era`: early 98–05, golden 06–16, modern 17–24) |
 | Catalog Browser | Browse every song ever included, by year |
 | Stats Dashboard | Accuracy by era, longest streak, total songs heard |
 
@@ -109,9 +108,9 @@ Ten questions. One score. Streak multiplier up to 5×. Every correct answer reve
 |-------|--------|-----|
 | **UI** | SwiftUI (iOS 17+) | `@Observable` + SwiftData are first-class in iOS 17; no UIKit bridge needed |
 | **Architecture** | MVVM + `@Observable` | Eliminates `ObservableObject` boilerplate; clean dependency graph |
-| **Audio** | AVFoundation / AVPlayer | 30s Apple Music preview URLs; state machine handles stalls, interruptions |
+| **Audio** | AVFoundation / `AVPlayer` | 30s preview streams from URLs in `songs.json` (iTunes/Apple Music catalog); stall handling, interruptions |
 | **Persistence** | SwiftData + UserDefaults | SwiftData for structured stats; UserDefaults for lightweight preferences |
-| **Song Data** | Bundled `songs.json` (~2,000 songs) | Fully offline-capable; no song-serving backend required |
+| **Song data** | Bundled `songs.json` (800+ tracks) | Quizzes use only entries with a `preview_url`; metadata covers FIFA 98–24-style eras |
 | **Subscriptions** | StoreKit 2 | Native Apple receipt validation, no third-party dependency |
 | **Daily Challenge** | Firebase Firestore (read-only) | One document per day, keyed by ISO date; client never writes |
 | **Crash Reporting** | Firebase Crashlytics | Lightweight, battle-tested |
@@ -121,6 +120,10 @@ Ten questions. One score. Streak multiplier up to 5×. Every correct answer reve
 ---
 
 ## Architecture
+
+### App shell
+
+The root scene is a three-tab `TabView` in `MainTabView`: **Home** (daily challenge, random quiz, decade modes, streak summary), **Stats**, and **Catalog** — the last two show a premium gate for free users and the full UI for subscribers. `AppRouter` drives full-screen quiz flow and the paywall sheet. First launch shows `OnboardingView` until dismissed (persisted with `@AppStorage`). `AppDelegate` configures **Firebase** when `GoogleService-Info.plist` is present in the bundle (e.g. Crashlytics).
 
 ### The Service Layer
 
@@ -163,33 +166,41 @@ Max 500 points per correct answer. Streak resets to 0 on a wrong answer. Streak 
 ```
 FIFASongsQuiz/
 ├── App/
-│   ├── FIFASongsQuizApp.swift      # @main entry point
-│   └── AppEnvironment.swift        # Root DI container
+│   ├── FIFASongsQuizApp.swift      # @main, scene, onboarding gate
+│   ├── AppEnvironment.swift        # DI root — services injected into the environment
+│   ├── AppDelegate.swift            # UIKit bridge — Firebase
+│   ├── AppRouter.swift              # Quiz + paywall presentation state
+│   └── MainTabView.swift            # Tab bar: Home / Stats / Catalog
 │
 ├── Features/
-│   ├── Home/                       # Daily Challenge CTA, streak, play button
-│   ├── Quiz/                       # Song player + answer tiles + score strip
-│   ├── Result/                     # Between-question overlay (song reveal)
-│   ├── EndOfRound/                 # Score summary + share card
-│   ├── Catalog/                    # Premium: browse songs by FIFA year
-│   ├── Stats/                      # Premium: personal performance dashboard
-│   ├── Paywall/                    # Subscription offer sheet
-│   └── Onboarding/                 # First-launch walkthrough
+│   ├── Home/                        # Header, daily challenge, random, decade rows, summary strip
+│   ├── Quiz/                        # Player, waveform, answer grid (`QuizViewModel` + `QuizEngine`)
+│   ├── Result/                      # Per-question reveal overlay
+│   ├── EndOfRound/                  # Final score, share card (`ShareCardView`, `ShareCardRenderer`)
+│   ├── Catalog/                     # Year-grouped list (premium)
+│   ├── Stats/                        # Streak, accuracy, history (premium)
+│   ├── Paywall/                     # StoreKit 2 — products defined in `PitchStar.storekit` for local testing
+│   └── Onboarding/                 # First-run copy + permissions tone
 │
 ├── Services/
-│   ├── Audio/                      # AVPlayer state machine
-│   ├── SongDatabase/               # songs.json loader + filtering
-│   ├── Quiz/                       # QuizEngine (pure struct)
-│   ├── Entitlement/                # StoreKit 2 wrapper
-│   ├── DailyChallenge/             # Firestore read + caching
-│   ├── Stats/                      # SwiftData models + store
-│   └── Backend/                    # Firebase init
+│   ├── Audio/
+│   ├── SongDatabase/              # `SongRepository` — era + entitlement filtering
+│   ├── Quiz/                        # `QuizEngine`, `SessionStore`
+│   ├── Entitlement/               # `EntitlementService` — rounds/day, StoreKit 2
+│   ├── DailyChallenge/            # Firestore read + local cache
+│   ├── Stats/                     # SwiftData-backed `StatsStore`
+│   └── Backend/                   # Firebase bootstrap
 │
-├── Models/                         # Song, QuizSession, RoundResult, DailyChallenge
+├── Models/                         # Song, QuizMode, sessions, `DailyChallenge`, `ShareCardModel`, …
 ├── Resources/
-│   └── songs.json                  # ~2,000 songs bundled at build time
-└── Utilities/                      # Extensions, Constants, Haptics
+│   ├── songs.json
+│   └── PitchStar.storekit
+└── Utilities/                      # `AppColors`, `Constants`, `DateUtils`, `ShareSheet`, haptics
+
+FIFASongsQuizTests/                 # Unit tests (StoreKit, quiz engine, repositories, services)
 ```
+
+The repo root also has `project.yml` (XcodeGen source for the project), plus `scripts/` for `enrich_songs.py`, `format_songs.py`, and daily-challenge seeding utilities.
 
 ---
 
@@ -216,7 +227,9 @@ xcodebuild build \
   -destination 'platform=iOS Simulator,name=iPhone 17'
 ```
 
-### Run Tests
+### Run tests
+
+`FIFASongsQuizTests` runs service and engine unit tests (StoreKit, quiz logic, song loading, entitlements, and related behavior).
 
 ```bash
 xcodebuild test \
@@ -224,16 +237,15 @@ xcodebuild test \
   -destination 'platform=iOS Simulator,name=iPhone 17'
 ```
 
-### Song Data
+### Song data
 
-Songs are bundled as `FIFASongsQuiz/Resources/songs.json`. To enrich or update the dataset:
+Songs are bundled as `FIFASongsQuiz/Resources/songs.json` (hundreds of tracks with `preview_url`; counts drift as the dataset is edited). To backfill or refresh iTunes preview URLs from title/artist:
 
 ```bash
-# Enrich preview URLs via Apple Music Search API (no auth required)
-python3 FIFASongsQuiz/enrich_songs.py
+python3 scripts/enrich_songs.py
 ```
 
-The enrichment script hits the Apple Music Search API, matches songs by title + artist, and backfills `preview_url` and `apple_music_id`. Preview URL coverage must exceed **70%** before a production build is valid.
+The script uses the **iTunes Search API** (Apple’s catalog) with conservative rate limiting. The project keeps preview coverage high enough for a good quiz experience; treat **~70%** of rows with a `preview_url` as a minimum bar before a release you care about.
 
 ---
 
@@ -256,36 +268,19 @@ The app is intentionally dark-first. No light mode. The design brief: *"It shoul
 
 ---
 
-## Roadmap
-
-```
-Phase 0 — Foundation          ████████████████████  ✅ done
-Phase 1 — MVP Quiz Loop       ████████████████████  ✅ done
-Phase 2 — Daily Challenge     ████████████████████  ✅ done
-Phase 3 — Freemium            ████████████████████  ✅ done
-Phase 4 — Premium Features    ████████████░░░░░░░░  ⚠️  in progress
-Phase 5 — App Store Launch    ░░░░░░░░░░░░░░░░░░░░  🔜 upcoming
-```
-
-**Phase 4 remaining:** Expanding the song database from 200 → 1,000+ entries. Everything else in Phase 4 (Decade Mode, Stats, Catalog browser, full FIFA 98–24 catalog) is shipped.
-
-**Post-launch backlog** (unscheduled, prioritized against user feedback): global leaderboard · difficulty tiers · Spotify integration for premium full playback · "Decade" daily challenges · push notifications for daily challenge.
-
----
-
 ## A Note on Naming
 
 The app cannot be called "FIFA Songs Quiz" on the App Store. FIFA is an EA / FIFA trademark. The App Store name is **Pitch Star**. "FIFA" may appear in descriptive body text only — not in the title, subtitle, or keyword fields.
 
-Similarly, music previews use Apple Music's Search API (30-second clips), which are explicitly licensed for third-party use. No audio is bundled or served from our own servers.
+In-app playback uses 30-second preview URLs from Apple’s catalog (sourced via the iTunes Search API when building the dataset). No full tracks are bundled; streams are not served from a custom backend.
 
 ---
 
 ## Contributing
 
-This is a solo project in active development. If you spot a data error in `songs.json` — wrong year, missing track, incorrect artist — open an issue with a source link. Wikipedia's FIFA soundtrack pages and the FIFA wiki are the canonical references.
+This is a solo project. If you spot a data error in `songs.json` — wrong year, missing track, incorrect artist — open an issue with a source link. Wikipedia's FIFA soundtrack pages and the FIFA wiki are common references.
 
-For code contributions: read `CLAUDE.md` before touching anything. The architecture decisions there are intentional and documented.
+For code changes, read `CLAUDE.md` first so service boundaries, design tokens, and dependency injection stay consistent.
 
 ---
 
