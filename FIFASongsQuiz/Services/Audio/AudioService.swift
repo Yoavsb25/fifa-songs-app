@@ -6,12 +6,12 @@ import Foundation
     private(set) var playbackState: AudioPlaybackState = .idle
 
     private let player = AVPlayer()
-    private var timeControlObserver: NSKeyValueObservation?
-    private var endObserver: NSObjectProtocol?
-    private var interruptionObserver: NSObjectProtocol?
-    private var stallTimeout: Task<Void, Never>?
+    nonisolated(unsafe) private var timeControlObserver: NSKeyValueObservation?
+    nonisolated(unsafe) private var endObserver: NSObjectProtocol?
+    nonisolated(unsafe) private var interruptionObserver: NSObjectProtocol?
+    nonisolated(unsafe) private var stallTimeout: Task<Void, Never>?
     private(set) var currentTime: Double = 0
-    private var timeObserver: Any?
+    nonisolated(unsafe) private var timeObserver: Any?
 
     init() {
         configureAudioSession()
@@ -58,7 +58,9 @@ import Foundation
 
         let interval = CMTime(seconds: 0.1, preferredTimescale: 600)
         timeObserver = player.addPeriodicTimeObserver(forInterval: interval, queue: .main) { [weak self] time in
-            self?.currentTime = time.seconds
+            Task { @MainActor [weak self] in
+                self?.currentTime = time.seconds
+            }
         }
 
         stallTimeout = Task { [weak self] in
