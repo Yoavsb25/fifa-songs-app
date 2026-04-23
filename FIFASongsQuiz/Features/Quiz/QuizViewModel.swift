@@ -28,7 +28,12 @@ import SwiftUI
         self.mode = mode
     }
 
-    func start(songRepository: any SongRepositoryProtocol, audioService: any AudioServiceProtocol, statsStore: any StatsStoreProtocol) {
+    func start(
+        songRepository: any SongRepositoryProtocol,
+        audioService: any AudioServiceProtocol,
+        statsStore: any StatsStoreProtocol,
+        entitlementState: EntitlementState
+    ) {
         guard !hasStarted else { return }
         hasStarted = true
         self.audioService = audioService
@@ -36,7 +41,7 @@ import SwiftUI
 
         let session: QuizSession
         let engine = QuizEngine()
-        let allSongs = songRepository.allPlayableSongs()
+        let allSongs = songRepository.availableSongs(for: entitlementState)
 
         switch mode {
         case .random:
@@ -90,7 +95,7 @@ import SwiftUI
         }
     }
 
-    func restartSession(songRepository: any SongRepositoryProtocol) {
+    func restartSession(songRepository: any SongRepositoryProtocol, entitlementState: EntitlementState) {
         guard let audio = audioService, let stats = statsStore else { return }
         cancelTimers()
         hasStarted = false
@@ -98,7 +103,7 @@ import SwiftUI
         showingEndOfRound = false
         shareCard = nil
         resetAnswerState()
-        start(songRepository: songRepository, audioService: audio, statsStore: stats)
+        start(songRepository: songRepository, audioService: audio, statsStore: stats, entitlementState: entitlementState)
     }
 
     func togglePlayPause() {

@@ -58,6 +58,10 @@
 		EE001122BEEF998877665544 /* PitchTunes.storekit in Resources */ = {isa = PBXBuildFile; fileRef = EE009988BEEF334455667788 /* PitchTunes.storekit */; };
 		EA5D587011F9D529024DA5AD /* SessionStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = F41BAD81846E2A3F28EC9424 /* SessionStore.swift */; };
 		FF46D3599621EE4AF1013E9B /* EntitlementService.swift in Sources */ = {isa = PBXBuildFile; fileRef = B7AAFA1D65D280A4F33EFD64 /* EntitlementService.swift */; };
+		PA0001BBCCDD0001EEFF0001 /* PaywallViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = PA0002BBCCDD0002EEFF0002 /* PaywallViewModel.swift */; };
+		PA0003BBCCDD0003EEFF0003 /* PaywallView.swift in Sources */ = {isa = PBXBuildFile; fileRef = PA0004BBCCDD0004EEFF0004 /* PaywallView.swift */; };
+		PA0005BBCCDD0005EEFF0005 /* QuizViewModelTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = PA0006BBCCDD0006EEFF0006 /* QuizViewModelTests.swift */; };
+		PA0007BBCCDD0007EEFF0007 /* PaywallViewModelTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = PA0008BBCCDD0008EEFF0008 /* PaywallViewModelTests.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -121,6 +125,10 @@
 		F85EE810A1922560C7B1DCAF /* ShareCardView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ShareCardView.swift; sourceTree = "<group>"; };
 		FF227C3E3BAEFA562FF1B893 /* FIFASongsQuiz.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = FIFASongsQuiz.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		FF7909FFFB561EC656C61B4E /* AudioServiceProtocol.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AudioServiceProtocol.swift; sourceTree = "<group>"; };
+		PA0002BBCCDD0002EEFF0002 /* PaywallViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PaywallViewModel.swift; sourceTree = "<group>"; };
+		PA0004BBCCDD0004EEFF0004 /* PaywallView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PaywallView.swift; sourceTree = "<group>"; };
+		PA0006BBCCDD0006EEFF0006 /* QuizViewModelTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = QuizViewModelTests.swift; sourceTree = "<group>"; };
+		PA0008BBCCDD0008EEFF0008 /* PaywallViewModelTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PaywallViewModelTests.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -185,10 +193,20 @@
 				FFD0DA3501F54CA759BB84F4 /* EndOfRound */,
 				4F0D8D810275550D08E41E3B /* Home */,
 				D02D4851125F0D754315CD39 /* Onboarding */,
+				PA0009BBCCDD0009EEFF0009 /* Paywall */,
 				625970D45ADC0D02084A75E3 /* Quiz */,
 				3CDE9D6D2CAA03718ED26B2D /* Result */,
 			);
 			path = Features;
+			sourceTree = "<group>";
+		};
+		PA0009BBCCDD0009EEFF0009 /* Paywall */ = {
+			isa = PBXGroup;
+			children = (
+				PA0004BBCCDD0004EEFF0004 /* PaywallView.swift */,
+				PA0002BBCCDD0002EEFF0002 /* PaywallViewModel.swift */,
+			);
+			path = Paywall;
 			sourceTree = "<group>";
 		};
 		4F0D8D810275550D08E41E3B /* Home */ = {
@@ -351,7 +369,9 @@
 				217C1F77E6CFFA5B0212710D /* AudioServiceTests.swift */,
 				9D5D9D9E241A9FD77FCD5ED3 /* DailyChallengeServiceTests.swift */,
 				FF009988BEEF334455667788 /* EntitlementServiceTests.swift */,
+				PA0008BBCCDD0008EEFF0008 /* PaywallViewModelTests.swift */,
 				00D49F06D0DEE7A954DA93EE /* QuizEngineTests.swift */,
+				PA0006BBCCDD0006EEFF0006 /* QuizViewModelTests.swift */,
 				C9F4419E802500150795A432 /* SessionStoreTests.swift */,
 				70C722674291AF749F14F6AB /* SongRepositoryTests.swift */,
 				6066886293914B105ECBFFF0 /* StatsStoreTests.swift */,
@@ -472,7 +492,9 @@
 				8087ADDF9B4CFED96DE176C3 /* AudioServiceTests.swift in Sources */,
 				986284F68EBF251E51840EB1 /* DailyChallengeServiceTests.swift in Sources */,
 				FF001122BEEF334455667788 /* EntitlementServiceTests.swift in Sources */,
+				PA0007BBCCDD0007EEFF0007 /* PaywallViewModelTests.swift in Sources */,
 				2F218E9085C2C4B2C0E57659 /* QuizEngineTests.swift in Sources */,
+				PA0005BBCCDD0005EEFF0005 /* QuizViewModelTests.swift in Sources */,
 				13A1F857311ED2B26B838A06 /* SessionStoreTests.swift in Sources */,
 				C1B9AE9C58453E353AB532F1 /* SongRepositoryTests.swift in Sources */,
 				14468C9A3E81EEA60FC05FCB /* StatsStoreTests.swift in Sources */,
@@ -503,6 +525,8 @@
 				CE02CEC124330B91C8E701F4 /* HomeView.swift in Sources */,
 				BB8A0B9BA1B667AE2F6EECE2 /* HomeViewModel.swift in Sources */,
 				7E11B37D725FD7C168FE2FD0 /* OnboardingView.swift in Sources */,
+				PA0003BBCCDD0003EEFF0003 /* PaywallView.swift in Sources */,
+				PA0001BBCCDD0001EEFF0001 /* PaywallViewModel.swift in Sources */,
 				C48BD28A554E4FD289AE51A1 /* QuizEngine.swift in Sources */,
 				375BB1100FC7C96B6F039756 /* QuizMode.swift in Sources */,
 				B78755EA8B0E8F1465A1E4EC /* QuizQuestion.swift in Sources */,
