@@ -43,6 +43,11 @@ struct HomeView: View {
         } message: {
             Text("Come back tomorrow for a new challenge.")
         }
+        .alert("Daily limit reached", isPresented: $vm.showPaywallAlert) {
+            Button("OK", role: .cancel) {}
+        } message: {
+            Text("Free users get 3 rounds per day. Come back tomorrow or subscribe for unlimited access.")
+        }
         .onAppear {
             viewModel.fetchDailyChallenge(service: env.dailyChallengeService)
         }
@@ -131,7 +136,11 @@ struct HomeView: View {
 
     private var randomCard: some View {
         Button {
-            viewModel.randomTapped(songRepository: env.songRepository)
+            viewModel.randomTapped(
+                songRepository: env.songRepository,
+                entitlement: env.entitlementService,
+                statsStore: env.statsStore
+            )
         } label: {
             HStack(spacing: 16) {
                 Image(systemName: "shuffle")

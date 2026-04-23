@@ -3,6 +3,7 @@ import Foundation
 @Observable @MainActor final class HomeViewModel {
     var pendingMode: QuizMode? = nil
     var showComeBackAlert = false
+    var showPaywallAlert = false
 
     func fetchDailyChallenge(service: any DailyChallengeServiceProtocol) {
         Task {
@@ -20,7 +21,15 @@ import Foundation
         }
     }
 
-    func randomTapped(songRepository: any SongRepositoryProtocol) {
+    func randomTapped(
+        songRepository: any SongRepositoryProtocol,
+        entitlement: any EntitlementServiceProtocol,
+        statsStore: any StatsStoreProtocol
+    ) {
+        guard entitlement.canStartRound(roundsPlayedToday: statsStore.roundsPlayedToday) else {
+            showPaywallAlert = true
+            return
+        }
         if songRepository.allPlayableSongs().isEmpty { return }
         pendingMode = .random
     }
