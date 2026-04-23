@@ -23,6 +23,13 @@ struct Song: Codable, Identifiable {
     }
 }
 
+extension Song {
+    var appleMusicURL: URL? {
+        guard let id = appleMusicID else { return nil }
+        return URL(string: "https://music.apple.com/song/\(id)")
+    }
+}
+
 extension Song.Era {
     var displayName: String {
         switch self {
