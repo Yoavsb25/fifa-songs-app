@@ -8,6 +8,11 @@ protocol StatsStoreProtocol: AnyObject {
     var totalScore: Int { get }
     var totalRoundsEver: Int { get }
     var currentDayStreak: Int { get }
-    func recordRound(score: Int, correctCount: Int, streakPeak: Int, isDaily: Bool)
+    var longestStreak: Int { get }
+    var totalSongsHeard: Int { get }
+    var eraCorrect: [String: Int] { get }
+    var eraTotal: [String: Int] { get }
+    func accuracy(for era: Song.Era) -> Double?
+    func recordRound(score: Int, correctCount: Int, streakPeak: Int, isDaily: Bool, eraAnswers: [(era: Song.Era, isCorrect: Bool)])
     func resetDailyCountIfNeeded()
 }
