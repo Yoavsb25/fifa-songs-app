@@ -30,6 +30,19 @@ import Foundation
         pendingMode = .random
     }
 
+    func decadeTapped(
+        era: Song.Era,
+        entitlement: any EntitlementServiceProtocol,
+        songRepository: any SongRepositoryProtocol
+    ) {
+        guard entitlement.state == .premium else {
+            showPaywall = true
+            return
+        }
+        guard !songRepository.songs(for: era).isEmpty else { return }
+        pendingMode = .decade(era)
+    }
+
     func formattedToday() -> String {
         let formatter = DateFormatter()
         formatter.dateStyle = .long
