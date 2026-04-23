@@ -28,8 +28,13 @@ import Foundation
     private static func load() -> [Song] {
         guard let url = Bundle.main.url(forResource: "songs", withExtension: "json"),
               let data = try? Data(contentsOf: url) else {
+            assertionFailure("songs.json missing from bundle — check Resources target membership")
             return []
         }
-        return (try? JSONDecoder().decode([Song].self, from: data)) ?? []
+        guard let songs = try? JSONDecoder().decode([Song].self, from: data) else {
+            assertionFailure("Failed to decode songs.json — check JSON schema matches Song model")
+            return []
+        }
+        return songs
     }
 }
