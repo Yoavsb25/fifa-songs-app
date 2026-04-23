@@ -63,16 +63,16 @@ struct AnswerTileView: View {
     private var backgroundColor: Color {
         switch displayState {
         case .idle, .locked: return AppColors.surface
-        case .correct: return AppColors.success
-        case .wrong: return AppColors.error
+        case .correct: return AppColors.correct
+        case .wrong: return AppColors.wrong
         }
     }
 
     private var borderColor: Color {
         switch displayState {
         case .idle, .locked: return AppColors.border
-        case .correct: return AppColors.success
-        case .wrong: return AppColors.error
+        case .correct: return AppColors.correct
+        case .wrong: return AppColors.wrong
         }
     }
 

@@ -8,9 +8,7 @@ enum AppColors {
     static let primary         = Color(red: 0, green: 0.784, blue: 0.325)       // #00C853
     static let primaryDark     = Color(red: 0, green: 0.478, blue: 0.196)       // #007A32
     static let primaryPressed  = Color(red: 0, green: 0.639, blue: 0.267)       // #00A344
-    static let success         = Color(red: 0.188, green: 0.820, blue: 0.345)   // #30D158
     static let correct         = Color(red: 0.188, green: 0.820, blue: 0.345)   // #30D158
-    static let error           = Color(red: 1.0, green: 0.271, blue: 0.227)     // #FF453A
     static let wrong           = Color(red: 1.0, green: 0.271, blue: 0.227)     // #FF453A
     static let amber           = Color(red: 1.0, green: 0.722, blue: 0)         // #FFB800
     static let textSecondary   = Color(red: 0.557, green: 0.557, blue: 0.576)   // #8E8E93

@@ -12,7 +12,7 @@ struct ResultView: View {
                 // Correct/wrong banner
                 Text(answer.isCorrect ? "Correct!" : "Wrong")
                     .font(.system(size: 22, weight: .semibold))
-                    .foregroundStyle(answer.isCorrect ? AppColors.success : AppColors.error)
+                    .foregroundStyle(answer.isCorrect ? AppColors.correct : AppColors.wrong)
                     .padding(.top, 32)
 
                 // Enlarged art placeholder

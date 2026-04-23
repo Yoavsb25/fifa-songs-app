@@ -35,7 +35,6 @@
 		935D5B7E6571B5ABE410EC30 /* QuizSession.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3CF3C598AEC738336BB90768 /* QuizSession.swift */; };
 		986284F68EBF251E51840EB1 /* DailyChallengeServiceTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9D5D9D9E241A9FD77FCD5ED3 /* DailyChallengeServiceTests.swift */; };
 		99D6BBA83A91B14959FE2588 /* AudioService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 99014A8F0743610C6E208096 /* AudioService.swift */; };
-		9E6E4692B4A5C4A17063DBB4 /* PreviewURLCache.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1D46D8F9478C683CD5AD579E /* PreviewURLCache.swift */; };
 		9F95EAF8FAC4CC62C4E2563E /* ResultView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2DCD1A0F0660C76BD98160CC /* ResultView.swift */; };
 		B640D7ABE7BC5AF77C1A13BB /* DailyChallengeService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 537245C7A4462764ADF0B8B3 /* DailyChallengeService.swift */; };
 		B78755EA8B0E8F1465A1E4EC /* QuizQuestion.swift in Sources */ = {isa = PBXBuildFile; fileRef = C4C926B5B962E084E4C5E2C7 /* QuizQuestion.swift */; };
@@ -72,7 +71,6 @@
 		0D4333C88C639BEFA0F2B620 /* FirebaseBackendService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FirebaseBackendService.swift; sourceTree = "<group>"; };
 		10EA218C4F8BA94DF646641E /* GoogleService-Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = "GoogleService-Info.plist"; sourceTree = "<group>"; };
 		12EDE342DA4037D22DA30616 /* StatsStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StatsStore.swift; sourceTree = "<group>"; };
-		1D46D8F9478C683CD5AD579E /* PreviewURLCache.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PreviewURLCache.swift; sourceTree = "<group>"; };
 		217C1F77E6CFFA5B0212710D /* AudioServiceTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AudioServiceTests.swift; sourceTree = "<group>"; };
 		2DCD1A0F0660C76BD98160CC /* ResultView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ResultView.swift; sourceTree = "<group>"; };
 		3107E413C78F7D7092CC36C2 /* ShareCardModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ShareCardModel.swift; sourceTree = "<group>"; };
@@ -316,7 +314,6 @@
 		C928332183BC88EC3EB917CE /* SongDatabase */ = {
 			isa = PBXGroup;
 			children = (
-				1D46D8F9478C683CD5AD579E /* PreviewURLCache.swift */,
 				8536B2F44AEE888C2BF122FA /* SongRepository.swift */,
 			);
 			path = SongDatabase;
@@ -475,7 +472,6 @@
 				CE02CEC124330B91C8E701F4 /* HomeView.swift in Sources */,
 				BB8A0B9BA1B667AE2F6EECE2 /* HomeViewModel.swift in Sources */,
 				7E11B37D725FD7C168FE2FD0 /* OnboardingView.swift in Sources */,
-				9E6E4692B4A5C4A17063DBB4 /* PreviewURLCache.swift in Sources */,
 				C48BD28A554E4FD289AE51A1 /* QuizEngine.swift in Sources */,
 				375BB1100FC7C96B6F039756 /* QuizMode.swift in Sources */,
 				B78755EA8B0E8F1465A1E4EC /* QuizQuestion.swift in Sources */,
