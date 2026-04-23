@@ -17,7 +17,8 @@ struct QuizView: View {
 
             if viewModel.showingEndOfRound {
                 EndOfRoundView(
-                    sessionStore: viewModel.sessionStore,
+                    score: viewModel.score,
+                    answers: viewModel.roundAnswers,
                     mode: viewModel.mode,
                     onShare: handleShare,
                     onPlayAgain: {
@@ -39,7 +40,7 @@ struct QuizView: View {
             )
         }
         .overlay(alignment: .bottom) {
-            if viewModel.showingResult, let lastAnswer = viewModel.sessionStore.answers.last {
+            if viewModel.showingResult, let lastAnswer = viewModel.lastAnswer {
                 ResultView(
                     answer: lastAnswer,
                     onNext: { viewModel.advanceToNext() }
@@ -57,31 +58,28 @@ struct QuizView: View {
 
     private func handleShare() {
         shareImage = viewModel.makeShareCard()
-        if shareImage != nil {
-            showShareSheet = true
-        }
+        if shareImage != nil { showShareSheet = true }
     }
 
     private var quizContent: some View {
         VStack(spacing: 0) {
-            // Score / streak strip
             HStack {
-                Text("\(viewModel.sessionStore.score)")
+                Text("\(viewModel.score)")
                     .font(.system(size: 22, weight: .bold))
                     .foregroundStyle(.white)
                     .contentTransition(.numericText())
-                    .animation(.spring(), value: viewModel.sessionStore.score)
+                    .animation(.spring(), value: viewModel.score)
 
                 Spacer()
 
-                Text("Q\(min(viewModel.sessionStore.currentIndex + 1, 10)) / 10")
+                Text("Q\(min(viewModel.currentIndex + 1, 10)) / 10")
                     .font(.system(size: 13))
                     .foregroundStyle(AppColors.textSecondary)
 
                 Spacer()
 
-                if viewModel.sessionStore.streak > 0 {
-                    Label("\(viewModel.sessionStore.streak)", systemImage: "flame.fill")
+                if viewModel.streak > 0 {
+                    Label("\(viewModel.streak)", systemImage: "flame.fill")
                         .font(.system(size: 15, weight: .semibold))
                         .foregroundStyle(AppColors.amber)
                 }
@@ -90,7 +88,6 @@ struct QuizView: View {
             .padding(.top, 16)
             .padding(.bottom, 8)
 
-            // Audio player
             AudioPlayerControlView(
                 audioService: env.audioService,
                 onPlayPause: { viewModel.togglePlayPause() }
@@ -100,9 +97,11 @@ struct QuizView: View {
 
             Spacer()
 
-            // Answer tiles grid
-            if let question = viewModel.sessionStore.currentQuestion {
-                LazyVGrid(columns: [GridItem(.flexible(), spacing: 8), GridItem(.flexible(), spacing: 8)], spacing: 8) {
+            if let question = viewModel.currentQuestion {
+                LazyVGrid(
+                    columns: [GridItem(.flexible(), spacing: 8), GridItem(.flexible(), spacing: 8)],
+                    spacing: 8
+                ) {
                     ForEach(Array(question.yearOptions.enumerated()), id: \.element) { index, year in
                         AnswerTileView(
                             year: year,
@@ -117,7 +116,6 @@ struct QuizView: View {
                 .padding(.horizontal, 16)
             }
 
-            // Skip button
             Button(action: { viewModel.skip() }) {
                 Text("Skip")
                     .font(.system(size: 17, weight: .semibold))

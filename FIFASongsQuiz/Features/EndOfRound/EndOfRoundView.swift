@@ -1,7 +1,8 @@
 import SwiftUI
 
 struct EndOfRoundView: View {
-    let sessionStore: SessionStore
+    let score: Int
+    let answers: [AnswerResult]
     let mode: QuizMode
     let onShare: () -> Void
     let onPlayAgain: () -> Void
@@ -9,9 +10,7 @@ struct EndOfRoundView: View {
 
     @State private var displayedScore: Int = 0
 
-    private var correctCount: Int {
-        sessionStore.answers.filter { $0.isCorrect }.count
-    }
+    private var correctCount: Int { answers.filter { $0.isCorrect }.count }
 
     private var isDaily: Bool {
         if case .daily = mode { return true }
@@ -25,7 +24,6 @@ struct EndOfRoundView: View {
             VStack(spacing: 0) {
                 Spacer()
 
-                // Score count-up
                 VStack(spacing: 8) {
                     Text("\(displayedScore)")
                         .font(.system(size: 64, weight: .bold))
@@ -33,14 +31,13 @@ struct EndOfRoundView: View {
                         .contentTransition(.numericText())
                         .animation(.easeOut(duration: 1.2), value: displayedScore)
 
-                    Text("\(correctCount) out of \(sessionStore.answers.count) correct")
+                    Text("\(correctCount) out of \(answers.count) correct")
                         .font(.system(size: 15))
                         .foregroundStyle(AppColors.textSecondary)
                 }
 
                 Spacer()
 
-                // Stubbed upgrade card
                 VStack(spacing: 8) {
                     Text("Unlock unlimited rounds")
                         .font(.system(size: 15, weight: .semibold))
@@ -59,9 +56,7 @@ struct EndOfRoundView: View {
                 .padding(.horizontal, 16)
                 .padding(.bottom, 16)
 
-                // Actions
                 VStack(spacing: 12) {
-                    // Share Result (secondary)
                     Button(action: onShare) {
                         HStack(spacing: 8) {
                             Image(systemName: "square.and.arrow.up")
@@ -75,7 +70,6 @@ struct EndOfRoundView: View {
                         .clipShape(RoundedRectangle(cornerRadius: 14))
                     }
 
-                    // Play Again — hidden for daily mode
                     if !isDaily {
                         Button(action: onPlayAgain) {
                             Text("Play Again")
@@ -88,7 +82,6 @@ struct EndOfRoundView: View {
                         }
                     }
 
-                    // Home
                     Button(action: onHome) {
                         Text("Home")
                             .font(.system(size: 17, weight: .semibold))
@@ -107,7 +100,7 @@ struct EndOfRoundView: View {
             }
         }
         .onAppear {
-            displayedScore = sessionStore.score
+            displayedScore = score
         }
     }
 }

@@ -2,7 +2,14 @@ import Foundation
 import SwiftUI
 
 @Observable @MainActor final class QuizViewModel {
-    let sessionStore = SessionStore()
+    private let sessionStore = SessionStore()
+    var score: Int { sessionStore.score }
+    var currentIndex: Int { sessionStore.currentIndex }
+    var streak: Int { sessionStore.streak }
+    var currentQuestion: QuizQuestion? { sessionStore.currentQuestion }
+    var lastAnswer: AnswerResult? { sessionStore.answers.last }
+    var roundAnswers: [AnswerResult] { sessionStore.answers }
+    var roundPeakStreak: Int { sessionStore.peakStreak }
     private(set) var selectedYear: Int? = nil
     private(set) var isAnswerRevealed = false
     private(set) var showingResult = false
