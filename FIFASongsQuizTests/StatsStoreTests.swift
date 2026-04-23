@@ -69,7 +69,7 @@ final class StatsStoreTests: XCTestCase {
     }
 
     func testResetDailyCountIfNeededNoOpsWhenDateIsToday() {
-        let today = StatsStore.todayISO()
+        let today = DateUtils.todayISO()
         defaults.set(today, forKey: "statsLastPlayDate")
         defaults.set(2, forKey: "statsRoundsPlayedToday")
         let freshStore = StatsStore(defaults: defaults)

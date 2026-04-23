@@ -43,6 +43,7 @@
 		BDC3A9C791E44B1230B592F4 /* SongRepository.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8536B2F44AEE888C2BF122FA /* SongRepository.swift */; };
 		BF14F5516884C04A9F56AC02 /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB177FD5AF5B5E49CD8E8AEF /* AppDelegate.swift */; };
 		C10E0D541DCBF6D3F611FD52 /* Constants.swift in Sources */ = {isa = PBXBuildFile; fileRef = A35EBA8BEE9E250DBB803548 /* Constants.swift */; };
+		DA7E1234BEEF001122334455 /* DateUtils.swift in Sources */ = {isa = PBXBuildFile; fileRef = DA7E5678BEEF001122334455 /* DateUtils.swift */; };
 		C1B9AE9C58453E353AB532F1 /* SongRepositoryTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 70C722674291AF749F14F6AB /* SongRepositoryTests.swift */; };
 		C48BD28A554E4FD289AE51A1 /* QuizEngine.swift in Sources */ = {isa = PBXBuildFile; fileRef = 708DFE7D2038142E52A070BB /* QuizEngine.swift */; };
 		CE02CEC124330B91C8E701F4 /* HomeView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 05A3B44501A794FB13E8610D /* HomeView.swift */; };
@@ -94,6 +95,7 @@
 		9D5D9D9E241A9FD77FCD5ED3 /* DailyChallengeServiceTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DailyChallengeServiceTests.swift; sourceTree = "<group>"; };
 		9F0590A88C90F2EE4458F386 /* WaveformView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WaveformView.swift; sourceTree = "<group>"; };
 		A35EBA8BEE9E250DBB803548 /* Constants.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Constants.swift; sourceTree = "<group>"; };
+		DA7E5678BEEF001122334455 /* DateUtils.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DateUtils.swift; sourceTree = "<group>"; };
 		B03E3A005FCBE400DB558EEB /* OnboardingView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OnboardingView.swift; sourceTree = "<group>"; };
 		B7AAFA1D65D280A4F33EFD64 /* EntitlementService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EntitlementService.swift; sourceTree = "<group>"; };
 		BB177FD5AF5B5E49CD8E8AEF /* AppDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppDelegate.swift; sourceTree = "<group>"; };
@@ -284,6 +286,7 @@
 			children = (
 				F06AF223634DC437D539260F /* AppColors.swift */,
 				A35EBA8BEE9E250DBB803548 /* Constants.swift */,
+				DA7E5678BEEF001122334455 /* DateUtils.swift */,
 				CE41E636A7188567078B4CAB /* ShareSheet.swift */,
 			);
 			path = Utilities;
@@ -456,6 +459,7 @@
 				8A9A1F325AC0C3614408722F /* AnswerResult.swift in Sources */,
 				16DFC4EF002D8FB031FB0010 /* AnswerTileView.swift in Sources */,
 				2EE134DA515479207EF0E787 /* AppColors.swift in Sources */,
+				DA7E1234BEEF001122334455 /* DateUtils.swift in Sources */,
 				BF14F5516884C04A9F56AC02 /* AppDelegate.swift in Sources */,
 				7B5E20E04F20686EE3BA4DA1 /* AppEnvironment.swift in Sources */,
 				8C10FCEFDAA3006C316668BB /* AudioPlayerControlView.swift in Sources */,

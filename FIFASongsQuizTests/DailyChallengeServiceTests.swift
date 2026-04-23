@@ -22,7 +22,7 @@ final class DailyChallengeServiceTests: XCTestCase {
     var defaults: UserDefaults!
     var mockBackend: MockBackendService!
 
-    let today = DailyChallengeService.todayISO()
+    let today = DateUtils.todayISO()
     let yesterday = "2000-01-01"
 
     override func setUp() {

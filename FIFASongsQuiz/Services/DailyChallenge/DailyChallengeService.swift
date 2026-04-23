@@ -22,7 +22,7 @@ enum DailyChallengeState: Equatable {
     }
 
     func fetchTodayChallenge() async {
-        let today = Self.todayISO()
+        let today = DateUtils.todayISO()
 
         if let cached = loadCached(), cached.date == today {
             state = .available(cached)
@@ -54,10 +54,4 @@ enum DailyChallengeState: Equatable {
         defaults.set(data, forKey: Self.cacheKey)
     }
 
-    static func todayISO() -> String {
-        let formatter = DateFormatter()
-        formatter.dateFormat = "yyyy-MM-dd"
-        formatter.timeZone = TimeZone(identifier: "UTC")
-        return formatter.string(from: Date())
-    }
 }

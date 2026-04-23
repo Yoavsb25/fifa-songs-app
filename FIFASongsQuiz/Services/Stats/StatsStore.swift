@@ -14,7 +14,7 @@ struct DailyResult: Codable, Equatable {
     private(set) var lastDailyResult: DailyResult?
 
     var hasPlayedTodaysChallenge: Bool {
-        lastDailyResult?.date == Self.todayISO()
+        lastDailyResult?.date == DateUtils.todayISO()
     }
 
     private let defaults: UserDefaults
@@ -35,7 +35,7 @@ struct DailyResult: Codable, Equatable {
     }
 
     func recordRound(score: Int, correctCount: Int, streakPeak: Int, isDaily: Bool) {
-        let today = Self.todayISO()
+        let today = DateUtils.todayISO()
         lastPlayDate = today
         defaults.set(today, forKey: Keys.lastPlayDate)
 
@@ -52,16 +52,10 @@ struct DailyResult: Codable, Equatable {
     }
 
     func resetDailyCountIfNeeded() {
-        let today = Self.todayISO()
+        let today = DateUtils.todayISO()
         guard lastPlayDate != today else { return }
         roundsPlayedToday = 0
         defaults.set(0, forKey: Keys.roundsPlayedToday)
     }
 
-    static func todayISO() -> String {
-        let formatter = DateFormatter()
-        formatter.dateFormat = "yyyy-MM-dd"
-        formatter.timeZone = TimeZone(identifier: "UTC")
-        return formatter.string(from: Date())
-    }
 }
