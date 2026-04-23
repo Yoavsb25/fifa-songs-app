@@ -53,6 +53,7 @@
 		D66377AD3C730DE45CC0F045 /* Song.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8C84D316A33BC62CD2D9B7B1 /* Song.swift */; };
 		E78FB86E274A0F27EFB7704A /* DailyChallenge.swift in Sources */ = {isa = PBXBuildFile; fileRef = 039403BF93349FC4321ACBC9 /* DailyChallenge.swift */; };
 		E98A5773DA7E76B7D2F21410 /* songs.json in Resources */ = {isa = PBXBuildFile; fileRef = DAC8711A28D0AA786C188E51 /* songs.json */; };
+		EE001122BEEF334455667788 /* PitchTunes.storekit in Resources */ = {isa = PBXBuildFile; fileRef = EE009988BEEF334455667788 /* PitchTunes.storekit */; };
 		EA5D587011F9D529024DA5AD /* SessionStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = F41BAD81846E2A3F28EC9424 /* SessionStore.swift */; };
 		FF46D3599621EE4AF1013E9B /* EntitlementService.swift in Sources */ = {isa = PBXBuildFile; fileRef = B7AAFA1D65D280A4F33EFD64 /* EntitlementService.swift */; };
 /* End PBXBuildFile section */
@@ -110,6 +111,7 @@
 		CE41E636A7188567078B4CAB /* ShareSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ShareSheet.swift; sourceTree = "<group>"; };
 		D20A37661BE28047DB34F8A3 /* AudioPlayerControlView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AudioPlayerControlView.swift; sourceTree = "<group>"; };
 		DAC8711A28D0AA786C188E51 /* songs.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = songs.json; sourceTree = "<group>"; };
+		EE009988BEEF334455667788 /* PitchTunes.storekit */ = {isa = PBXFileReference; lastKnownFileType = text; path = PitchTunes.storekit; sourceTree = "<group>"; };
 		F06AF223634DC437D539260F /* AppColors.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppColors.swift; sourceTree = "<group>"; };
 		F41BAD81846E2A3F28EC9424 /* SessionStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SessionStore.swift; sourceTree = "<group>"; };
 		F7D1272474EBEC7BD66DA1A3 /* FIFASongsQuizApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FIFASongsQuizApp.swift; sourceTree = "<group>"; };
@@ -318,6 +320,7 @@
 			isa = PBXGroup;
 			children = (
 				DAC8711A28D0AA786C188E51 /* songs.json */,
+				EE009988BEEF334455667788 /* PitchTunes.storekit */,
 			);
 			path = Resources;
 			sourceTree = "<group>";
@@ -442,6 +445,7 @@
 			files = (
 				69151CB14AF67253965ED973 /* GoogleService-Info.plist in Resources */,
 				E98A5773DA7E76B7D2F21410 /* songs.json in Resources */,
+				EE001122BEEF334455667788 /* PitchTunes.storekit in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

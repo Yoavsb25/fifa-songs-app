@@ -1,6 +1,6 @@
 import Foundation
 
-@Observable final class AppEnvironment {
+@Observable @MainActor final class AppEnvironment {
     let songRepository: SongRepository
     let audioService: AudioService
     let entitlementService: EntitlementService
