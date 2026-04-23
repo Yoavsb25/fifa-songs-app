@@ -43,13 +43,12 @@ enum HomeAction {
         era: Song.Era,
         entitlement: any EntitlementServiceProtocol,
         songRepository: any SongRepositoryProtocol
-    ) {
+    ) -> HomeAction? {
         guard entitlement.state == .premium else {
-            showPaywall = true
-            return
+            return .showPaywall
         }
-        guard !songRepository.songs(for: era).isEmpty else { return }
-        pendingMode = .decade(era)
+        guard !songRepository.songs(for: era).isEmpty else { return nil }
+        return .startQuiz(.decade(era))
     }
 
     func formattedToday() -> String {

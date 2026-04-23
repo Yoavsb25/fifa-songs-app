@@ -286,11 +286,13 @@ struct HomeView: View {
 
     private func decadeCard(era: Song.Era) -> some View {
         Button {
-            viewModel.decadeTapped(
+            if let action = viewModel.decadeTapped(
                 era: era,
                 entitlement: env.entitlementService,
                 songRepository: env.songRepository
-            )
+            ) {
+                handle(action)
+            }
         } label: {
             HStack(spacing: 14) {
                 ZStack {
