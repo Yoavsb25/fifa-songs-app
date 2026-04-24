@@ -11,25 +11,25 @@ struct HomeView: View {
         ZStack {
             AppColors.background.ignoresSafeArea()
 
-            ScrollView(showsIndicators: false) {
-                VStack(spacing: 12) {
-                    ambientHeader
-                        .padding(.bottom, 4)
+            VStack(spacing: 6) {
+                ambientHeader
+                    .padding(.bottom, 2)
 
-                    dailyChallengeCard
-                        .padding(.horizontal, 14)
+                dailyChallengeCard
+                    .padding(.horizontal, 14)
 
-                    randomCard
-                        .padding(.horizontal, 14)
+                randomCard
+                    .padding(.horizontal, 14)
 
-                    decadeSection
-                        .padding(.top, 8)
+                decadeSection
+                    .padding(.top, 4)
 
-                    statsStrip
-                        .padding(.horizontal, 14)
-                }
-                .padding(.bottom, 32)
+                statsStrip
+                    .padding(.horizontal, 14)
+
+                Spacer(minLength: 0)
             }
+            .padding(.bottom, 12)
         }
         .fullScreenCover(item: $r.activeQuiz) { mode in
             QuizView(mode: mode)
@@ -68,25 +68,25 @@ struct HomeView: View {
                 colors: [AppColors.primary.opacity(0.10), .clear],
                 center: UnitPoint(x: 0.5, y: -0.2),
                 startRadius: 0,
-                endRadius: 200
+                endRadius: 160
             )
-            .frame(height: 80)
+            .frame(height: 56)
 
-            VStack(spacing: 6) {
+            VStack(spacing: 4) {
                 Text("PITCH STAR")
-                    .font(.system(size: 10, weight: .bold))
+                    .font(.system(size: 9, weight: .bold))
                     .foregroundStyle(AppColors.primary)
                     .tracking(2.5)
 
                 Text("The FIFA Soundtrack Quiz")
-                    .font(.system(size: 28, weight: .heavy))
+                    .font(.system(size: 24, weight: .heavy))
                     .foregroundStyle(.white)
                     .tracking(-0.5)
                     .lineLimit(1)
-                    .minimumScaleFactor(0.8)
+                    .minimumScaleFactor(0.75)
             }
-            .padding(.top, 56)
-            .padding(.bottom, 20)
+            .padding(.top, 8)
+            .padding(.bottom, 6)
         }
     }
 
@@ -159,21 +159,23 @@ struct HomeView: View {
                     Spacer()
                 }
 
-                VStack(alignment: .leading, spacing: 10) {
+                VStack(alignment: .leading, spacing: 6) {
                     Text("TODAY'S CHALLENGE")
                         .font(.system(size: 9, weight: .bold))
                         .foregroundStyle(AppColors.primary)
                         .tracking(2)
 
                     Text("10 Songs. Can you place them all?")
-                        .font(.system(size: 20, weight: .heavy))
+                        .font(.system(size: 17, weight: .heavy))
                         .foregroundStyle(.white)
-                        .lineSpacing(4)
+                        .lineSpacing(2)
 
                     Text(DailyChallengeCopy.rewardDescription)
-                        .font(.system(size: 12))
+                        .font(.system(size: 10))
                         .foregroundStyle(Color.white.opacity(0.55))
-                        .lineSpacing(2)
+                        .lineSpacing(1)
+                        .lineLimit(2)
+                        .minimumScaleFactor(0.9)
                         .fixedSize(horizontal: false, vertical: true)
                         .redacted(reason: state == .loading ? .placeholder : [])
 
@@ -207,11 +209,11 @@ struct HomeView: View {
                         }
                     }
                 }
-                .padding(16)
+                .padding(12)
                 .padding(.top, 3)
             }
             .frame(maxWidth: .infinity)
-            .frame(minHeight: 200)
+            .frame(minHeight: 148)
         }
         .disabled(isUnavailable || state == .loading)
         .opacity(isUnavailable ? 0.5 : 1.0)
@@ -229,33 +231,48 @@ struct HomeView: View {
                 handle(action)
             }
         } label: {
-            HStack(spacing: 14) {
-                ZStack {
-                    RoundedRectangle(cornerRadius: 10)
+            VStack(spacing: 0) {
+                HStack(spacing: 14) {
+                    ZStack {
+                        RoundedRectangle(cornerRadius: 10)
+                            .fill(AppColors.surfaceElevated)
+                            .frame(width: 36, height: 36)
+                        Image(systemName: "shuffle")
+                            .font(.system(size: 16, weight: .semibold))
+                            .foregroundStyle(AppColors.primary)
+                    }
+
+                    VStack(alignment: .leading, spacing: 3) {
+                        Text("Play Random")
+                            .font(.system(size: 14, weight: .semibold))
+                            .foregroundStyle(.white)
+                        Text("10 random questions · any era")
+                            .font(.system(size: 11))
+                            .foregroundStyle(AppColors.textSecondary)
+                    }
+
+                    Spacer()
+
+                    Image(systemName: "chevron.right")
+                        .font(.system(size: 13, weight: .semibold))
+                        .foregroundStyle(AppColors.border)
+                }
+                .padding(.horizontal, 12)
+                .padding(.vertical, 10)
+
+                if env.entitlementService.state == .free {
+                    Rectangle()
                         .fill(AppColors.surfaceElevated)
-                        .frame(width: 36, height: 36)
-                    Image(systemName: "shuffle")
-                        .font(.system(size: 16, weight: .semibold))
-                        .foregroundStyle(AppColors.primary)
+                        .frame(height: 1)
+
+                    HStack {
+                        RoundsIndicatorView(roundsUsed: env.statsStore.roundsPlayedToday)
+                        Spacer()
+                    }
+                    .padding(.horizontal, 14)
+                    .padding(.vertical, 8)
                 }
-
-                VStack(alignment: .leading, spacing: 3) {
-                    Text("Play Random")
-                        .font(.system(size: 14, weight: .semibold))
-                        .foregroundStyle(.white)
-                    Text("10 random questions · any era")
-                        .font(.system(size: 11))
-                        .foregroundStyle(AppColors.textSecondary)
-                }
-
-                Spacer()
-
-                Image(systemName: "chevron.right")
-                    .font(.system(size: 13, weight: .semibold))
-                    .foregroundStyle(AppColors.border)
             }
-            .padding(.horizontal, 14)
-            .padding(.vertical, 14)
             .frame(maxWidth: .infinity)
             .background(AppColors.surface)
             .clipShape(RoundedRectangle(cornerRadius: 14))
@@ -269,7 +286,7 @@ struct HomeView: View {
     // MARK: - Decade Section
 
     private var decadeSection: some View {
-        VStack(alignment: .leading, spacing: 8) {
+        VStack(alignment: .leading, spacing: 4) {
             HStack {
                 Text("DECADE MODE")
                     .font(.system(size: 9, weight: .bold))
@@ -332,8 +349,8 @@ struct HomeView: View {
                         .foregroundStyle(AppColors.border)
                 }
             }
-            .padding(.horizontal, 14)
-            .padding(.vertical, 14)
+            .padding(.horizontal, 12)
+            .padding(.vertical, 10)
             .frame(maxWidth: .infinity)
             .background(AppColors.surface)
             .clipShape(RoundedRectangle(cornerRadius: 14))
@@ -374,8 +391,8 @@ struct HomeView: View {
                 valueColor: .white
             )
         }
-        .padding(.horizontal, 20)
-        .padding(.vertical, 14)
+        .padding(.horizontal, 16)
+        .padding(.vertical, 10)
         .frame(maxWidth: .infinity)
         .background(AppColors.surface)
         .clipShape(RoundedRectangle(cornerRadius: 14))
@@ -386,9 +403,9 @@ struct HomeView: View {
     }
 
     private func statColumn(value: String, label: String, valueColor: Color) -> some View {
-        VStack(spacing: 3) {
+        VStack(spacing: 2) {
             Text(value)
-                .font(.system(size: 16, weight: .bold))
+                .font(.system(size: 15, weight: .bold))
                 .foregroundStyle(valueColor)
                 .contentTransition(.numericText())
 
@@ -398,5 +415,41 @@ struct HomeView: View {
                 .tracking(0.5)
         }
         .frame(maxWidth: .infinity)
+    }
+}
+
+// MARK: - Rounds indicator (free tier)
+
+struct RoundsIndicatorView: View {
+    let roundsUsed: Int
+    private let limit = 3
+
+    private var clampedUsed: Int {
+        min(max(roundsUsed, 0), limit)
+    }
+
+    var body: some View {
+        HStack(spacing: 6) {
+            HStack(spacing: 4) {
+                ForEach(0..<limit, id: \.self) { index in
+                    Image(systemName: index < clampedUsed ? "circle.fill" : "circle")
+                        .font(.system(size: 8, weight: .bold))
+                        .foregroundStyle(dotColor(for: index))
+                }
+            }
+            Text(label)
+                .font(.system(size: 11, weight: .semibold))
+                .foregroundStyle(clampedUsed >= limit ? AppColors.primary : AppColors.textSecondary)
+        }
+    }
+
+    private func dotColor(for index: Int) -> Color {
+        if clampedUsed >= limit { return AppColors.primary }
+        // Used: solid primary; remaining: same green, softer for empty ring
+        return index < clampedUsed ? AppColors.primary : AppColors.primary.opacity(0.4)
+    }
+
+    private var label: String {
+        clampedUsed >= limit ? "Resets tomorrow" : "\(clampedUsed) of \(limit) rounds used"
     }
 }

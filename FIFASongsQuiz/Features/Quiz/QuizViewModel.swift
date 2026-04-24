@@ -86,6 +86,10 @@ import SwiftUI
     func skip() {
         cancelTimers()
         audioService?.stop()
+        if let q = sessionStore.currentQuestion,
+           let wrongYear = q.yearOptions.first(where: { $0 != q.correctYear }) {
+            _ = sessionStore.submitAnswer(wrongYear)
+        }
         advanceToNext()
     }
 

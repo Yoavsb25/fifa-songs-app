@@ -24,30 +24,26 @@ struct ResultView: View {
                     startPoint: .leading,
                     endPoint: .trailing
                 )
-                .frame(height: 4)
+                .frame(height: 3)
 
                 // Verdict banner
                 verdictBanner
 
-                Spacer()
-
                 // Album art — full width
                 albumArt
                     .overlay(alignment: .bottom) {
-                        // Bottom fade so song details float over it
                         LinearGradient(
                             colors: [.clear, AppColors.background],
                             startPoint: .top,
                             endPoint: .bottom
                         )
-                        .frame(height: 60)
+                        .frame(height: 44)
                     }
 
-                // Song details (overlap art fade)
                 songDetails
-                    .padding(.top, -8)
+                    .padding(.top, -6)
 
-                Spacer()
+                Spacer(minLength: 4)
 
                 // Next button
                 Button(action: onNext) {
@@ -55,12 +51,12 @@ struct ResultView: View {
                         .font(.system(size: 16, weight: .bold))
                         .foregroundStyle(.white)
                         .frame(maxWidth: .infinity)
-                        .frame(height: 52)
+                        .frame(height: 48)
                         .background(AppColors.primary)
-                        .clipShape(RoundedRectangle(cornerRadius: 14))
+                        .clipShape(RoundedRectangle(cornerRadius: 12))
                 }
                 .padding(.horizontal, 16)
-                .padding(.bottom, max(safeAreaBottom, 16))
+                .padding(.bottom, max(safeAreaBottom, 12))
             }
         }
         .transition(.move(edge: .bottom).combined(with: .opacity))
@@ -97,8 +93,8 @@ struct ResultView: View {
 
             Spacer()
         }
-        .padding(.horizontal, 16)
-        .padding(.vertical, 14)
+        .padding(.horizontal, 14)
+        .padding(.vertical, 10)
         .background(correctColor.opacity(0.10))
         .overlay(alignment: .bottom) {
             Rectangle()
@@ -140,49 +136,50 @@ struct ResultView: View {
                     .frame(width: 70, height: 70)
 
                 Image(systemName: "music.note")
-                    .font(.system(size: 56, weight: .medium))
+                    .font(.system(size: 48, weight: .medium))
                     .foregroundStyle(AppColors.primary.opacity(0.60))
             }
-            .frame(width: geo.size.width, height: min(geo.size.width, 200))
+            .frame(width: geo.size.width, height: min(geo.size.width, 160))
         }
         .frame(maxWidth: .infinity)
-        .frame(height: 200)
+        .frame(height: 160)
     }
 
     // MARK: - Song Details
 
     private var songDetails: some View {
-        VStack(alignment: .leading, spacing: 6) {
+        VStack(alignment: .leading, spacing: 4) {
             Text(answer.question.song.title)
-                .font(.system(size: 21, weight: .heavy))
+                .font(.system(size: 18, weight: .heavy))
                 .foregroundStyle(.white)
                 .lineLimit(2)
-                .lineSpacing(4)
+                .lineSpacing(2)
+                .minimumScaleFactor(0.9)
 
             Text(answer.question.song.artist)
-                .font(.system(size: 14, weight: .medium))
+                .font(.system(size: 13, weight: .medium))
                 .foregroundStyle(AppColors.textSecondary)
 
             // Year hero — year number first
             HStack(alignment: .lastTextBaseline, spacing: 6) {
                 Text("FIFA \(answer.question.correctYear.fifaYearLabel)")
-                    .font(.system(size: 42, weight: .heavy))
+                    .font(.system(size: 34, weight: .heavy))
                     .foregroundStyle(AppColors.amber)
                     .tracking(-1)
             }
-            .padding(.top, 14)
+            .padding(.top, 6)
 
             if let url = answer.question.song.appleMusicURL {
                 Link(destination: url) {
                     HStack(spacing: 6) {
                         Image(systemName: "apple.logo")
-                            .font(.system(size: 14, weight: .medium))
+                            .font(.system(size: 13, weight: .medium))
                         Text("Listen on Apple Music")
-                            .font(.system(size: 13, weight: .semibold))
+                            .font(.system(size: 12, weight: .semibold))
                     }
                     .foregroundStyle(.white)
-                    .padding(.horizontal, 16)
-                    .padding(.vertical, 10)
+                    .padding(.horizontal, 14)
+                    .padding(.vertical, 8)
                     .background(
                         LinearGradient(
                             colors: [
@@ -195,11 +192,11 @@ struct ResultView: View {
                     )
                     .clipShape(Capsule())
                 }
-                .padding(.top, 12)
+                .padding(.top, 6)
             }
         }
         .frame(maxWidth: .infinity, alignment: .leading)
-        .padding(.horizontal, 20)
-        .padding(.vertical, 16)
+        .padding(.horizontal, 16)
+        .padding(.vertical, 10)
     }
 }
