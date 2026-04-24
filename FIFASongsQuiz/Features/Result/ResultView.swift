@@ -2,6 +2,8 @@ import SwiftUI
 
 struct ResultView: View {
     let answer: AnswerResult
+    let safeAreaTop: CGFloat
+    let safeAreaBottom: CGFloat
     let onNext: () -> Void
 
     private var correctColor: Color {
@@ -9,10 +11,13 @@ struct ResultView: View {
     }
 
     var body: some View {
-        ZStack(alignment: .top) {
+        ZStack {
             AppColors.background.ignoresSafeArea()
 
             VStack(spacing: 0) {
+                // Push content below the status bar
+                Color.clear.frame(height: safeAreaTop)
+
                 // Top colour bar
                 LinearGradient(
                     colors: [.clear, correctColor, .clear],
@@ -51,49 +56,9 @@ struct ResultView: View {
                         .clipShape(RoundedRectangle(cornerRadius: 12))
                 }
                 .padding(.horizontal, 16)
-                .padding(.bottom, 12)
+                .padding(.bottom, max(safeAreaBottom, 12))
             }
         }
-        .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .top)
-        // #region agent log
-        .background(alignment: .top) {
-            GeometryReader { g in
-                Color.clear
-                    .onAppear {
-                        DebugIngest.log(
-                            hypothesisId: "H1_H2",
-                            location: "ResultView.swift:GeometryReader",
-                            message: "GeometryReader safeAreaInsets",
-                            data: [
-                                "top": Double(g.safeAreaInsets.top),
-                                "bottom": Double(g.safeAreaInsets.bottom),
-                                "sizeHeight": Double(g.size.height)
-                            ]
-                        )
-                    }
-            }
-        }
-        .onAppear {
-            #if canImport(UIKit)
-            let uikitKeyWindowTop: Any
-            if let t = DebugIngest.uikitKeyWindowTopInset() {
-                uikitKeyWindowTop = Double(t)
-            } else {
-                uikitKeyWindowTop = "nil"
-            }
-            #else
-            let uikitKeyWindowTop: Any = "n/a"
-            #endif
-            DebugIngest.log(
-                hypothesisId: "H1_H2_H3",
-                location: "ResultView.swift:onAppear",
-                message: "UIKit key window insets (no env safeArea; see Geometry log)",
-                data: [
-                    "uikitKeyWindowTop": uikitKeyWindowTop
-                ]
-            )
-        }
-        // #endregion
         .transition(.move(edge: .bottom).combined(with: .opacity))
     }
 

@@ -15,7 +15,6 @@
 		16DFC4EF002D8FB031FB0010 /* AnswerTileView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7CE7A5155FD4B40B7B873D69 /* AnswerTileView.swift */; };
 		204F490BFDAFFFA5BA5A7BD0 /* AudioServiceProtocol.swift in Sources */ = {isa = PBXBuildFile; fileRef = FF7909FFFB561EC656C61B4E /* AudioServiceProtocol.swift */; };
 		20E17304405FAACFA8C5280A /* PitchStar.storekit in Resources */ = {isa = PBXBuildFile; fileRef = 155DF26BAFBBCCB60BE1C023 /* PitchStar.storekit */; };
-		DB0E0001E0000F0000000F01 /* DebugIngest.swift in Sources */ = {isa = PBXBuildFile; fileRef = DB0E0001E0000F0000000F00 /* DebugIngest.swift */; };
 		2EE134DA515479207EF0E787 /* AppColors.swift in Sources */ = {isa = PBXBuildFile; fileRef = F06AF223634DC437D539260F /* AppColors.swift */; };
 		2F218E9085C2C4B2C0E57659 /* QuizEngineTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 00D49F06D0DEE7A954DA93EE /* QuizEngineTests.swift */; };
 		375BB1100FC7C96B6F039756 /* QuizMode.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8CDBDC2BFEEBF1F6E110ADAD /* QuizMode.swift */; };
@@ -138,7 +137,6 @@
 		C9F4419E802500150795A432 /* SessionStoreTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SessionStoreTests.swift; sourceTree = "<group>"; };
 		CE41E636A7188567078B4CAB /* ShareSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ShareSheet.swift; sourceTree = "<group>"; };
 		D20A37661BE28047DB34F8A3 /* AudioPlayerControlView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AudioPlayerControlView.swift; sourceTree = "<group>"; };
-		DB0E0001E0000F0000000F00 /* DebugIngest.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DebugIngest.swift; sourceTree = "<group>"; };
 		DAC8711A28D0AA786C188E51 /* songs.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = songs.json; sourceTree = "<group>"; };
 		DFD5EF80B5E0FB14ECA9A16A /* SongRepositoryProtocol.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SongRepositoryProtocol.swift; sourceTree = "<group>"; };
 		EF7683722883A489D9EC85CB /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
@@ -340,7 +338,6 @@
 		A6D5CA700BA6412336EEB222 /* Utilities */ = {
 			isa = PBXGroup;
 			children = (
-				DB0E0001E0000F0000000F00 /* DebugIngest.swift */,
 				F06AF223634DC437D539260F /* AppColors.swift */,
 				A35EBA8BEE9E250DBB803548 /* Constants.swift */,
 				10276F91B7558EDED5C37975 /* DateUtils.swift */,
@@ -558,7 +555,6 @@
 				8A9A1F325AC0C3614408722F /* AnswerResult.swift in Sources */,
 				16DFC4EF002D8FB031FB0010 /* AnswerTileView.swift in Sources */,
 				2EE134DA515479207EF0E787 /* AppColors.swift in Sources */,
-				DB0E0001E0000F0000000F01 /* DebugIngest.swift in Sources */,
 				BF14F5516884C04A9F56AC02 /* AppDelegate.swift in Sources */,
 				7B5E20E04F20686EE3BA4DA1 /* AppEnvironment.swift in Sources */,
 				8C10FCEFDAA3006C316668BB /* AudioPlayerControlView.swift in Sources */,
