@@ -7,6 +7,8 @@ import StoreKit
     private let productIDs = ProductIDs.all
     private let defaults: UserDefaults
     private var hasActiveStoreKitEntitlement = false
+    /// `init(initialState:)` only — keeps that state; `refreshEntitlement()` and scene-activation in the app will not clear it. Use the default init for real StoreKit.
+    private var pinsStateForLocalTesting: Bool = false
 
     nonisolated(unsafe) private var transactionListenerTask: Task<Void, Never>?
 
@@ -22,10 +24,11 @@ import StoreKit
         Task { await self.refreshEntitlement() }
     }
 
-    /// Test helper: fixed entitlement, no background refresh or local promo load.
+    /// Test helper: fixed entitlement, no background refresh or local promo load. State is not overwritten by `refreshEntitlement` (e.g. when the app becomes active).
     init(initialState: EntitlementState) {
         self.defaults = .standard
         state = initialState
+        pinsStateForLocalTesting = true
     }
 
     deinit {
@@ -64,6 +67,7 @@ import StoreKit
     }
 
     func refreshEntitlement() async {
+        if pinsStateForLocalTesting { return }
         hasActiveStoreKitEntitlement = false
         for await result in Transaction.currentEntitlements {
             if case .verified(let transaction) = result,

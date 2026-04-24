@@ -51,6 +51,13 @@ final class EntitlementServiceTests: XCTestCase {
         XCTAssertTrue(service.canStartRound(roundsPlayedToday: 100))
     }
 
+    /// `init(initialState:)` is used for local testing; app scene activation calls `refreshEntitlement()` and must not clear this.
+    func testInitialStatePremiumSurvivesRefresh() async {
+        let service = EntitlementService(initialState: .premium)
+        await service.refreshEntitlement()
+        XCTAssertEqual(service.state, .premium)
+    }
+
     // MARK: - State transitions via initialState
 
     func testFreeStateBlocksAtLimit() {

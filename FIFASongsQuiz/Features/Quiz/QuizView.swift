@@ -57,16 +57,34 @@ struct QuizView: View {
             env.audioService.stop()
         }
         .overlay {
-            GeometryReader { geo in
-                if viewModel.showingResult, let lastAnswer = viewModel.lastAnswer {
-                    ResultView(
-                        answer: lastAnswer,
-                        safeAreaTop: geo.safeAreaInsets.top,
-                        safeAreaBottom: geo.safeAreaInsets.bottom,
-                        onNext: { viewModel.advanceToNext() }
+            if viewModel.showingResult, let lastAnswer = viewModel.lastAnswer {
+                ResultView(
+                    answer: lastAnswer,
+                    onNext: { viewModel.advanceToNext() }
+                )
+                .frame(maxWidth: .infinity, maxHeight: .infinity)
+                // #region agent log
+                .onAppear {
+                    #if canImport(UIKit)
+                    let uikitKeyWindowTop: Any
+                    if let t = DebugIngest.uikitKeyWindowTopInset() {
+                        uikitKeyWindowTop = Double(t)
+                    } else {
+                        uikitKeyWindowTop = "nil"
+                    }
+                    #else
+                    let uikitKeyWindowTop: Any = "n/a"
+                    #endif
+                    DebugIngest.log(
+                        hypothesisId: "H3_H4",
+                        location: "QuizView.swift:overlay+ResultView",
+                        message: "UIKit at overlay (compare to ResultView GeometryReader)",
+                        data: [
+                            "uikitKeyWindowTop": uikitKeyWindowTop
+                        ]
                     )
-                    .ignoresSafeArea()
                 }
+                // #endregion
             }
         }
         .animation(.spring(duration: 0.35), value: viewModel.showingResult)
