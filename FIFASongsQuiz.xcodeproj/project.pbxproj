@@ -15,6 +15,7 @@
 		16DFC4EF002D8FB031FB0010 /* AnswerTileView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7CE7A5155FD4B40B7B873D69 /* AnswerTileView.swift */; };
 		204F490BFDAFFFA5BA5A7BD0 /* AudioServiceProtocol.swift in Sources */ = {isa = PBXBuildFile; fileRef = FF7909FFFB561EC656C61B4E /* AudioServiceProtocol.swift */; };
 		20E17304405FAACFA8C5280A /* PitchStar.storekit in Resources */ = {isa = PBXBuildFile; fileRef = 155DF26BAFBBCCB60BE1C023 /* PitchStar.storekit */; };
+		AABBCC112233445566778899 /* PitchStar.storekit in Resources */ = {isa = PBXBuildFile; fileRef = 155DF26BAFBBCCB60BE1C023 /* PitchStar.storekit */; };
 		2EE134DA515479207EF0E787 /* AppColors.swift in Sources */ = {isa = PBXBuildFile; fileRef = F06AF223634DC437D539260F /* AppColors.swift */; };
 		2F218E9085C2C4B2C0E57659 /* QuizEngineTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 00D49F06D0DEE7A954DA93EE /* QuizEngineTests.swift */; };
 		375BB1100FC7C96B6F039756 /* QuizMode.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8CDBDC2BFEEBF1F6E110ADAD /* QuizMode.swift */; };
@@ -470,6 +471,7 @@
 			buildConfigurationList = A8AED199078D91EED5F93B35 /* Build configuration list for PBXNativeTarget "FIFASongsQuizTests" */;
 			buildPhases = (
 				007FEC1D62EDE2EA3E625FAF /* Sources */,
+				DDEEFF001122334455667788 /* Resources */,
 			);
 			buildRules = (
 			);
@@ -525,6 +527,14 @@
 				69151CB14AF67253965ED973 /* GoogleService-Info.plist in Resources */,
 				20E17304405FAACFA8C5280A /* PitchStar.storekit in Resources */,
 				E98A5773DA7E76B7D2F21410 /* songs.json in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		DDEEFF001122334455667788 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				AABBCC112233445566778899 /* PitchStar.storekit in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

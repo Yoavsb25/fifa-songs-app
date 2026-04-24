@@ -1,5 +1,6 @@
 import Foundation
 import StoreKit
+import UIKit
 
 @Observable @MainActor final class EntitlementService: EntitlementServiceProtocol {
     private(set) var state: EntitlementState = .free
@@ -47,7 +48,14 @@ import StoreKit
     }
 
     func purchase(_ product: Product) async throws -> Bool {
-        let result = try await product.purchase()
+        let scene = UIApplication.shared.connectedScenes
+            .first(where: { $0.activationState == .foregroundActive }) as? UIWindowScene
+        let result: Product.PurchaseResult
+        if let scene {
+            result = try await product.purchase(confirmIn: scene)
+        } else {
+            result = try await product.purchase()
+        }
         switch result {
         case .success(let verification):
             let transaction = try checkVerified(verification)

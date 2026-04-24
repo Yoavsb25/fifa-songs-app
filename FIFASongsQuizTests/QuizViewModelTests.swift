@@ -66,6 +66,10 @@ private final class MockSongRepository: SongRepositoryProtocol {
         return ids.compactMap { lookup[$0] }
     }
 
+    func songs(for era: Song.Era) -> [Song] {
+        allSongs.filter { $0.era == era }
+    }
+
     static func defaultSongs() -> [Song] {
         (2000...2020).map { year in
             Song(

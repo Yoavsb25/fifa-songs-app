@@ -65,6 +65,7 @@ struct QuizView: View {
                         safeAreaBottom: geo.safeAreaInsets.bottom,
                         onNext: { viewModel.advanceToNext() }
                     )
+                    .frame(width: geo.size.width, height: geo.size.height)
                     .ignoresSafeArea()
                 }
             }

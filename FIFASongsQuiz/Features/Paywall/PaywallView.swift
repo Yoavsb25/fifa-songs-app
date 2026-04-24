@@ -218,8 +218,8 @@ struct PaywallView: View {
                 ZStack {
                     Text("Subscribe")
                         .font(.system(size: 17, weight: .semibold))
-                        .foregroundStyle(viewModel.isPurchasing ? .clear : .white)
-                    if viewModel.isPurchasing {
+                        .foregroundStyle((viewModel.isPurchasing || viewModel.isLoadingProducts) ? .clear : .white)
+                    if viewModel.isPurchasing || viewModel.isLoadingProducts {
                         ProgressView()
                             .tint(.white)
                     }
@@ -229,7 +229,7 @@ struct PaywallView: View {
                 .background(AppColors.primary)
                 .clipShape(RoundedRectangle(cornerRadius: 14))
             }
-            .disabled(viewModel.isPurchasing || viewModel.isRestoring || viewModel.selectedProduct == nil)
+            .disabled(viewModel.isPurchasing || viewModel.isRestoring || viewModel.isLoadingProducts || viewModel.selectedProduct == nil)
 
             Button {
                 Task { await viewModel.restore() }

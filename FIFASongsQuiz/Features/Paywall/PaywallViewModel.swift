@@ -4,6 +4,7 @@ import StoreKit
 @Observable @MainActor final class PaywallViewModel {
     private(set) var products: [Product] = []
     var selectedProductID: String = ProductIDs.yearly
+    private(set) var isLoadingProducts = false
     private(set) var isPurchasing = false
     private(set) var isRestoring = false
     private(set) var purchaseSuccess = false
@@ -28,11 +29,17 @@ import StoreKit
     }
 
     func load() async {
+        isLoadingProducts = true
+        errorMessage = nil
         do {
             products = try await entitlementService.loadProducts()
+            if products.isEmpty {
+                errorMessage = "Couldn't load products. Check your connection."
+            }
         } catch {
             errorMessage = "Couldn't load products. Check your connection."
         }
+        isLoadingProducts = false
     }
 
     func purchase() async {

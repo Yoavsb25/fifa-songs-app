@@ -15,171 +15,163 @@ struct ResultView: View {
             AppColors.background.ignoresSafeArea()
 
             VStack(spacing: 0) {
-                // Push content below the status bar
                 Color.clear.frame(height: safeAreaTop)
 
-                // Top colour bar
-                LinearGradient(
-                    colors: [.clear, correctColor, .clear],
-                    startPoint: .leading,
-                    endPoint: .trailing
-                )
-                .frame(height: 3)
-
-                // Verdict banner
-                verdictBanner
-
-                // Album art — full width
-                albumArt
-                    .overlay(alignment: .bottom) {
-                        LinearGradient(
-                            colors: [.clear, AppColors.background],
-                            startPoint: .top,
-                            endPoint: .bottom
-                        )
-                        .frame(height: 44)
+                ScrollView(.vertical, showsIndicators: false) {
+                    VStack(alignment: .leading, spacing: 16) {
+                        verdictCard
+                        albumArtCard
+                        songMetadataCard
                     }
-
-                songDetails
-                    .padding(.top, -6)
-
-                Spacer(minLength: 4)
-
-                // Next button
-                Button(action: onNext) {
-                    Text("Next →")
-                        .font(.system(size: 16, weight: .bold))
-                        .foregroundStyle(.white)
-                        .frame(maxWidth: .infinity)
-                        .frame(height: 48)
-                        .background(AppColors.primary)
-                        .clipShape(RoundedRectangle(cornerRadius: 12))
+                    .padding(.horizontal, 16)
+                    .padding(.top, 8)
+                    .padding(.bottom, 12)
                 }
-                .padding(.horizontal, 16)
-                .padding(.bottom, max(safeAreaBottom, 12))
+                .frame(maxWidth: .infinity, maxHeight: .infinity)
+
+                bottomActions
             }
         }
+        .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .top)
         .transition(.move(edge: .bottom).combined(with: .opacity))
     }
 
-    // MARK: - Verdict Banner
+    // MARK: - Verdict
 
-    private var verdictBanner: some View {
-        HStack(spacing: 12) {
+    private var verdictCard: some View {
+        HStack(alignment: .center, spacing: 12) {
+            RoundedRectangle(cornerRadius: 2)
+                .fill(correctColor)
+                .frame(width: 4)
+
             ZStack {
                 Circle()
                     .fill(correctColor)
-                    .frame(width: 28, height: 28)
+                    .frame(width: 32, height: 32)
                 Image(systemName: answer.isCorrect ? "checkmark" : "xmark")
-                    .font(.system(size: 14, weight: .bold))
+                    .font(.system(size: 15, weight: .bold))
                     .foregroundStyle(.white)
             }
 
-            VStack(alignment: .leading, spacing: 2) {
+            VStack(alignment: .leading, spacing: 3) {
                 Text(answer.isCorrect ? "Correct!" : "Wrong")
-                    .font(.system(size: 15, weight: .bold))
+                    .font(.system(size: 16, weight: .bold))
                     .foregroundStyle(correctColor)
 
                 if answer.isCorrect {
                     Text("+ 100 pts")
-                        .font(.system(size: 11))
+                        .font(.system(size: 12))
                         .foregroundStyle(AppColors.textSecondary)
                 } else {
                     Text("You guessed FIFA \(answer.selectedYear.fifaYearLabel) · streak broken")
-                        .font(.system(size: 11))
+                        .font(.system(size: 12))
                         .foregroundStyle(AppColors.textSecondary)
+                        .fixedSize(horizontal: false, vertical: true)
                 }
             }
 
-            Spacer()
+            Spacer(minLength: 0)
         }
-        .padding(.horizontal, 14)
-        .padding(.vertical, 10)
-        .background(correctColor.opacity(0.10))
-        .overlay(alignment: .bottom) {
-            Rectangle()
-                .fill(correctColor.opacity(0.20))
-                .frame(height: 1)
-        }
+        .padding(.leading, 12)
+        .padding(.trailing, 14)
+        .padding(.vertical, 12)
+        .background(AppColors.surface)
+        .clipShape(RoundedRectangle(cornerRadius: 14))
+        .overlay(
+            RoundedRectangle(cornerRadius: 14)
+                .stroke(AppColors.border, lineWidth: 1)
+        )
     }
 
-    // MARK: - Album Art
+    // MARK: - Album art
 
-    private var albumArt: some View {
-        GeometryReader { geo in
-            ZStack {
-                LinearGradient(
-                    colors: [
-                        Color(red: 0.039, green: 0.165, blue: 0.078),
-                        Color(red: 0.020, green: 0.082, blue: 0.031)
-                    ],
-                    startPoint: .topLeading,
-                    endPoint: .bottomTrailing
-                )
+    private var albumArtCard: some View {
+        ZStack {
+            LinearGradient(
+                colors: [
+                    Color(red: 0.039, green: 0.165, blue: 0.078),
+                    Color(red: 0.020, green: 0.082, blue: 0.031)
+                ],
+                startPoint: .topLeading,
+                endPoint: .bottomTrailing
+            )
 
-                RadialGradient(
-                    colors: [AppColors.primary.opacity(0.15), .clear],
-                    center: .center,
-                    startRadius: 0,
-                    endRadius: 120
-                )
+            RadialGradient(
+                colors: [AppColors.primary.opacity(0.18), .clear],
+                center: .center,
+                startRadius: 0,
+                endRadius: 140
+            )
 
-                // Concentric circle rings
-                Circle()
-                    .stroke(AppColors.primary.opacity(0.08), lineWidth: 1)
-                    .frame(width: 220, height: 220)
-                Circle()
-                    .stroke(AppColors.primary.opacity(0.10), lineWidth: 1)
-                    .frame(width: 140, height: 140)
-                Circle()
-                    .stroke(AppColors.primary.opacity(0.12), lineWidth: 1)
-                    .frame(width: 70, height: 70)
+            Circle()
+                .stroke(AppColors.primary.opacity(0.08), lineWidth: 1)
+                .frame(width: 220, height: 220)
+            Circle()
+                .stroke(AppColors.primary.opacity(0.10), lineWidth: 1)
+                .frame(width: 140, height: 140)
+            Circle()
+                .stroke(AppColors.primary.opacity(0.12), lineWidth: 1)
+                .frame(width: 70, height: 70)
 
-                Image(systemName: "music.note")
-                    .font(.system(size: 48, weight: .medium))
-                    .foregroundStyle(AppColors.primary.opacity(0.60))
-            }
-            .frame(width: geo.size.width, height: min(geo.size.width, 160))
+            Image(systemName: "music.note")
+                .font(.system(size: 48, weight: .medium))
+                .foregroundStyle(AppColors.primary.opacity(0.60))
         }
         .frame(maxWidth: .infinity)
-        .frame(height: 160)
+        .aspectRatio(4 / 3, contentMode: .fit)
+        .clipShape(RoundedRectangle(cornerRadius: 16))
+        .overlay(
+            RoundedRectangle(cornerRadius: 16)
+                .stroke(AppColors.border.opacity(0.6), lineWidth: 1)
+        )
     }
 
-    // MARK: - Song Details
+    // MARK: - Song metadata
 
-    private var songDetails: some View {
-        VStack(alignment: .leading, spacing: 4) {
+    private var songMetadataCard: some View {
+        VStack(alignment: .leading, spacing: 6) {
             Text(answer.question.song.title)
                 .font(.system(size: 18, weight: .heavy))
                 .foregroundStyle(.white)
-                .lineLimit(2)
+                .lineLimit(3)
                 .lineSpacing(2)
                 .minimumScaleFactor(0.9)
 
             Text(answer.question.song.artist)
-                .font(.system(size: 13, weight: .medium))
+                .font(.system(size: 14, weight: .medium))
                 .foregroundStyle(AppColors.textSecondary)
 
-            // Year hero — year number first
-            HStack(alignment: .lastTextBaseline, spacing: 6) {
-                Text("FIFA \(answer.question.correctYear.fifaYearLabel)")
-                    .font(.system(size: 34, weight: .heavy))
-                    .foregroundStyle(AppColors.amber)
-                    .tracking(-1)
-            }
-            .padding(.top, 6)
+            Text("FIFA \(answer.question.correctYear.fifaYearLabel)")
+                .font(.system(size: 32, weight: .heavy))
+                .foregroundStyle(AppColors.amber)
+                .tracking(-1)
+                .padding(.top, 4)
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .padding(14)
+        .background(AppColors.surface)
+        .clipShape(RoundedRectangle(cornerRadius: 14))
+        .overlay(
+            RoundedRectangle(cornerRadius: 14)
+                .stroke(AppColors.border, lineWidth: 1)
+        )
+    }
 
+    // MARK: - Bottom actions
+
+    private var bottomActions: some View {
+        VStack(spacing: 10) {
             if let url = answer.question.song.appleMusicURL {
                 Link(destination: url) {
-                    HStack(spacing: 6) {
+                    HStack(spacing: 8) {
                         Image(systemName: "apple.logo")
-                            .font(.system(size: 13, weight: .medium))
+                            .font(.system(size: 15, weight: .medium))
                         Text("Listen on Apple Music")
-                            .font(.system(size: 12, weight: .semibold))
+                            .font(.system(size: 14, weight: .semibold))
                     }
                     .foregroundStyle(.white)
-                    .padding(.horizontal, 14)
-                    .padding(.vertical, 8)
+                    .frame(maxWidth: .infinity)
+                    .frame(minHeight: 48)
                     .background(
                         LinearGradient(
                             colors: [
@@ -190,13 +182,28 @@ struct ResultView: View {
                             endPoint: .trailing
                         )
                     )
-                    .clipShape(Capsule())
+                    .clipShape(RoundedRectangle(cornerRadius: 12))
                 }
-                .padding(.top, 6)
+            }
+
+            Button(action: onNext) {
+                Text("Next →")
+                    .font(.system(size: 16, weight: .bold))
+                    .foregroundStyle(.white)
+                    .frame(maxWidth: .infinity)
+                    .frame(minHeight: 48)
+                    .background(AppColors.primary)
+                    .clipShape(RoundedRectangle(cornerRadius: 12))
             }
         }
-        .frame(maxWidth: .infinity, alignment: .leading)
         .padding(.horizontal, 16)
-        .padding(.vertical, 10)
+        .padding(.top, 8)
+        .padding(.bottom, max(safeAreaBottom, 12))
+        .background(AppColors.background)
+        .overlay(alignment: .top) {
+            Rectangle()
+                .fill(AppColors.border.opacity(0.45))
+                .frame(height: 1)
+        }
     }
 }

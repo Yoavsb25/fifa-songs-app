@@ -90,12 +90,12 @@ final class StatsStoreTests: XCTestCase {
     }
 
     func testDayStreakStartsAtOneForFirstPlay() {
-        store.recordRound(score: 100, correctCount: 2, streakPeak: 1, isDaily: false)
+        store.recordRound(score: 100, correctCount: 2, streakPeak: 1, isDaily: false, eraAnswers: [])
         XCTAssertEqual(store.currentDayStreak, 1)
     }
 
     func testPersistedStateReloadsCorrectly() {
-        store.recordRound(score: 500, correctCount: 10, streakPeak: 5, isDaily: false)
+        store.recordRound(score: 500, correctCount: 10, streakPeak: 5, isDaily: false, eraAnswers: [])
         let reloaded = StatsStore(defaults: defaults)
         XCTAssertEqual(reloaded.totalScore, 500)
         XCTAssertEqual(reloaded.totalRoundsEver, 1)

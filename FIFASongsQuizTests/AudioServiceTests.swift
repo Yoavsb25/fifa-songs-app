@@ -1,7 +1,7 @@
 import XCTest
 @testable import FIFASongsQuiz
 
-final class AudioServiceTests: XCTestCase {
+@MainActor final class AudioServiceTests: XCTestCase {
 
     func testInitialStateIsIdle() {
         let service = AudioService()
