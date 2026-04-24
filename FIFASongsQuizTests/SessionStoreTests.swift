@@ -112,4 +112,59 @@ final class SessionStoreTests: XCTestCase {
         XCTAssertEqual(store.answers.count, 2)
         XCTAssertFalse(store.answers[1].isCorrect)
     }
+
+    func testSubmitCorrectAnswerSetsPointsEarned() {
+        let song = Song(id: "s1", title: "T", artist: "A", fifaYears: [2007],
+                        previewURL: "https://example.com/1.m4a",
+                        appleMusicID: nil, spotifyID: nil, era: .golden)
+        let question = QuizQuestion(song: song, yearOptions: [2005, 2006, 2007, 2008], correctYear: 2007)
+        let store = SessionStore()
+        store.load(QuizSession(questions: [question], startedAt: Date()))
+
+        store.submitAnswer(2007)
+
+        XCTAssertEqual(store.answers[0].pointsEarned, 100)
+    }
+
+    func testSubmitWrongAnswerSetsZeroPointsEarned() {
+        let song = Song(id: "s1", title: "T", artist: "A", fifaYears: [2007],
+                        previewURL: "https://example.com/1.m4a",
+                        appleMusicID: nil, spotifyID: nil, era: .golden)
+        let question = QuizQuestion(song: song, yearOptions: [2005, 2006, 2007, 2008], correctYear: 2007)
+        let store = SessionStore()
+        store.load(QuizSession(questions: [question], startedAt: Date()))
+
+        store.submitAnswer(2006)
+
+        XCTAssertEqual(store.answers[0].pointsEarned, 0)
+        XCTAssertEqual(store.score, 0)
+    }
+
+    func testStreakBonusCapsAtFiveMultiplier() {
+        let songs = (1...6).map { i -> Song in
+            Song(id: "s\(i)", title: "T\(i)", artist: "A", fifaYears: [2000 + i],
+                 previewURL: "https://example.com/\(i).m4a",
+                 appleMusicID: nil, spotifyID: nil, era: .golden)
+        }
+        let questions = songs.map { s -> QuizQuestion in
+            let y = s.fifaYears[0]
+            return QuizQuestion(song: s, yearOptions: [y, y + 10, y + 20, y + 30], correctYear: y)
+        }
+        let store = SessionStore()
+        store.load(QuizSession(questions: questions, startedAt: Date()))
+
+        for i in 0..<6 {
+            store.submitAnswer(questions[i].correctYear)
+            store.advance()
+        }
+
+        // streak 1→100, 2→200, 3→300, 4→400, 5→500, 6→capped at 500
+        XCTAssertEqual(store.answers[0].pointsEarned, 100)
+        XCTAssertEqual(store.answers[1].pointsEarned, 200)
+        XCTAssertEqual(store.answers[2].pointsEarned, 300)
+        XCTAssertEqual(store.answers[3].pointsEarned, 400)
+        XCTAssertEqual(store.answers[4].pointsEarned, 500)
+        XCTAssertEqual(store.answers[5].pointsEarned, 500, "Streak bonus must cap at 5× (500 pts)")
+        XCTAssertEqual(store.score, 2000)
+    }
 }

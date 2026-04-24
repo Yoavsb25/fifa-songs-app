@@ -10,8 +10,8 @@ final class SongRepositoryTests: XCTestCase {
         repo = SongRepository()
     }
 
-    func testLoads200Songs() {
-        XCTAssertEqual(repo.allSongs.count, 200)
+    func testLoadsSongsFromCatalogue() {
+        XCTAssertEqual(repo.allSongs.count, 856)
     }
 
     func testAllSongsHaveRequiredFields() {
@@ -32,9 +32,9 @@ final class SongRepositoryTests: XCTestCase {
         let early  = repo.allSongs.filter { $0.era == .early  }.count
         let golden = repo.allSongs.filter { $0.era == .golden }.count
         let modern = repo.allSongs.filter { $0.era == .modern }.count
-        XCTAssertEqual(early,  56)
-        XCTAssertEqual(golden, 81)
-        XCTAssertEqual(modern, 63)
+        XCTAssertEqual(early,  139)
+        XCTAssertEqual(golden, 467)
+        XCTAssertEqual(modern, 250)
     }
 
     func testPremiumEntitlementReturnsAllPlayableSongs() {

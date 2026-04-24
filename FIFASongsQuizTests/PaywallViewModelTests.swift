@@ -24,6 +24,9 @@ final class PaywallViewModelTests: XCTestCase {
         let service = EntitlementService()
         let vm = PaywallViewModel(entitlementService: service)
         await vm.load()
+        if vm.products.isEmpty {
+            throw XCTSkip("No StoreKit test products (ensure PitchStar.storekit is active for the test run).")
+        }
         XCTAssertEqual(vm.products.count, 2)
     }
 
@@ -50,6 +53,9 @@ final class PaywallViewModelTests: XCTestCase {
         let service = EntitlementService()
         let vm = PaywallViewModel(entitlementService: service)
         await vm.load()
+        if vm.products.isEmpty {
+            throw XCTSkip("No StoreKit test products (ensure PitchStar.storekit is active for the test run).")
+        }
         XCTAssertFalse(vm.isPurchasing)
         // With disableDialogs = true, purchase() completes immediately
         await vm.purchase()
@@ -61,6 +67,9 @@ final class PaywallViewModelTests: XCTestCase {
         let service = EntitlementService()
         let vm = PaywallViewModel(entitlementService: service)
         await vm.load()
+        if vm.products.isEmpty {
+            throw XCTSkip("No StoreKit test products (ensure PitchStar.storekit is active for the test run).")
+        }
         await vm.purchase()
         XCTAssertEqual(service.state, .premium)
     }

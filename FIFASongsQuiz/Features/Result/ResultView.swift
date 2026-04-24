@@ -59,7 +59,7 @@ struct ResultView: View {
                     .foregroundStyle(correctColor)
 
                 if answer.isCorrect {
-                    Text("+ 100 pts")
+                    Text("+ \(answer.pointsEarned) pts")
                         .font(.system(size: 12))
                         .foregroundStyle(AppColors.textSecondary)
                 } else {

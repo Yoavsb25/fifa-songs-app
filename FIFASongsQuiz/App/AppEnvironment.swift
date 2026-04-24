@@ -1,4 +1,5 @@
 import Foundation
+import SwiftData
 
 @Observable @MainActor final class AppEnvironment {
     let songRepository: any SongRepositoryProtocol
@@ -7,13 +8,17 @@ import Foundation
     let dailyChallengeService: any DailyChallengeServiceProtocol
     let statsStore: any StatsStoreProtocol
 
+    static let modelContainer: ModelContainer = {
+        try! ModelContainer(for: RoundRecord.self)
+    }()
+
     init() {
+        let context = AppEnvironment.modelContainer.mainContext
         self.songRepository = SongRepository()
         self.audioService = AudioService()
         self.entitlementService = EntitlementService()
         self.dailyChallengeService = DailyChallengeService()
-        self.statsStore = StatsStore()
-        self.statsStore.resetDailyCountIfNeeded()
+        self.statsStore = StatsStore(modelContext: context)
     }
 
     init(

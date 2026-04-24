@@ -93,6 +93,7 @@ private final class MockStatsStore: StatsStoreProtocol {
     var totalSongsHeard: Int = 0
     var eraCorrect: [String: Int] = [:]
     var eraTotal: [String: Int] = [:]
+    var roundHistory: [RoundSummary] = []
 
     private(set) var recordRoundCalls: [(score: Int, correctCount: Int, streakPeak: Int, isDaily: Bool)] = []
 
@@ -131,6 +132,13 @@ final class QuizViewModelTests: XCTestCase {
 
     // MARK: - ViewModel State Machine
 
+    /// `playCurrentSong()` schedules `audio.play` on a `Task`; yield so async work runs before assertions.
+    private func drainMainActorForPlay() {
+        let exp = expectation(description: "play task")
+        DispatchQueue.main.async { exp.fulfill() }
+        wait(for: [exp], timeout: 1.0)
+    }
+
     private func makeSUT(mode: QuizMode = .random) -> (QuizViewModel, MockAudioService, MockSongRepository, MockStatsStore) {
         let vm = QuizViewModel(mode: mode)
         let audio = MockAudioService()
@@ -142,6 +150,7 @@ final class QuizViewModelTests: XCTestCase {
             songRepository: repo, audioService: audio, statsStore: stats,
             entitlementService: ent, entitlementState: .premium
         )
+        drainMainActorForPlay()
         return (vm, audio, repo, stats)
     }
 
@@ -184,6 +193,7 @@ final class QuizViewModelTests: XCTestCase {
             songRepository: repo, audioService: audio, statsStore: stats,
             entitlementService: ent, entitlementState: .premium
         )
+        drainMainActorForPlay()
 
         XCTAssertNotNil(vm.currentQuestion)
         XCTAssertEqual(audio.playCallCount, 1)
@@ -200,10 +210,12 @@ final class QuizViewModelTests: XCTestCase {
             songRepository: repo, audioService: audio, statsStore: stats,
             entitlementService: ent, entitlementState: .free
         )
+        drainMainActorForPlay()
         vm.start(
             songRepository: repo, audioService: audio, statsStore: stats,
             entitlementService: ent, entitlementState: .free
         )
+        drainMainActorForPlay()
 
         XCTAssertEqual(audio.playCallCount, 1, "Second start() should be ignored")
     }
@@ -274,21 +286,25 @@ final class QuizViewModelTests: XCTestCase {
     }
 
     func testDailyModeRecordedAsDaily() {
-        let challenge = DailyChallenge(date: "2026-04-23", songIDs: [], version: 1)
+        let songs = Array(MockSongRepository.defaultSongs().prefix(10))
+        let challenge = DailyChallenge(
+            date: "2026-04-23",
+            songIDs: songs.map(\.id),
+            version: 1
+        )
         let vm = QuizViewModel(mode: .daily(challenge))
         let audio = MockAudioService()
         let repo = MockSongRepository()
         let stats = MockStatsStore()
         let ent = MockEntitlementService()
         ent.state = .premium
-
-        let songs = MockSongRepository.defaultSongs().prefix(10)
-        repo.allSongs = Array(songs)
+        repo.allSongs = songs
 
         vm.start(
             songRepository: repo, audioService: audio, statsStore: stats,
             entitlementService: ent, entitlementState: .premium
         )
+        drainMainActorForPlay()
         for _ in 0..<10 {
             vm.skip()
         }
@@ -296,24 +312,29 @@ final class QuizViewModelTests: XCTestCase {
         XCTAssertTrue(stats.recordRoundCalls[0].isDaily)
     }
 
-    func testDailyWithSkipsDoesNotRequestPromoGrant() async {
-        let challenge = DailyChallenge(date: "2026-04-23", songIDs: [], version: 1)
+    func testDailyWithSkipsDoesNotRequestPromoGrant() async throws {
+        let songs = Array(MockSongRepository.defaultSongs().prefix(10))
+        let challenge = DailyChallenge(
+            date: "2026-04-23",
+            songIDs: songs.map(\.id),
+            version: 1
+        )
         let vm = QuizViewModel(mode: .daily(challenge))
         let audio = MockAudioService()
         let repo = MockSongRepository()
         let stats = MockStatsStore()
         let ent = MockEntitlementService()
         ent.state = .premium
-        let songs = MockSongRepository.defaultSongs().prefix(10)
-        repo.allSongs = Array(songs)
+        repo.allSongs = songs
         vm.start(
             songRepository: repo, audioService: audio, statsStore: stats,
             entitlementService: ent, entitlementState: .premium
         )
+        try await Task.sleep(for: .milliseconds(50))
         for _ in 0..<10 {
             vm.skip()
         }
-        try? await Task.sleep(for: .milliseconds(300))
+        try await Task.sleep(for: .milliseconds(300))
         XCTAssertEqual(ent.grantDailyPerfectCallCount, 0)
     }
 
@@ -322,5 +343,15 @@ final class QuizViewModelTests: XCTestCase {
         audio.playbackState = .playing
         vm.togglePlayPause()
         XCTAssertEqual(audio.pauseCallCount, 1)
+    }
+
+    func testTogglePlayPauseResumesWhenPaused() {
+        let (vm, audio, _, _) = makeSUT()
+        // makeSUT calls start() → playCurrentSong() → playCallCount = 1
+        audio.playbackState = .paused
+        vm.togglePlayPause()
+        drainMainActorForPlay()
+        XCTAssertEqual(audio.playCallCount, 2,
+            "togglePlayPause must call play() to resume when audio is paused")
     }
 }

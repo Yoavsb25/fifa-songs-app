@@ -32,3 +32,8 @@ enum DailyChallengeCopy {
     /// Onboarding feature blurb
     static let onboardingSubtitle = "10 new songs each day — a perfect score earns 1 day of Premium"
 }
+
+enum PaywallStrings {
+    static let loadError = "Couldn't load products. Check your connection."
+    static let purchaseError = "Purchase failed. Please try again."
+}

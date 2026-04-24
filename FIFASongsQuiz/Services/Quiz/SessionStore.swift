@@ -19,14 +19,17 @@ import Foundation
     func submitAnswer(_ year: Int) -> Bool {
         guard let question = currentQuestion else { return false }
         let isCorrect = year == question.correctYear
-        answers.append(AnswerResult(question: question, selectedYear: year))
+        let points: Int
         if isCorrect {
             streak += 1
             peakStreak = max(peakStreak, streak)
-            score += 100 * min(streak, 5)
+            points = 100 * min(streak, 5)
+            score += points
         } else {
             streak = 0
+            points = 0
         }
+        answers.append(AnswerResult(question: question, selectedYear: year, pointsEarned: points))
         return isCorrect
     }
 

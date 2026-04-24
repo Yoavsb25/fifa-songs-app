@@ -1,15 +1,20 @@
 import XCTest
+import SwiftData
 @testable import FIFASongsQuiz
 
+@MainActor
 final class StatsStoreTests: XCTestCase {
 
     var defaults: UserDefaults!
     var store: StatsStore!
+    var modelContainer: ModelContainer!
 
     override func setUp() {
         super.setUp()
         defaults = UserDefaults(suiteName: "StatsStoreTests-\(UUID().uuidString)")!
-        store = StatsStore(defaults: defaults)
+        let config = ModelConfiguration(isStoredInMemoryOnly: true)
+        modelContainer = try! ModelContainer(for: RoundRecord.self, configurations: config)
+        store = StatsStore(modelContext: modelContainer.mainContext, defaults: defaults)
     }
 
     override func tearDown() {
@@ -55,7 +60,7 @@ final class StatsStoreTests: XCTestCase {
         let result = DailyResult(date: yesterday, score: 100, correctCount: 5, streakPeak: 2)
         let data = try! JSONEncoder().encode(result)
         defaults.set(data, forKey: "statsLastDailyResult")
-        let freshStore = StatsStore(defaults: defaults)
+        let freshStore = StatsStore(modelContext: modelContainer.mainContext, defaults: defaults)
         XCTAssertFalse(freshStore.hasPlayedTodaysChallenge)
     }
 
@@ -63,7 +68,7 @@ final class StatsStoreTests: XCTestCase {
         // Simulate previous play date
         defaults.set("2000-01-01", forKey: "statsLastPlayDate")
         defaults.set(3, forKey: "statsRoundsPlayedToday")
-        let freshStore = StatsStore(defaults: defaults)
+        let freshStore = StatsStore(modelContext: modelContainer.mainContext, defaults: defaults)
         freshStore.resetDailyCountIfNeeded()
         XCTAssertEqual(freshStore.roundsPlayedToday, 0)
     }
@@ -72,7 +77,7 @@ final class StatsStoreTests: XCTestCase {
         let today = DateUtils.todayISO()
         defaults.set(today, forKey: "statsLastPlayDate")
         defaults.set(2, forKey: "statsRoundsPlayedToday")
-        let freshStore = StatsStore(defaults: defaults)
+        let freshStore = StatsStore(modelContext: modelContainer.mainContext, defaults: defaults)
         freshStore.resetDailyCountIfNeeded()
         XCTAssertEqual(freshStore.roundsPlayedToday, 2)
     }
@@ -96,9 +101,24 @@ final class StatsStoreTests: XCTestCase {
 
     func testPersistedStateReloadsCorrectly() {
         store.recordRound(score: 500, correctCount: 10, streakPeak: 5, isDaily: false, eraAnswers: [])
-        let reloaded = StatsStore(defaults: defaults)
+        let reloaded = StatsStore(modelContext: modelContainer.mainContext, defaults: defaults)
         XCTAssertEqual(reloaded.totalScore, 500)
         XCTAssertEqual(reloaded.totalRoundsEver, 1)
         XCTAssertEqual(reloaded.roundsPlayedToday, 1)
+    }
+
+    func testRoundHistoryPopulatesAfterRecordRound() {
+        store.recordRound(score: 300, correctCount: 6, streakPeak: 3, isDaily: false, eraAnswers: [])
+        XCTAssertEqual(store.roundHistory.count, 1)
+        XCTAssertEqual(store.roundHistory[0].score, 300)
+        XCTAssertEqual(store.roundHistory[0].isDaily, false)
+    }
+
+    func testRoundHistoryOrdersNewestFirst() {
+        store.recordRound(score: 100, correctCount: 2, streakPeak: 1, isDaily: false, eraAnswers: [])
+        store.recordRound(score: 500, correctCount: 10, streakPeak: 5, isDaily: true, eraAnswers: [])
+        XCTAssertEqual(store.roundHistory.count, 2)
+        XCTAssertEqual(store.roundHistory[0].score, 500, "Most recent round must be first")
+        XCTAssertEqual(store.roundHistory[1].score, 100)
     }
 }

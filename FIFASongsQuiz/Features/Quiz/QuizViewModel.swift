@@ -63,6 +63,7 @@ import SwiftUI
         sessionStore.reset()
         sessionStore.load(session)
         playCurrentSong()
+        AnalyticsService.logQuizStarted(mode: mode, isPremium: entitlementState == .premium)
     }
 
     func tapAnswer(_ year: Int) {
@@ -155,6 +156,10 @@ import SwiftUI
             isDaily: isDaily,
             eraAnswers: eraAnswers
         )
+        AnalyticsService.logRoundCompleted(score: sessionStore.score, correctCount: correctCount, mode: mode)
+        if let rounds = statsStore?.totalRoundsEver {
+            AppReviewService.requestIfEligible(totalRoundsEver: rounds)
+        }
         if isDaily, correctCount == 10, let ent = entitlementService {
             Task { @MainActor in
                 let granted = await ent.grantDailyChallengePerfectReward()

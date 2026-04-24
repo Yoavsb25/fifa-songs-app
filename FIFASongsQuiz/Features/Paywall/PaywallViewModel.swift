@@ -29,28 +29,33 @@ import StoreKit
     }
 
     func load() async {
+        AnalyticsService.logPaywallViewed()
         isLoadingProducts = true
         errorMessage = nil
         do {
             products = try await entitlementService.loadProducts()
             if products.isEmpty {
-                errorMessage = "Couldn't load products. Check your connection."
+                errorMessage = PaywallStrings.loadError
             }
         } catch {
-            errorMessage = "Couldn't load products. Check your connection."
+            errorMessage = PaywallStrings.loadError
         }
         isLoadingProducts = false
     }
 
     func purchase() async {
         guard let product = selectedProduct else { return }
+        AnalyticsService.logPurchaseInitiated(productID: product.id)
         isPurchasing = true
         errorMessage = nil
         do {
             let success = try await entitlementService.purchase(product)
+            if success {
+                AnalyticsService.logPurchaseCompleted(productID: product.id)
+            }
             purchaseSuccess = success
         } catch {
-            errorMessage = "Purchase failed. Please try again."
+            errorMessage = PaywallStrings.purchaseError
         }
         isPurchasing = false
     }

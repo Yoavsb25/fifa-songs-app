@@ -1,4 +1,5 @@
 import Foundation
+import SwiftData
 
 struct DailyResult: Codable, Equatable {
     let date: String
@@ -7,7 +8,7 @@ struct DailyResult: Codable, Equatable {
     let streakPeak: Int
 }
 
-@Observable final class StatsStore: StatsStoreProtocol {
+@Observable @MainActor final class StatsStore: StatsStoreProtocol {
 
     private(set) var roundsPlayedToday: Int
     private(set) var lastPlayDate: String
@@ -19,11 +20,13 @@ struct DailyResult: Codable, Equatable {
     private(set) var totalSongsHeard: Int
     private(set) var eraCorrect: [String: Int]
     private(set) var eraTotal: [String: Int]
+    private(set) var roundHistory: [RoundSummary] = []
 
     var hasPlayedTodaysChallenge: Bool {
         lastDailyResult?.date == DateUtils.todayISO()
     }
 
+    private let modelContext: ModelContext
     private let defaults: UserDefaults
 
     private enum Keys {
@@ -39,7 +42,8 @@ struct DailyResult: Codable, Equatable {
         static let eraTotal = "statsEraTotal"
     }
 
-    init(defaults: UserDefaults = .standard) {
+    init(modelContext: ModelContext, defaults: UserDefaults = .standard) {
+        self.modelContext = modelContext
         self.defaults = defaults
         roundsPlayedToday = defaults.integer(forKey: Keys.roundsPlayedToday)
         lastPlayDate = defaults.string(forKey: Keys.lastPlayDate) ?? ""
@@ -55,6 +59,12 @@ struct DailyResult: Codable, Equatable {
             .flatMap { try? JSONDecoder().decode([String: Int].self, from: $0) }) ?? [:]
         eraTotal = (defaults.data(forKey: Keys.eraTotal)
             .flatMap { try? JSONDecoder().decode([String: Int].self, from: $0) }) ?? [:]
+
+        let descriptor = FetchDescriptor<RoundRecord>(
+            sortBy: [SortDescriptor(\.date, order: .reverse)]
+        )
+        let records = (try? modelContext.fetch(descriptor)) ?? []
+        roundHistory = records.map(\.summary)
     }
 
     func accuracy(for era: Song.Era) -> Double? {
@@ -99,7 +109,8 @@ struct DailyResult: Codable, Equatable {
         saveEraAccuracy()
 
         if isDaily {
-            let result = DailyResult(date: today, score: score, correctCount: correctCount, streakPeak: streakPeak)
+            let result = DailyResult(date: today, score: score,
+                                     correctCount: correctCount, streakPeak: streakPeak)
             lastDailyResult = result
             if let data = try? JSONEncoder().encode(result) {
                 defaults.set(data, forKey: Keys.lastDailyResult)
@@ -108,6 +119,12 @@ struct DailyResult: Codable, Equatable {
             roundsPlayedToday += 1
             defaults.set(roundsPlayedToday, forKey: Keys.roundsPlayedToday)
         }
+
+        let record = RoundRecord(date: today, score: score, correctCount: correctCount,
+                                 streakPeak: streakPeak, isDaily: isDaily)
+        modelContext.insert(record)
+        try? modelContext.save()
+        roundHistory.insert(record.summary, at: 0)
     }
 
     func resetDailyCountIfNeeded() {

@@ -26,6 +26,11 @@
 		46CAA4549670BB85A3867F8F /* PaywallView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7B351BFDE193CE36538EA84A /* PaywallView.swift */; };
 		5AB4C82738E1ADF4DF335EE4 /* StatsStoreProtocol.swift in Sources */ = {isa = PBXBuildFile; fileRef = 607BB404283F76F36DB87AEA /* StatsStoreProtocol.swift */; };
 		5ED60B3391CB818E59964DFE /* FirebaseCrashlytics in Frameworks */ = {isa = PBXBuildFile; productRef = DE68CE0B1AEF8E55B6D535C4 /* FirebaseCrashlytics */; };
+		A1A1A1A1A1A1A1A1A1A1A1A5 /* FirebaseAnalytics in Frameworks */ = {isa = PBXBuildFile; productRef = A1A1A1A1A1A1A1A1A1A1A1A6 /* FirebaseAnalytics */; };
+		A1A1A1A1A1A1A1A1A1A1A1A1 /* RoundSummary.swift in Sources */ = {isa = PBXBuildFile; fileRef = A0A0A0A0A0A0A0A0A0A0A0A1 /* RoundSummary.swift */; };
+		A1A1A1A1A1A1A1A1A1A1A1A2 /* RoundRecord.swift in Sources */ = {isa = PBXBuildFile; fileRef = A0A0A0A0A0A0A0A0A0A0A0A2 /* RoundRecord.swift */; };
+		A1A1A1A1A1A1A1A1A1A1A1A3 /* AnalyticsService.swift in Sources */ = {isa = PBXBuildFile; fileRef = A0A0A0A0A0A0A0A0A0A0A0A3 /* AnalyticsService.swift */; };
+		A1A1A1A1A1A1A1A1A1A1A1A4 /* AppReviewService.swift in Sources */ = {isa = PBXBuildFile; fileRef = A0A0A0A0A0A0A0A0A0A0A0A4 /* AppReviewService.swift */; };
 		62C196776E4FED00591939D6 /* QuizViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4409C9BC20FA57B466C8CC39 /* QuizViewModel.swift */; };
 		664AECC77D8AF665AA554FDC /* QuizView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6039F157F372CCC252BA4831 /* QuizView.swift */; };
 		68D5683BE921032284F83B2E /* EndOfRoundView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6BB696794C1980A9BCA76D18 /* EndOfRoundView.swift */; };
@@ -110,6 +115,10 @@
 		4409C9BC20FA57B466C8CC39 /* QuizViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = QuizViewModel.swift; sourceTree = "<group>"; };
 		47236C82E036B4AC82668FF9 /* DailyChallengeServiceProtocol.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DailyChallengeServiceProtocol.swift; sourceTree = "<group>"; };
 		4D48F7A18E9F8B28BB6B5DD4 /* AnswerResult.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AnswerResult.swift; sourceTree = "<group>"; };
+		A0A0A0A0A0A0A0A0A0A0A0A1 /* RoundSummary.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RoundSummary.swift; sourceTree = "<group>"; };
+		A0A0A0A0A0A0A0A0A0A0A0A2 /* RoundRecord.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RoundRecord.swift; sourceTree = "<group>"; };
+		A0A0A0A0A0A0A0A0A0A0A0A3 /* AnalyticsService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AnalyticsService.swift; sourceTree = "<group>"; };
+		A0A0A0A0A0A0A0A0A0A0A0A4 /* AppReviewService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppReviewService.swift; sourceTree = "<group>"; };
 		4E617E31076A8F2496FAD5BD /* EntitlementServiceProtocol.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EntitlementServiceProtocol.swift; sourceTree = "<group>"; };
 		51324A99A8117FCAF38BC8F3 /* FIFASongsQuizTests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = FIFASongsQuizTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		537245C7A4462764ADF0B8B3 /* DailyChallengeService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DailyChallengeService.swift; sourceTree = "<group>"; };
@@ -166,6 +175,7 @@
 			files = (
 				BD9BCF0905D39FBC92CDC5AE /* FirebaseFirestore in Frameworks */,
 				5ED60B3391CB818E59964DFE /* FirebaseCrashlytics in Frameworks */,
+				A1A1A1A1A1A1A1A1A1A1A1A5 /* FirebaseAnalytics in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -242,11 +252,13 @@
 		52FD54A9CBD67682F5868472 /* Services */ = {
 			isa = PBXGroup;
 			children = (
+				A2A2A2A2A2A2A2A2A2A2A2A1 /* Analytics */,
 				301D2B93AE1C073342452FD3 /* Audio */,
 				4878307BA5E0087CA5DABE5B /* Backend */,
 				9CD5A60207FD0AFB17AACFE4 /* DailyChallenge */,
 				6A50946EFB228027A8C27D3A /* Entitlement */,
 				8D18949B961B4F07DFF623C6 /* Quiz */,
+				A2A2A2A2A2A2A2A2A2A2A2A2 /* Reviews */,
 				C928332183BC88EC3EB917CE /* SongDatabase */,
 				2B2F42057980B3986A318F60 /* Stats */,
 			);
@@ -348,6 +360,22 @@
 			path = Utilities;
 			sourceTree = "<group>";
 		};
+		A2A2A2A2A2A2A2A2A2A2A2A1 /* Analytics */ = {
+			isa = PBXGroup;
+			children = (
+				A0A0A0A0A0A0A0A0A0A0A0A3 /* AnalyticsService.swift */,
+			);
+			path = Analytics;
+			sourceTree = "<group>";
+		};
+		A2A2A2A2A2A2A2A2A2A2A2A2 /* Reviews */ = {
+			isa = PBXGroup;
+			children = (
+				A0A0A0A0A0A0A0A0A0A0A0A4 /* AppReviewService.swift */,
+			);
+			path = Reviews;
+			sourceTree = "<group>";
+		};
 		B2D24F12335BF13D6870961C /* Models */ = {
 			isa = PBXGroup;
 			children = (
@@ -356,6 +384,8 @@
 				8CDBDC2BFEEBF1F6E110ADAD /* QuizMode.swift */,
 				C4C926B5B962E084E4C5E2C7 /* QuizQuestion.swift */,
 				3CF3C598AEC738336BB90768 /* QuizSession.swift */,
+				A0A0A0A0A0A0A0A0A0A0A0A2 /* RoundRecord.swift */,
+				A0A0A0A0A0A0A0A0A0A0A0A1 /* RoundSummary.swift */,
 				3107E413C78F7D7092CC36C2 /* ShareCardModel.swift */,
 				8C84D316A33BC62CD2D9B7B1 /* Song.swift */,
 			);
@@ -461,6 +491,7 @@
 			packageProductDependencies = (
 				4B07BC3D38B00A45509D9377 /* FirebaseFirestore */,
 				DE68CE0B1AEF8E55B6D535C4 /* FirebaseCrashlytics */,
+				A1A1A1A1A1A1A1A1A1A1A1A6 /* FirebaseAnalytics */,
 			);
 			productName = FIFASongsQuiz;
 			productReference = FF227C3E3BAEFA562FF1B893 /* FIFASongsQuiz.app */;
@@ -563,7 +594,9 @@
 			buildActionMask = 2147483647;
 			files = (
 				8A9A1F325AC0C3614408722F /* AnswerResult.swift in Sources */,
+				A1A1A1A1A1A1A1A1A1A1A1A3 /* AnalyticsService.swift in Sources */,
 				16DFC4EF002D8FB031FB0010 /* AnswerTileView.swift in Sources */,
+				A1A1A1A1A1A1A1A1A1A1A1A4 /* AppReviewService.swift in Sources */,
 				2EE134DA515479207EF0E787 /* AppColors.swift in Sources */,
 				BF14F5516884C04A9F56AC02 /* AppDelegate.swift in Sources */,
 				7B5E20E04F20686EE3BA4DA1 /* AppEnvironment.swift in Sources */,
@@ -594,6 +627,8 @@
 				C48BD28A554E4FD289AE51A1 /* QuizEngine.swift in Sources */,
 				375BB1100FC7C96B6F039756 /* QuizMode.swift in Sources */,
 				B78755EA8B0E8F1465A1E4EC /* QuizQuestion.swift in Sources */,
+				A1A1A1A1A1A1A1A1A1A1A1A2 /* RoundRecord.swift in Sources */,
+				A1A1A1A1A1A1A1A1A1A1A1A1 /* RoundSummary.swift in Sources */,
 				935D5B7E6571B5ABE410EC30 /* QuizSession.swift in Sources */,
 				664AECC77D8AF665AA554FDC /* QuizView.swift in Sources */,
 				62C196776E4FED00591939D6 /* QuizViewModel.swift in Sources */,
@@ -881,6 +916,11 @@
 			isa = XCSwiftPackageProductDependency;
 			package = 2AB81CA1B69BE598C7FCA1D5 /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */;
 			productName = FirebaseCrashlytics;
+		};
+		A1A1A1A1A1A1A1A1A1A1A1A6 /* FirebaseAnalytics */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 2AB81CA1B69BE598C7FCA1D5 /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */;
+			productName = FirebaseAnalytics;
 		};
 /* End XCSwiftPackageProductDependency section */
 	};

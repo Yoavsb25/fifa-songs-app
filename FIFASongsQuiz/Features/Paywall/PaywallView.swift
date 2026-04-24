@@ -8,8 +8,8 @@ struct PaywallView: View {
     private let features: [(icon: String, text: String)] = [
         ("infinity",           "Unlimited rounds per day"),
         ("music.note.list",    "Full FIFA 98–24 catalogue (500+ songs)"),
-        ("chart.bar.fill",     "Stats & streaks (coming soon)"),
-        ("calendar",           "Decade Mode — filter by era (coming soon)"),
+        ("chart.bar.fill",     "Stats & streaks"),
+        ("calendar",           "Decade Mode — filter by era"),
         ("icloud.fill",        "Synced across your devices"),
     ]
 

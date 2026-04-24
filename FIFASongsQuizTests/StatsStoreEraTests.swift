@@ -1,15 +1,20 @@
 import XCTest
+import SwiftData
 @testable import FIFASongsQuiz
 
+@MainActor
 final class StatsStoreEraTests: XCTestCase {
 
     var defaults: UserDefaults!
     var store: StatsStore!
+    var modelContainer: ModelContainer!
 
     override func setUp() {
         super.setUp()
         defaults = UserDefaults(suiteName: "StatsStoreEraTests-\(UUID().uuidString)")!
-        store = StatsStore(defaults: defaults)
+        let config = ModelConfiguration(isStoredInMemoryOnly: true)
+        modelContainer = try! ModelContainer(for: RoundRecord.self, configurations: config)
+        store = StatsStore(modelContext: modelContainer.mainContext, defaults: defaults)
     }
 
     override func tearDown() {
@@ -81,14 +86,14 @@ final class StatsStoreEraTests: XCTestCase {
 
     func testLongestStreakPersistsAcrossReinit() {
         store.recordRound(score: 500, correctCount: 10, streakPeak: 8, isDaily: false, eraAnswers: [])
-        let freshStore = StatsStore(defaults: defaults)
+        let freshStore = StatsStore(modelContext: modelContainer.mainContext, defaults: defaults)
         XCTAssertEqual(freshStore.longestStreak, 8)
     }
 
     func testEraAccuracyPersistsAcrossReinit() {
         let answers: [(era: Song.Era, isCorrect: Bool)] = [(.golden, true), (.golden, false)]
         store.recordRound(score: 100, correctCount: 1, streakPeak: 1, isDaily: false, eraAnswers: answers)
-        let freshStore = StatsStore(defaults: defaults)
+        let freshStore = StatsStore(modelContext: modelContainer.mainContext, defaults: defaults)
         XCTAssertEqual(freshStore.eraTotal[Song.Era.golden.rawValue], 2)
         XCTAssertEqual(freshStore.eraCorrect[Song.Era.golden.rawValue], 1)
     }
