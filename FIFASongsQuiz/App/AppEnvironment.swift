@@ -16,7 +16,7 @@ import SwiftData
         let context = AppEnvironment.modelContainer.mainContext
         self.songRepository = SongRepository()
         self.audioService = AudioService()
-        self.entitlementService = EntitlementService()
+        self.entitlementService = EntitlementService(initialState: .premium)
         self.dailyChallengeService = DailyChallengeService()
         self.statsStore = StatsStore(modelContext: context)
     }
