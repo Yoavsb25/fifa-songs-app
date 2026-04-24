@@ -14,11 +14,14 @@ import SwiftUI
     private(set) var isAnswerRevealed = false
     private(set) var showingResult = false
     private(set) var showingEndOfRound = false
+    /// `true` after async grant when 10/10 daily earned promotional premium (not for subscribers who were skipped).
+    private(set) var didGrantDailyPromoReward = false
 
     let mode: QuizMode
 
     private var audioService: (any AudioServiceProtocol)?
     private var statsStore: (any StatsStoreProtocol)?
+    private var entitlementService: (any EntitlementServiceProtocol)?
     private var revealTask: Task<Void, Never>?
     private var autoAdvanceTask: Task<Void, Never>?
     private var hasStarted = false
@@ -31,6 +34,7 @@ import SwiftUI
         songRepository: any SongRepositoryProtocol,
         audioService: any AudioServiceProtocol,
         statsStore: any StatsStoreProtocol,
+        entitlementService: any EntitlementServiceProtocol,
         entitlementState: EntitlementState
     ) {
         guard !hasStarted else { return }
@@ -38,6 +42,7 @@ import SwiftUI
         hasStarted = true
         self.audioService = audioService
         self.statsStore = statsStore
+        self.entitlementService = entitlementService
 
         let session: QuizSession
         let engine = QuizEngine()
@@ -99,14 +104,25 @@ import SwiftUI
         }
     }
 
-    func restartSession(songRepository: any SongRepositoryProtocol, entitlementState: EntitlementState) {
+    func restartSession(
+        songRepository: any SongRepositoryProtocol,
+        entitlementService: any EntitlementServiceProtocol,
+        entitlementState: EntitlementState
+    ) {
         guard let audio = audioService, let stats = statsStore else { return }
         cancelTimers()
         hasStarted = false
         showingResult = false
         showingEndOfRound = false
+        didGrantDailyPromoReward = false
         resetAnswerState()
-        start(songRepository: songRepository, audioService: audio, statsStore: stats, entitlementState: entitlementState)
+        start(
+            songRepository: songRepository,
+            audioService: audio,
+            statsStore: stats,
+            entitlementService: entitlementService,
+            entitlementState: entitlementState
+        )
     }
 
     func togglePlayPause() {
@@ -124,16 +140,23 @@ import SwiftUI
     private func recordRound() {
         let isDaily: Bool
         if case .daily = mode { isDaily = true } else { isDaily = false }
+        let correctCount = sessionStore.answers.filter(\.isCorrect).count
         let eraAnswers = sessionStore.answers.map { answer in
             (era: answer.question.song.era, isCorrect: answer.isCorrect)
         }
         statsStore?.recordRound(
             score: sessionStore.score,
-            correctCount: sessionStore.answers.filter(\.isCorrect).count,
+            correctCount: correctCount,
             streakPeak: sessionStore.peakStreak,
             isDaily: isDaily,
             eraAnswers: eraAnswers
         )
+        if isDaily, correctCount == 10, let ent = entitlementService {
+            Task { @MainActor in
+                let granted = await ent.grantDailyChallengePerfectReward()
+                didGrantDailyPromoReward = granted
+            }
+        }
     }
 
     private func playCurrentSong() {

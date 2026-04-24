@@ -22,6 +22,7 @@ struct FIFASongsQuizApp: App {
                 .onChange(of: scenePhase) { _, newPhase in
                     if newPhase == .active {
                         env.statsStore.resetDailyCountIfNeeded()
+                        Task { await env.entitlementService.refreshEntitlement() }
                     }
                 }
         }

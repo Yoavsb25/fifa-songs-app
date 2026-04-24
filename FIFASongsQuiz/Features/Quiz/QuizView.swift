@@ -22,11 +22,13 @@ struct QuizView: View {
                     answers: viewModel.roundAnswers,
                     mode: viewModel.mode,
                     isPremium: env.entitlementService.state == .premium,
+                    showDailyPromotionalReward: viewModel.didGrantDailyPromoReward,
                     onShare: handleShare,
                     onPlayAgain: {
                         if env.entitlementService.canStartRound(roundsPlayedToday: env.statsStore.roundsPlayedToday) {
                             viewModel.restartSession(
                                 songRepository: env.songRepository,
+                                entitlementService: env.entitlementService,
                                 entitlementState: env.entitlementService.state
                             )
                         } else {
@@ -47,6 +49,7 @@ struct QuizView: View {
                 songRepository: env.songRepository,
                 audioService: env.audioService,
                 statsStore: env.statsStore,
+                entitlementService: env.entitlementService,
                 entitlementState: env.entitlementService.state
             )
         }
@@ -80,6 +83,11 @@ struct QuizView: View {
         }
     }
 
+    private var isDailyMode: Bool {
+        if case .daily = viewModel.mode { return true }
+        return false
+    }
+
     private func handleShare() {
         shareImage = ShareCardRenderer.render(
             score: viewModel.score,
@@ -109,6 +117,22 @@ struct QuizView: View {
                 }
             }
             .frame(height: 3)
+
+            if isDailyMode {
+                HStack(alignment: .top, spacing: 8) {
+                    Image(systemName: "star.fill")
+                        .font(.system(size: 11, weight: .semibold))
+                        .foregroundStyle(AppColors.amber)
+                    Text(DailyChallengeCopy.rewardQuizHint)
+                        .font(.system(size: 11))
+                        .foregroundStyle(AppColors.textSecondary)
+                        .fixedSize(horizontal: false, vertical: true)
+                }
+                .frame(maxWidth: .infinity, alignment: .leading)
+                .padding(.horizontal, 16)
+                .padding(.top, 10)
+                .padding(.bottom, 4)
+            }
 
             // Score / Streak strip
             HStack(spacing: 0) {

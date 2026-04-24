@@ -5,14 +5,26 @@ import StoreKit
     private(set) var state: EntitlementState = .free
 
     private let productIDs = ProductIDs.all
+    private let defaults: UserDefaults
+    private var hasActiveStoreKitEntitlement = false
+
     nonisolated(unsafe) private var transactionListenerTask: Task<Void, Never>?
 
-    init() {
+    private enum Keys {
+        static let promotionalPremiumExpires = "entitlementPromotionalPremiumExpires"
+    }
+
+    /// Promotional “premium for a day” is stored locally; not enforced server-side.
+    init(userDefaults: UserDefaults = .standard) {
+        self.defaults = userDefaults
+        applyLocalPromoStateOnColdStart()
         transactionListenerTask = Task { await self.listenForTransactions() }
         Task { await self.refreshEntitlement() }
     }
 
+    /// Test helper: fixed entitlement, no background refresh or local promo load.
     init(initialState: EntitlementState) {
+        self.defaults = .standard
         state = initialState
     }
 
@@ -52,15 +64,59 @@ import StoreKit
     }
 
     func refreshEntitlement() async {
+        hasActiveStoreKitEntitlement = false
         for await result in Transaction.currentEntitlements {
             if case .verified(let transaction) = result,
                productIDs.contains(transaction.productID),
                transaction.revocationDate == nil {
-                state = .premium
-                return
+                hasActiveStoreKitEntitlement = true
+                break
             }
         }
+        if hasActiveStoreKitEntitlement {
+            state = .premium
+            return
+        }
+        if let expiry = readPromoExpiry(), expiry > Date() {
+            state = .premium
+            return
+        }
+        clearPromoExpiry()
         state = .free
+    }
+
+    func grantDailyChallengePerfectReward() async -> Bool {
+        await refreshEntitlement()
+        guard !hasActiveStoreKitEntitlement else { return false }
+        let base = max(Date(), readPromoExpiry() ?? .distantPast)
+        let newExpiry = base.addingTimeInterval(24 * 60 * 60)
+        writePromoExpiry(newExpiry)
+        state = .premium
+        return true
+    }
+
+    private func applyLocalPromoStateOnColdStart() {
+        if let expiry = readPromoExpiry() {
+            if expiry > Date() {
+                state = .premium
+            } else {
+                clearPromoExpiry()
+            }
+        }
+    }
+
+    private func readPromoExpiry() -> Date? {
+        let t = defaults.double(forKey: Keys.promotionalPremiumExpires)
+        guard t > 0 else { return nil }
+        return Date(timeIntervalSinceReferenceDate: t)
+    }
+
+    private func writePromoExpiry(_ date: Date) {
+        defaults.set(date.timeIntervalSinceReferenceDate, forKey: Keys.promotionalPremiumExpires)
+    }
+
+    private func clearPromoExpiry() {
+        defaults.removeObject(forKey: Keys.promotionalPremiumExpires)
     }
 
     private func listenForTransactions() async {

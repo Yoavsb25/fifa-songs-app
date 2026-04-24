@@ -151,7 +151,7 @@ struct OnboardingView: View {
                 icon: "calendar",
                 iconColor: AppColors.primary,
                 title: "Daily Challenge",
-                subtitle: "A fresh set of 10 songs every day"
+                subtitle: DailyChallengeCopy.onboardingSubtitle
             )
         }
         .padding(.horizontal, 24)

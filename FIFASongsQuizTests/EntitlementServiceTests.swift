@@ -111,4 +111,40 @@ final class EntitlementServiceTests: XCTestCase {
             throw XCTSkip("StoreKit subscription expiry not available in this environment: \(error)")
         }
     }
+
+    // MARK: - Local promotional (daily 10/10) — client-trust; must match `EntitlementService` storage key
+
+    private let promoDefaultsKey = "entitlementPromotionalPremiumExpires"
+
+    func testPromotionalGrantSetsPremiumAndUnlimitedRounds() async {
+        let suite = UserDefaults(suiteName: "FIFASongsQuiz.tests.promo.\(UUID().uuidString)")!
+        let service = EntitlementService(userDefaults: suite)
+        await service.refreshEntitlement()
+        let granted = await service.grantDailyChallengePerfectReward()
+        XCTAssertTrue(granted)
+        XCTAssertEqual(service.state, .premium)
+        XCTAssertTrue(service.canStartRound(roundsPlayedToday: 100))
+    }
+
+    func testRefreshClearsExpiredPromotionalAndSetsFree() async {
+        let suite = UserDefaults(suiteName: "FIFASongsQuiz.tests.promoexp.\(UUID().uuidString)")!
+        suite.set(Date.distantPast.timeIntervalSinceReferenceDate, forKey: promoDefaultsKey)
+        let service = EntitlementService(userDefaults: suite)
+        await service.refreshEntitlement()
+        XCTAssertEqual(service.state, .free)
+        XCTAssertNil(suite.object(forKey: promoDefaultsKey))
+    }
+
+    func testGrantReturnsFalseWhenStoreKitSubscribed() async throws {
+        let suite = UserDefaults(suiteName: "FIFASongsQuiz.tests.grantsub.\(UUID().uuidString)")!
+        let service = EntitlementService(userDefaults: suite)
+        do {
+            try testSession.buyProduct(productIdentifier: "com.pitchtunes.premium.monthly")
+            await service.refreshEntitlement()
+            let granted = await service.grantDailyChallengePerfectReward()
+            XCTAssertFalse(granted)
+        } catch {
+            throw XCTSkip("StoreKit not available: \(error)")
+        }
+    }
 }

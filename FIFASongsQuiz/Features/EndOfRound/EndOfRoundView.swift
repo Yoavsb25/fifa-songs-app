@@ -5,6 +5,7 @@ struct EndOfRoundView: View {
     let answers: [AnswerResult]
     let mode: QuizMode
     let isPremium: Bool
+    let showDailyPromotionalReward: Bool
     let onShare: () -> Void
     let onPlayAgain: () -> Void
     let onHome: () -> Void
@@ -108,6 +109,12 @@ struct EndOfRoundView: View {
                         .padding(.horizontal, 16)
 
                     Spacer().frame(height: 20)
+
+                    if isDaily, showDailyPromotionalReward {
+                        dailyPromoUnlockedBanner
+                            .padding(.horizontal, 16)
+                        Spacer().frame(height: 16)
+                    }
 
                     // Bottom action area
                     VStack(spacing: 12) {
@@ -226,6 +233,35 @@ struct EndOfRoundView: View {
                 .foregroundStyle(AppColors.textSecondary)
         }
         .frame(maxWidth: .infinity)
+    }
+
+    // MARK: - Daily reward banner
+
+    private var dailyPromoUnlockedBanner: some View {
+        HStack(alignment: .top, spacing: 12) {
+            Image(systemName: "crown.fill")
+                .font(.system(size: 20))
+                .foregroundStyle(AppColors.amber)
+            VStack(alignment: .leading, spacing: 4) {
+                Text("1 day of Premium")
+                    .font(.system(size: 15, weight: .semibold))
+                    .foregroundStyle(.white)
+                Text("Full catalogue and unlimited rounds for 24 hours.")
+                    .font(.system(size: 12))
+                    .foregroundStyle(AppColors.textSecondary)
+                    .fixedSize(horizontal: false, vertical: true)
+            }
+            Spacer(minLength: 0)
+        }
+        .padding(14)
+        .background(
+            RoundedRectangle(cornerRadius: 14)
+                .fill(AppColors.amber.opacity(0.12))
+        )
+        .overlay(
+            RoundedRectangle(cornerRadius: 14)
+                .stroke(AppColors.amber.opacity(0.35), lineWidth: 1)
+        )
     }
 
     // MARK: - Premium Card

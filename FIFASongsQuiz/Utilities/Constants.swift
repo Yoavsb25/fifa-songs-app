@@ -23,3 +23,12 @@ enum ProductIDs {
     static let yearly  = "com.pitchtunes.premium.yearly"
     static let all: Set<String> = [monthly, yearly]
 }
+
+enum DailyChallengeCopy {
+    /// Home “Today’s Challenge” card — full reward explanation
+    static let rewardDescription = "Get 10/10 to earn 1 day of Premium — full song catalogue and unlimited quiz rounds."
+    /// One line under the progress bar while playing the daily quiz
+    static let rewardQuizHint = "10/10 = 1 day of Premium · full catalogue & unlimited rounds"
+    /// Onboarding feature blurb
+    static let onboardingSubtitle = "10 new songs each day — a perfect score earns 1 day of Premium"
+}

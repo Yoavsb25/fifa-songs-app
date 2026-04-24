@@ -170,6 +170,13 @@ struct HomeView: View {
                         .foregroundStyle(.white)
                         .lineSpacing(4)
 
+                    Text(DailyChallengeCopy.rewardDescription)
+                        .font(.system(size: 12))
+                        .foregroundStyle(Color.white.opacity(0.55))
+                        .lineSpacing(2)
+                        .fixedSize(horizontal: false, vertical: true)
+                        .redacted(reason: state == .loading ? .placeholder : [])
+
                     HStack(alignment: .center, spacing: 12) {
                         Group {
                             if isCompleted, let result = dailyResult {
@@ -204,7 +211,7 @@ struct HomeView: View {
                 .padding(.top, 3)
             }
             .frame(maxWidth: .infinity)
-            .frame(minHeight: 180)
+            .frame(minHeight: 200)
         }
         .disabled(isUnavailable || state == .loading)
         .opacity(isUnavailable ? 0.5 : 1.0)
