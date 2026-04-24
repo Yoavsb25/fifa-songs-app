@@ -90,6 +90,7 @@
       </BuildableProductRunnable>
       <CommandLineArguments>
       </CommandLineArguments>
+      <StoreKitConfiguration reference = "file relative to scheme ../../../FIFASongsQuiz/Resources/PitchStar.storekit"/>
    </LaunchAction>
    <ProfileAction
       buildConfiguration = "Release"
