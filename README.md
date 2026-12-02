@@ -1,3 +1,8 @@
+> **Retired 2026-12-02.** Not launched. The quiz plays songs from 30-second iTunes previews, which Apple's
+> terms allow only for promoting song sales, not as game content; and football-game trademarks can't be used
+> without permission. A compliant version would play songs through the player's own Apple Music
+> subscription (MusicKit) and drop the trademarks. Kept as a portfolio piece; the repo is archived (read-only).
+
 <div align="center">
 
 ```
